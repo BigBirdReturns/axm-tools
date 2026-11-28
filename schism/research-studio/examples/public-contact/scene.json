@@ -1,0 +1,23 @@
+{
+  "schema": "schism.contact-bench-scene/1",
+  "id": "authored-three-level-contact-bench-v1",
+  "title": "Three-level contact bench",
+  "origin": "Authored metric geometry for this public experiment; no reconstructed or third-party scene input.",
+  "units": {"position": "m", "time": "s", "mass": "kg"},
+  "floor_z_m": 0.0,
+  "platforms": [
+    {"id": "left", "min_m": [-0.75, -0.4, 0.0], "max_m": [-0.15, 0.4, 0.12]},
+    {"id": "right", "min_m": [0.15, -0.4, 0.0], "max_m": [0.75, 0.4, 0.24]}
+  ],
+  "balls": [
+    {"id": "left-small", "r_m": 0.01, "start_m": [-0.5, -0.25, 0.76]},
+    {"id": "left-medium", "r_m": 0.02, "start_m": [-0.5, 0.0, 0.77]},
+    {"id": "left-large", "r_m": 0.04, "start_m": [-0.5, 0.25, 0.79]},
+    {"id": "floor-small", "r_m": 0.01, "start_m": [0.0, -0.25, 0.76]},
+    {"id": "floor-medium", "r_m": 0.02, "start_m": [0.0, 0.0, 0.77]},
+    {"id": "floor-large", "r_m": 0.04, "start_m": [0.0, 0.25, 0.79]},
+    {"id": "right-small", "r_m": 0.01, "start_m": [0.5, -0.25, 0.76]},
+    {"id": "right-medium", "r_m": 0.02, "start_m": [0.5, 0.0, 0.77]},
+    {"id": "right-large", "r_m": 0.04, "start_m": [0.5, 0.25, 0.79]}
+  ]
+}

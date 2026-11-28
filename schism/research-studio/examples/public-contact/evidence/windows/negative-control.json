@@ -1,0 +1,987 @@
+{
+  "schema": "schism.contact-bench-negative-control/1",
+  "passed": true,
+  "mutation": {
+    "case_id": "bench-dt-0.0010",
+    "ball_id": "left-small",
+    "frame": -1,
+    "axis": "z",
+    "before_m": 0.1298311713640165,
+    "after_m": 0.1498311713640165
+  },
+  "output_digest_rebound": true,
+  "reason": "The copied artifact digest was updated to match the changed file; independent geometric predictions still had to reject the false rest height.",
+  "exit_code": 1,
+  "failed_checks": [
+    "bench-dt-0.0010:replay-preserves-trajectories",
+    "bench-dt-0.0010:rest-height",
+    "bench-dt-0.0010:rest-window",
+    "bench:half-step-rest-agreement",
+    "geometry-effect-dt-0.001"
+  ],
+  "changed_results_sha256": "737398638ec2ee0a3d0f6858d468a5479f6c13db5354d1f24cae4d9c61f83174",
+  "verification": {
+    "schema": "schism.contact-bench-verification/1",
+    "passed": false,
+    "verified_utc": "2026-11-28T18:38:57.749221+00:00",
+    "verifier_pid": 38300,
+    "source_manifest_sha256": "48608a0549e01e223f7ff5a4aa22b157d22772e03139589c2fe91da7b45f910e",
+    "results_sha256": "737398638ec2ee0a3d0f6858d468a5479f6c13db5354d1f24cae4d9c61f83174",
+    "attempt_sha256": "fc9c95ac216a1f7c2e513401f8fc8cdd4c4eb1f376a7fba57c36b8d8dc19ff65",
+    "checks": [
+      {
+        "name": "source-manifest-bound",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "attempt-completed",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "simulation-attribution",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-set",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-identity:model-bench-dt-0.0005.xml",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-identity:model-bench-dt-0.0010.xml",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-identity:model-floor-dt-0.0005.xml",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-identity:model-floor-dt-0.0010.xml",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-identity:replay-bench-dt-0.0005.json",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-identity:replay-bench-dt-0.0010.json",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-identity:replay-floor-dt-0.0005.json",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-identity:replay-floor-dt-0.0010.json",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "output-identity:results.json",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "case-matrix",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "units",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:sample-grid",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:ball-identities",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:finite-state-shape",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:replay-preserves-trajectories",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:initial-state:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-precontact:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-velocity:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:initial-state:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-precontact:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-velocity:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:initial-state:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-precontact:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-velocity:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:initial-state:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-precontact:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-velocity:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:initial-state:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-precontact:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-velocity:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:initial-state:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-precontact:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-velocity:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:initial-state:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-precontact:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-velocity:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:initial-state:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-precontact:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-velocity:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:initial-state:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-precontact:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-velocity:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0005:free-fall-position",
+        "passed": true,
+        "detail": {
+          "max_error_m": 0.0002452500000000857,
+          "bound_m": 0.0004905010000000001
+        }
+      },
+      {
+        "name": "bench-dt-0.0005:rest-height",
+        "passed": true,
+        "detail": {
+          "max_error_m": 0.00016882862654965525,
+          "bound_m": 0.001
+        }
+      },
+      {
+        "name": "bench-dt-0.0005:settled-speed",
+        "passed": true,
+        "detail": {
+          "max_m_s": 5.5425390839414224e-14
+        }
+      },
+      {
+        "name": "bench-dt-0.0005:rest-window",
+        "passed": true,
+        "detail": {
+          "max_displacement_m": 0.0
+        }
+      },
+      {
+        "name": "bench-dt-0.0005:horizontal-drift",
+        "passed": true,
+        "detail": {
+          "max_drift_m": 0.0
+        }
+      },
+      {
+        "name": "bench-dt-0.0010:sample-grid",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:ball-identities",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:finite-state-shape",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:replay-preserves-trajectories",
+        "passed": false,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:initial-state:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-precontact:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-velocity:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:initial-state:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-precontact:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-velocity:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:initial-state:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-precontact:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-velocity:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:initial-state:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-precontact:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-velocity:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:initial-state:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-precontact:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-velocity:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:initial-state:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-precontact:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-velocity:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:initial-state:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-precontact:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-velocity:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:initial-state:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-precontact:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-velocity:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:initial-state:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-precontact:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-velocity:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "bench-dt-0.0010:free-fall-position",
+        "passed": true,
+        "detail": {
+          "max_error_m": 0.0004904999999998383,
+          "bound_m": 0.000981001
+        }
+      },
+      {
+        "name": "bench-dt-0.0010:rest-height",
+        "passed": false,
+        "detail": {
+          "max_error_m": 0.019831171364016492,
+          "bound_m": 0.001
+        }
+      },
+      {
+        "name": "bench-dt-0.0010:settled-speed",
+        "passed": true,
+        "detail": {
+          "max_m_s": 2.1728880630553233e-11
+        }
+      },
+      {
+        "name": "bench-dt-0.0010:rest-window",
+        "passed": false,
+        "detail": {
+          "max_displacement_m": 0.020000000000642698
+        }
+      },
+      {
+        "name": "bench-dt-0.0010:horizontal-drift",
+        "passed": true,
+        "detail": {
+          "max_drift_m": 0.0
+        }
+      },
+      {
+        "name": "floor-dt-0.0005:sample-grid",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:ball-identities",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:finite-state-shape",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:replay-preserves-trajectories",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:initial-state:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-precontact:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-velocity:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:initial-state:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-precontact:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-velocity:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:initial-state:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-precontact:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-velocity:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:initial-state:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-precontact:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-velocity:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:initial-state:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-precontact:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-velocity:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:initial-state:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-precontact:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-velocity:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:initial-state:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-precontact:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-velocity:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:initial-state:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-precontact:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-velocity:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:initial-state:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-precontact:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-velocity:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0005:free-fall-position",
+        "passed": true,
+        "detail": {
+          "max_error_m": 0.0002452500000000857,
+          "bound_m": 0.0004905010000000001
+        }
+      },
+      {
+        "name": "floor-dt-0.0005:rest-height",
+        "passed": true,
+        "detail": {
+          "max_error_m": 0.00016882862617768196,
+          "bound_m": 0.001
+        }
+      },
+      {
+        "name": "floor-dt-0.0005:settled-speed",
+        "passed": true,
+        "detail": {
+          "max_m_s": 6.856928219667324e-15
+        }
+      },
+      {
+        "name": "floor-dt-0.0005:rest-window",
+        "passed": true,
+        "detail": {
+          "max_displacement_m": 0.0
+        }
+      },
+      {
+        "name": "floor-dt-0.0005:horizontal-drift",
+        "passed": true,
+        "detail": {
+          "max_drift_m": 0.0
+        }
+      },
+      {
+        "name": "floor-dt-0.0010:sample-grid",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:ball-identities",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:finite-state-shape",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:replay-preserves-trajectories",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:initial-state:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-precontact:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-velocity:left-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:initial-state:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-precontact:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-velocity:left-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:initial-state:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-precontact:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-velocity:left-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:initial-state:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-precontact:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-velocity:floor-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:initial-state:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-precontact:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-velocity:floor-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:initial-state:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-precontact:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-velocity:floor-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:initial-state:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-precontact:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-velocity:right-small",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:initial-state:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-precontact:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-velocity:right-medium",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:initial-state:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-precontact:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-velocity:right-large",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "name": "floor-dt-0.0010:free-fall-position",
+        "passed": true,
+        "detail": {
+          "max_error_m": 0.0004904999999998383,
+          "bound_m": 0.000981001
+        }
+      },
+      {
+        "name": "floor-dt-0.0010:rest-height",
+        "passed": true,
+        "detail": {
+          "max_error_m": 0.00016882863603621262,
+          "bound_m": 0.001
+        }
+      },
+      {
+        "name": "floor-dt-0.0010:settled-speed",
+        "passed": true,
+        "detail": {
+          "max_m_s": 4.228091401298202e-12
+        }
+      },
+      {
+        "name": "floor-dt-0.0010:rest-window",
+        "passed": true,
+        "detail": {
+          "max_displacement_m": 5.45778700011823e-13
+        }
+      },
+      {
+        "name": "floor-dt-0.0010:horizontal-drift",
+        "passed": true,
+        "detail": {
+          "max_drift_m": 0.0
+        }
+      },
+      {
+        "name": "floor:half-step-free-fall-convergence",
+        "passed": true,
+        "detail": {
+          "coarse_error_m": 0.0004904999999998383,
+          "fine_error_m": 0.0002452500000000857
+        }
+      },
+      {
+        "name": "floor:half-step-rest-agreement",
+        "passed": true,
+        "detail": {
+          "max_difference_m": 9.85853065849085e-12
+        }
+      },
+      {
+        "name": "bench:half-step-free-fall-convergence",
+        "passed": true,
+        "detail": {
+          "coarse_error_m": 0.0004904999999998383,
+          "fine_error_m": 0.0002452500000000857
+        }
+      },
+      {
+        "name": "bench:half-step-rest-agreement",
+        "passed": false,
+        "detail": {
+          "max_difference_m": 0.019999999990472833
+        }
+      },
+      {
+        "name": "geometry-effect-dt-0.001",
+        "passed": false,
+        "detail": {
+          "max_error_m": 0.02000000000002694,
+          "expected_height_changes_m": [
+            0.12,
+            0.12,
+            0.12,
+            0.0,
+            0.0,
+            0.0,
+            0.24,
+            0.24,
+            0.24
+          ]
+        }
+      },
+      {
+        "name": "geometry-effect-dt-0.0005",
+        "passed": true,
+        "detail": {
+          "max_error_m": 3.720912467031212e-13,
+          "expected_height_changes_m": [
+            0.12,
+            0.12,
+            0.12,
+            0.0,
+            0.0,
+            0.0,
+            0.24,
+            0.24,
+            0.24
+          ]
+        }
+      }
+    ],
+    "metrics": [
+      {
+        "case_id": "bench-dt-0.0005",
+        "free_fall_error_m": 0.0002452500000000857,
+        "rest_height_error_m": 0.00016882862654965525,
+        "final_speed_max_m_s": 5.5425390839414224e-14,
+        "horizontal_drift_max_m": 0.0,
+        "rest_window_displacement_max_m": 0.0
+      },
+      {
+        "case_id": "bench-dt-0.0010",
+        "free_fall_error_m": 0.0004904999999998383,
+        "rest_height_error_m": 0.019831171364016492,
+        "final_speed_max_m_s": 2.1728880630553233e-11,
+        "horizontal_drift_max_m": 0.0,
+        "rest_window_displacement_max_m": 0.020000000000642698
+      },
+      {
+        "case_id": "floor-dt-0.0005",
+        "free_fall_error_m": 0.0002452500000000857,
+        "rest_height_error_m": 0.00016882862617768196,
+        "final_speed_max_m_s": 6.856928219667324e-15,
+        "horizontal_drift_max_m": 0.0,
+        "rest_window_displacement_max_m": 0.0
+      },
+      {
+        "case_id": "floor-dt-0.0010",
+        "free_fall_error_m": 0.0004904999999998383,
+        "rest_height_error_m": 0.00016882863603621262,
+        "final_speed_max_m_s": 4.228091401298202e-12,
+        "horizontal_drift_max_m": 0.0,
+        "rest_window_displacement_max_m": 5.45778700011823e-13
+      }
+    ],
+    "counting": {
+      "distinct_initial_records": 9,
+      "world_variants": 2,
+      "timesteps": 2,
+      "simulation_cases": 4,
+      "object_trajectories": 36,
+      "definition": "Each case advances nine independent sphere contact probes for three simulated seconds. The same nine initial records repeat across two world variants and two timesteps. These are not unique lives or vendor executions."
+    },
+    "scope": "Authored rigid-body contact and free-fall check using the retained Cantos v3.3 model builder. This case is distinct from the original reconstructed room and does not reproduce its private geometry, height field, or scientific comparison.",
+    "method": "A separate standard-library process checks artifacts and derives free-fall, flat-support height and geometry-change predictions directly from the included scene and declared plan. It imports no simulator."
+  }
+}

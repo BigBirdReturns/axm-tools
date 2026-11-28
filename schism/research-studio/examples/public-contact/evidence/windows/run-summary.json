@@ -1,0 +1,38 @@
+{
+  "schema": "schism.contact-bench-run/1",
+  "passed": true,
+  "finished_utc": "2026-11-28T18:38:57.772138+00:00",
+  "source_manifest_sha256": "48608a0549e01e223f7ff5a4aa22b157d22772e03139589c2fe91da7b45f910e",
+  "results_sha256": "3044c204649a825c356517b2c05e71805d01c56fe16523b52e39f133f91cc375",
+  "verification_sha256": "de2bb58c6547c9ae8996e111b0d1566b4e23513c952c9ab1c20fc1ad13227663",
+  "negative_control_sha256": "213d8ef22e15049ea07cdbd8eb159ed913fa1d9ea6ee6e352a080318559aa6ac",
+  "simulation_cases": 4,
+  "distinct_initial_records": 9,
+  "object_trajectories": 36,
+  "checks_passed": 165,
+  "checks_total": 165,
+  "negative_control_rejected": true,
+  "commands": [
+    {
+      "script": "simulate.py",
+      "exit_code": 0
+    },
+    {
+      "script": "verify.py",
+      "exit_code": 0
+    },
+    {
+      "script": "verify.py",
+      "exit_code": 1
+    }
+  ],
+  "counting": {
+    "distinct_initial_records": 9,
+    "world_variants": 2,
+    "timesteps": 2,
+    "simulation_cases": 4,
+    "object_trajectories": 36,
+    "definition": "Each case advances nine independent sphere contact probes for three simulated seconds. The same nine initial records repeat across two world variants and two timesteps. These are not unique lives or vendor executions."
+  },
+  "scope": "Authored rigid-body contact and free-fall check using the retained Cantos v3.3 model builder. This case is distinct from the original reconstructed room and does not reproduce its private geometry, height field, or scientific comparison."
+}

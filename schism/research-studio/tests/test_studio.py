@@ -159,21 +159,28 @@ class StudioBoundaryTests(unittest.TestCase):
         studio.validate_catalog(catalog)
 
     def test_documentary_projection_binds_vendor_and_component_fields(self):
-        document = {"vendor": "Synthetic vendor", "notes": ["Documentary record"], "rows": 245}
+        document = {"vendor": "Synthetic vendor", "notes": ["Documentary record"], "rows": 245,
+                    "terms": [{"id": "fixture-terms", "summary": "Fixture restriction",
+                               "applies_to": "Fixture software", "exceptions": ["Separate fixture licence"]}]}
         self.source.write_text(json.dumps(document), encoding="utf-8")
         self.spec["sources"][0].update(
             expected_sha256=hashlib.sha256(self.source.read_bytes()).hexdigest(),
             expected_bytes=self.source.stat().st_size,
-            extract={"name": "/vendor", "notes": "/notes", "rows": "/rows"})
+            extract={"name": "/vendor", "notes": "/notes", "rows": "/rows", "terms": "/terms"})
         self.spec["catalog"]["campaigns"] = []
         self.spec["catalog"]["vendors"] = [{"id": "vendor", "state": "documentation_only",
-            "derive": {key: {"source_ref": "record-1", "field": key} for key in ("name", "notes")}}]
+            "derive": {key: {"source_ref": "record-1", "field": key} for key in ("name", "notes", "terms")}}]
         self.spec["catalog"]["components"] = [{"id": "catalog", "derive": {
             "row_count": {"source_ref": "record-1", "field": "rows"}}}]
         _, catalog = self.collect()
         self.assertEqual(catalog["vendors"][0]["name"], "Synthetic vendor")
+        self.assertEqual(catalog["vendors"][0]["terms"], document["terms"])
         self.assertEqual(catalog["components"][0]["row_count"], 245)
         self.assertTrue(studio.verify(self.catalog_path, [self.root])["passed"])
+        altered = copy.deepcopy(catalog)
+        altered["vendors"][0]["terms"][0]["exceptions"] = []
+        with self.assertRaisesRegex(ValueError, "differs from its source projection"):
+            studio.validate_catalog(altered)
         catalog["vendors"][0]["notes"] = ["Altered claim"]
         with self.assertRaisesRegex(ValueError, "differs from its source projection"):
             studio.validate_catalog(catalog)
@@ -181,6 +188,7 @@ class StudioBoundaryTests(unittest.TestCase):
         result, catalog = self.collect()
         self.assertEqual(result["unverified"], 1)
         self.assertIsNone(catalog["vendors"][0]["name"])
+        self.assertIsNone(catalog["vendors"][0]["terms"])
         self.assertIsNone(catalog["components"][0]["row_count"])
 
     def test_vendor_execution_identity_is_preserved_from_source(self):

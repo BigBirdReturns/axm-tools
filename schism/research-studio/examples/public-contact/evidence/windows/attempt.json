@@ -1,0 +1,84 @@
+{
+  "schema": "schism.contact-bench-attempt/1",
+  "state": "simulation_completed",
+  "started_utc": "2026-11-28T18:38:56.413714+00:00",
+  "source_manifest_sha256": "48608a0549e01e223f7ff5a4aa22b157d22772e03139589c2fe91da7b45f910e",
+  "simulation_pid": 33744,
+  "new_simulation": true,
+  "cases_completed": 4,
+  "runtime": {
+    "python": "3.13.15",
+    "system": "Windows",
+    "machine": "AMD64",
+    "packages": {
+      "numpy": "2.3.5",
+      "scipy": "1.18.1",
+      "mujoco-core": "4.0.1"
+    }
+  },
+  "outputs": {
+    "model-floor-dt-0.0010.xml": {
+      "sha256": "99e072f1281d8cd2a4d4cd6974e6442ee260fe563821ec8ce8541c067180d66e",
+      "bytes": 1736
+    },
+    "replay-floor-dt-0.0010.json": {
+      "sha256": "6a954b6a201cd7efffbc7808706ef13010e23023168492b3878e64a298785d9a",
+      "bytes": 115080
+    },
+    "model-floor-dt-0.0005.xml": {
+      "sha256": "e4bbaba4cf47390e480e67163f25452aa8f1f516779be314cbf3c67d271c0b21",
+      "bytes": 1737
+    },
+    "replay-floor-dt-0.0005.json": {
+      "sha256": "25800fc08a4e8621adf3172bc10ac70d0c7103a40d044bc5943c9c8340c5c58a",
+      "bytes": 115080
+    },
+    "model-bench-dt-0.0010.xml": {
+      "sha256": "9683341f9ac54229215dcdd5ad2d865c559134f6449ade6e80390df2487df80c",
+      "bytes": 1941
+    },
+    "replay-bench-dt-0.0010.json": {
+      "sha256": "3552b131bd58781f80988109e8ee526b7369871241cd9ecd1a0c8a4becd6992d",
+      "bytes": 114658
+    },
+    "model-bench-dt-0.0005.xml": {
+      "sha256": "9d46331664f41b6d65067286408adc0ff875b0aa4b2a0548efe3fa4024aa9632",
+      "bytes": 1942
+    },
+    "replay-bench-dt-0.0005.json": {
+      "sha256": "649b6365721b9a1fed9ad3b9174cead1d9eefd275bf568655e5d7c5a641f9f51",
+      "bytes": 114774
+    },
+    "results.json": {
+      "sha256": "3044c204649a825c356517b2c05e71805d01c56fe16523b52e39f133f91cc375",
+      "bytes": 1135101
+    }
+  },
+  "engine_version": "4.0.1",
+  "renderer": "none",
+  "gpu_used": false,
+  "case_timings": [
+    {
+      "case_id": "floor-dt-0.0010",
+      "elapsed_s": 0.06090289997518994,
+      "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+    },
+    {
+      "case_id": "floor-dt-0.0005",
+      "elapsed_s": 0.10482470001443289,
+      "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+    },
+    {
+      "case_id": "bench-dt-0.0010",
+      "elapsed_s": 0.0624402999819722,
+      "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+    },
+    {
+      "case_id": "bench-dt-0.0005",
+      "elapsed_s": 0.11362820002250373,
+      "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+    }
+  ],
+  "ended_utc": "2026-11-28T18:38:57.358759+00:00",
+  "elapsed_s": 0.9034276999882422
+}

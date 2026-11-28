@@ -1,0 +1,333 @@
+{
+  "schema": "schism.contact-bench-cross-host/1",
+  "experiment_id": "contact-bench-v1",
+  "passed": true,
+  "source_manifest_sha256": "48608a0549e01e223f7ff5a4aa22b157d22772e03139589c2fe91da7b45f910e",
+  "comparison_script_sha256": "72095bc871a60239b5726ffe2496796a796bb504d0760aef0da440202dbab152",
+  "comparison_method": "Verify source and retained artifact identities, match case/sphere/time-grid metadata, and independently subtract every recorded position and velocity scalar using the Python standard library.",
+  "scope": "Authored rigid-body contact and free-fall check using the retained Cantos v3.3 model builder. This case is distinct from the original reconstructed room and does not reproduce its private geometry, height field, or scientific comparison.",
+  "counting_per_host": {
+    "distinct_initial_records": 9,
+    "world_variants": 2,
+    "timesteps": 2,
+    "simulation_cases": 4,
+    "object_trajectories": 36,
+    "definition": "Each case advances nine independent sphere contact probes for three simulated seconds. The same nine initial records repeat across two world variants and two timesteps. These are not unique lives or vendor executions."
+  },
+  "declared_acceptance_per_run": {
+    "rest_height_error_m": 0.001,
+    "settled_speed_m_s": 0.0001,
+    "rest_window_displacement_m": 0.0001,
+    "horizontal_drift_m": 1e-08,
+    "free_fall_error_bound": "gravity * check_time * timestep + 1e-9 metres",
+    "free_fall_velocity_error_m_s": 1e-09,
+    "half_step_error_ratio_max": 0.55,
+    "half_step_rest_difference_m": 0.001,
+    "geometry_height_difference_error_m": 0.002
+  },
+  "cross_host_tolerance": null,
+  "cross_host_interpretation": "The comparison reports observed differences. Each host passed the experiment's previously declared scientific bounds independently. Exact equality in these two environments does not claim universal bitwise reproducibility.",
+  "comparison": {
+    "position_values_compared": 16308,
+    "velocity_values_compared": 16308,
+    "max_abs_position_delta_m": 0.0,
+    "max_abs_velocity_delta_m_s": 0.0,
+    "results_byte_identical": true,
+    "scientific_artifact_byte_identity": {
+      "model-bench-dt-0.0005.xml": false,
+      "model-bench-dt-0.0010.xml": false,
+      "model-floor-dt-0.0005.xml": false,
+      "model-floor-dt-0.0010.xml": false,
+      "replay-bench-dt-0.0005.json": true,
+      "replay-bench-dt-0.0010.json": true,
+      "replay-floor-dt-0.0005.json": true,
+      "replay-floor-dt-0.0010.json": true,
+      "results.json": true
+    },
+    "model_text_equal_after_newline_normalization": {
+      "model-bench-dt-0.0005.xml": true,
+      "model-bench-dt-0.0010.xml": true,
+      "model-floor-dt-0.0005.xml": true,
+      "model-floor-dt-0.0010.xml": true
+    },
+    "model_serialization_note": "Retained Windows XML uses CRLF; retained Linux XML uses LF. Original artifact bytes and their distinct digests remain preserved."
+  },
+  "runs": {
+    "linux": {
+      "runtime": {
+        "python": "3.14.4",
+        "system": "Linux",
+        "machine": "x86_64",
+        "packages": {
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "mujoco-core": "4.0.1"
+        }
+      },
+      "simulation_elapsed_s": 0.6570313739939593,
+      "simulation_elapsed_scope": "Simulator process including imports, case construction, integration and output serialization; not dependency installation",
+      "case_timings": [
+        {
+          "case_id": "floor-dt-0.0010",
+          "elapsed_s": 0.07398451498011127,
+          "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+        },
+        {
+          "case_id": "floor-dt-0.0005",
+          "elapsed_s": 0.1423832550062798,
+          "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+        },
+        {
+          "case_id": "bench-dt-0.0010",
+          "elapsed_s": 0.08089519699569792,
+          "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+        },
+        {
+          "case_id": "bench-dt-0.0005",
+          "elapsed_s": 0.1540437249932438,
+          "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+        }
+      ],
+      "checks_passed": 165,
+      "checks_total": 165,
+      "negative_control_rejected": true,
+      "negative_control_failed_checks": [
+        "bench-dt-0.0010:replay-preserves-trajectories",
+        "bench-dt-0.0010:rest-height",
+        "bench-dt-0.0010:rest-window",
+        "bench:half-step-rest-agreement",
+        "geometry-effect-dt-0.001"
+      ],
+      "metrics": [
+        {
+          "case_id": "bench-dt-0.0005",
+          "free_fall_error_m": 0.0002452500000000857,
+          "rest_height_error_m": 0.00016882862654965525,
+          "final_speed_max_m_s": 5.5425390839414224e-14,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 0.0
+        },
+        {
+          "case_id": "bench-dt-0.0010",
+          "free_fall_error_m": 0.0004904999999998383,
+          "rest_height_error_m": 0.00016882863638884027,
+          "final_speed_max_m_s": 2.1728880630553233e-11,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 6.427081089555031e-13
+        },
+        {
+          "case_id": "floor-dt-0.0005",
+          "free_fall_error_m": 0.0002452500000000857,
+          "rest_height_error_m": 0.00016882862617768196,
+          "final_speed_max_m_s": 6.856928219667324e-15,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 0.0
+        },
+        {
+          "case_id": "floor-dt-0.0010",
+          "free_fall_error_m": 0.0004904999999998383,
+          "rest_height_error_m": 0.00016882863603621262,
+          "final_speed_max_m_s": 4.228091401298202e-12,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 5.45778700011823e-13
+        }
+      ],
+      "artifacts": {
+        "attempt.json": {
+          "sha256": "8d2fa0211b6f98f095c65c72f8b4a5de14ff5f7d0005f814707f3bcf0c7eb881",
+          "bytes": 2808
+        },
+        "model-bench-dt-0.0005.xml": {
+          "sha256": "3ec85223ba597440a09553749d3e8ae84430e62b19267cc432279cf3fcda0729",
+          "bytes": 1895
+        },
+        "model-bench-dt-0.0010.xml": {
+          "sha256": "ed2b63b5fe29e5bda4c7353b257029754aa77e7c41d136ed7ca11f4e51d97e22",
+          "bytes": 1894
+        },
+        "model-floor-dt-0.0005.xml": {
+          "sha256": "4e6cbda2edd13f7f8ed2f07320050ed47482f03656e0c8636eb9ab44263a8c83",
+          "bytes": 1692
+        },
+        "model-floor-dt-0.0010.xml": {
+          "sha256": "593a6213913ffea83e964303f9111a4833a06e4655aba4570a9b9f68af2c5163",
+          "bytes": 1691
+        },
+        "negative-control.json": {
+          "sha256": "d92a95047fe7e79a505f795fd37ba4ed5673ab68fcc9c2b309284483dee3b8dd",
+          "bytes": 26033
+        },
+        "replay-bench-dt-0.0005.json": {
+          "sha256": "649b6365721b9a1fed9ad3b9174cead1d9eefd275bf568655e5d7c5a641f9f51",
+          "bytes": 114774
+        },
+        "replay-bench-dt-0.0010.json": {
+          "sha256": "3552b131bd58781f80988109e8ee526b7369871241cd9ecd1a0c8a4becd6992d",
+          "bytes": 114658
+        },
+        "replay-floor-dt-0.0005.json": {
+          "sha256": "25800fc08a4e8621adf3172bc10ac70d0c7103a40d044bc5943c9c8340c5c58a",
+          "bytes": 115080
+        },
+        "replay-floor-dt-0.0010.json": {
+          "sha256": "6a954b6a201cd7efffbc7808706ef13010e23023168492b3878e64a298785d9a",
+          "bytes": 115080
+        },
+        "results.json": {
+          "sha256": "3044c204649a825c356517b2c05e71805d01c56fe16523b52e39f133f91cc375",
+          "bytes": 1135101
+        },
+        "run-summary.json": {
+          "sha256": "e7f074bb9693ecbf06d4daff5f70e6f643c28ef68eef005478afb62268f4db6d",
+          "bytes": 1522
+        },
+        "source-check.json": {
+          "sha256": "86ebe20539e884db60f8c35d6419cf958a062b9c660f3daba2bf772534782cad",
+          "bytes": 1799
+        },
+        "verification.json": {
+          "sha256": "f8818485082e36a6607c3ff277b52363d0467dba651bb6f110b8d7fc6e4e9974",
+          "bytes": 23304
+        }
+      }
+    },
+    "windows": {
+      "runtime": {
+        "python": "3.13.15",
+        "system": "Windows",
+        "machine": "AMD64",
+        "packages": {
+          "numpy": "2.3.5",
+          "scipy": "1.18.1",
+          "mujoco-core": "4.0.1"
+        }
+      },
+      "simulation_elapsed_s": 0.9034276999882422,
+      "simulation_elapsed_scope": "Simulator process including imports, case construction, integration and output serialization; not dependency installation",
+      "case_timings": [
+        {
+          "case_id": "floor-dt-0.0010",
+          "elapsed_s": 0.06090289997518994,
+          "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+        },
+        {
+          "case_id": "floor-dt-0.0005",
+          "elapsed_s": 0.10482470001443289,
+          "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+        },
+        {
+          "case_id": "bench-dt-0.0010",
+          "elapsed_s": 0.0624402999819722,
+          "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+        },
+        {
+          "case_id": "bench-dt-0.0005",
+          "elapsed_s": 0.11362820002250373,
+          "scope": "Model construction, CPU integration, trajectory recording and case artifact serialization"
+        }
+      ],
+      "checks_passed": 165,
+      "checks_total": 165,
+      "negative_control_rejected": true,
+      "negative_control_failed_checks": [
+        "bench-dt-0.0010:replay-preserves-trajectories",
+        "bench-dt-0.0010:rest-height",
+        "bench-dt-0.0010:rest-window",
+        "bench:half-step-rest-agreement",
+        "geometry-effect-dt-0.001"
+      ],
+      "metrics": [
+        {
+          "case_id": "bench-dt-0.0005",
+          "free_fall_error_m": 0.0002452500000000857,
+          "rest_height_error_m": 0.00016882862654965525,
+          "final_speed_max_m_s": 5.5425390839414224e-14,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 0.0
+        },
+        {
+          "case_id": "bench-dt-0.0010",
+          "free_fall_error_m": 0.0004904999999998383,
+          "rest_height_error_m": 0.00016882863638884027,
+          "final_speed_max_m_s": 2.1728880630553233e-11,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 6.427081089555031e-13
+        },
+        {
+          "case_id": "floor-dt-0.0005",
+          "free_fall_error_m": 0.0002452500000000857,
+          "rest_height_error_m": 0.00016882862617768196,
+          "final_speed_max_m_s": 6.856928219667324e-15,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 0.0
+        },
+        {
+          "case_id": "floor-dt-0.0010",
+          "free_fall_error_m": 0.0004904999999998383,
+          "rest_height_error_m": 0.00016882863603621262,
+          "final_speed_max_m_s": 4.228091401298202e-12,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 5.45778700011823e-13
+        }
+      ],
+      "artifacts": {
+        "attempt.json": {
+          "sha256": "c881678c6916c9c9a06ebfa2ae512b17841571ec1800974b6a9f6eaa27653435",
+          "bytes": 2810
+        },
+        "model-bench-dt-0.0005.xml": {
+          "sha256": "9d46331664f41b6d65067286408adc0ff875b0aa4b2a0548efe3fa4024aa9632",
+          "bytes": 1942
+        },
+        "model-bench-dt-0.0010.xml": {
+          "sha256": "9683341f9ac54229215dcdd5ad2d865c559134f6449ade6e80390df2487df80c",
+          "bytes": 1941
+        },
+        "model-floor-dt-0.0005.xml": {
+          "sha256": "e4bbaba4cf47390e480e67163f25452aa8f1f516779be314cbf3c67d271c0b21",
+          "bytes": 1737
+        },
+        "model-floor-dt-0.0010.xml": {
+          "sha256": "99e072f1281d8cd2a4d4cd6974e6442ee260fe563821ec8ce8541c067180d66e",
+          "bytes": 1736
+        },
+        "negative-control.json": {
+          "sha256": "213d8ef22e15049ea07cdbd8eb159ed913fa1d9ea6ee6e352a080318559aa6ac",
+          "bytes": 26032
+        },
+        "replay-bench-dt-0.0005.json": {
+          "sha256": "649b6365721b9a1fed9ad3b9174cead1d9eefd275bf568655e5d7c5a641f9f51",
+          "bytes": 114774
+        },
+        "replay-bench-dt-0.0010.json": {
+          "sha256": "3552b131bd58781f80988109e8ee526b7369871241cd9ecd1a0c8a4becd6992d",
+          "bytes": 114658
+        },
+        "replay-floor-dt-0.0005.json": {
+          "sha256": "25800fc08a4e8621adf3172bc10ac70d0c7103a40d044bc5943c9c8340c5c58a",
+          "bytes": 115080
+        },
+        "replay-floor-dt-0.0010.json": {
+          "sha256": "6a954b6a201cd7efffbc7808706ef13010e23023168492b3878e64a298785d9a",
+          "bytes": 115080
+        },
+        "results.json": {
+          "sha256": "3044c204649a825c356517b2c05e71805d01c56fe16523b52e39f133f91cc375",
+          "bytes": 1135101
+        },
+        "run-summary.json": {
+          "sha256": "5f85378b88d622a0a1fd20ba858c43c57f3f18c506ffdbb33694d4c100dd8074",
+          "bytes": 1522
+        },
+        "source-check.json": {
+          "sha256": "86ebe20539e884db60f8c35d6419cf958a062b9c660f3daba2bf772534782cad",
+          "bytes": 1799
+        },
+        "verification.json": {
+          "sha256": "de2bb58c6547c9ae8996e111b0d1566b4e23513c952c9ab1c20fc1ad13227663",
+          "bytes": 23303
+        }
+      }
+    }
+  }
+}

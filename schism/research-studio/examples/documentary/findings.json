@@ -1,12 +1,13 @@
 {
   "schema": "schism.vendor-findings/1",
-  "id": "vendor-findings-r01",
+  "id": "vendor-findings-r02",
   "title": "Vendor openness and substitution findings",
-  "reviewed_at": "2026-11-28T07:35:07.274852+00:00",
+  "reviewed_at": "2026-11-28T18:35:05.719441+00:00",
   "evidence_window": {
     "original_ledger_date": "2026-11-27",
     "primary_addendum_date": "2026-11-28",
-    "scope": "Retained 17-vendor documentary ledger, normalized projection, primary-source addendum and original aggregate findings page."
+    "scope": "Retained 17-vendor documentary ledger, normalized projection, primary-source addendum, original aggregate finding and current scoped terms/attribution readings.",
+    "terms_and_attribution_review_date": "2026-11-28"
   },
   "classification_unit": "vendor_record",
   "counts": {
@@ -31,7 +32,7 @@
     "The lower-layer finding is bounded to the reviewed evidence. The original review allowed at most eight searches and eight page reads per vendor; an unretrieved result is not proof of global absence.",
     "The original opposite-claim category records Castelion and Saronic vertical-integration statements. Vertical integration alone does not establish closed interfaces.",
     "Retained quote matching establishes presence of cited wording. Claim truth, applicability and execution remain separate questions.",
-    "The original claimed-open page predates current primary-source corrections; its former readable-terms total and unqualified contract statements are not incorporated into these counts."
+    "The four included terms readings preserve document scope, separately licensed components, approved programs, written amendments and customer-specific boundaries. They establish particular controls rather than a binary whole-vendor licence verdict."
   ],
   "derivation": {
     "openness": "Count original ledger records where claim.kind equals open-claim.",
@@ -42,11 +43,22 @@
   "projection": {
     "kind": "public_documentary_excerpt",
     "retained_findings_sha256": "ba0ce16c53c524e445fdc1b59a1fc32da8dfc24fc9f75a714a34d77d23205819",
-    "scope": "Authored summaries and public citations from the dated vendor review. Local collection checks these included bytes and their projections; it does not fetch or reverify the cited websites."
+    "scope": "Authored summaries and public citations from the dated vendor review. Local collection checks these included bytes and their projections; it does not fetch or reverify the cited websites.",
+    "parent_public_findings_sha256": "34c2ca7b421e1d9baff417b806e1b1cefa1716b96a0bc7578e3d44b5306bf6ea",
+    "review_inputs": [
+      {
+        "id": "terms-review.json",
+        "sha256": "340fb6e92caf1d995ecd117e78e580cee0edb5b5175ba43a36d4c5dca4083443"
+      },
+      {
+        "id": "dunedain-review.json",
+        "sha256": "12c109765184daeec186587cabe51d09158704491925604ef7a75cd5d5da5ec1"
+      }
+    ]
   },
-  "review_date_local": "2026-11-27",
+  "review_date_local": "2026-11-28",
   "review_timezone": "America/Los_Angeles",
-  "source_date_basis": "The retained primary_addendum_date and reviewed_at use UTC; that addendum occurred on 27 November 2026 Pacific.",
+  "source_date_basis": "The original 27 November Pacific review and 28 November UTC addendum are preserved in review_history. This revision rereads four terms documents and corrects Dunedain attribution on 28 November Pacific.",
   "metrics": [
     {
       "label": "Vendor records",
@@ -103,6 +115,12 @@
           "dimension": "published_demonstration",
           "url": "https://www.linkedin.com/posts/anduril_yfq-44a-flies-with-mission-autonomy-software-activity-7432801730733547520--oUi",
           "source_level": "primary_company_post_read"
+        },
+        {
+          "dimension": "terms",
+          "url": "https://developer.anduril.com/license",
+          "source_level": "primary_document_read",
+          "document_title": "Anduril Lattice SDK licence"
         }
       ],
       "documentary_evidence": {
@@ -118,6 +136,33 @@
         "Participants: Anduril and Shield AI on the same YFQ-44A; US Air Force program official described the flight.",
         "Mission-autonomy software exchanged; lower-layer substitution is not demonstrated in the retained accounts.",
         "Public citations: https://breakingdefense.com/2024/12/decentralizing-battle-data-cdao-anduril-open-tactical-mesh-to-third-party-developers ; https://www.airandspaceforces.com/anduril-cca-switches-ai-pilots-midflight ; https://www.linkedin.com/posts/anduril_yfq-44a-flies-with-mission-autonomy-software-activity-7432801730733547520--oUi"
+      ],
+      "terms": [
+        {
+          "id": "anduril-sdk-terms",
+          "vendor_id": "anduril",
+          "status": "primary_text_read",
+          "document_title": "Anduril Lattice SDK licence",
+          "source_url": "https://developer.anduril.com/license",
+          "source_version": "Undated live page, reread 2026-11-28",
+          "sections": [
+            "1.4",
+            "3.1",
+            "3.2",
+            "3.5",
+            "4.1"
+          ],
+          "controls": "Compatibility decisions and permitted SDK use",
+          "summary": "Anduril decides compatibility; the revocable SDK licence permits development for compatible Lattice implementations.",
+          "excerpt": "The determination of a compatible implementation is solely at the discretion of Anduril.",
+          "applies_to": "Use of the Lattice SDK under this agreement.",
+          "exceptions": [
+            "Section 3.5 assigns separately licensed open-source components solely to their respective open-source licences.",
+            "Section 3.2 permits other-platform development without this SDK; section 4.1 preserves the developer's application IP."
+          ],
+          "limits": "This SDK agreement establishes neither every component's licence nor every customer's negotiated rights. Application ownership and SDK permissions remain distinct.",
+          "reviewed_on": "2026-11-28"
+        }
       ]
     },
     {
@@ -163,7 +208,8 @@
         "Participants: Applied Intuition and other autonomy partners inside Northrop Grumman's retained Prism framework on its Talon IQ testbed.",
         "Partner autonomy-component transfer within Prism; this does not establish replacement of Prism or lower layers.",
         "Public citations: https://www.appliedintuition.com/press-releases/av-applied-intuition-advance-uncrewed-teaming ; https://www.janes.com/defence-intelligence-insights/defence-news/air/northrop-grumman-completes-eighth-mission-autonomy-test-flight-proving-mid-flight-software-swap ; https://www.appliedintuition.com/press-releases/applied-intuition-achieves-full-partner-integration-talon-iq"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "auterion",
@@ -181,6 +227,18 @@
         {
           "dimension": "published_demonstration",
           "url": "https://militarnyi.com/en/news/nemyx-system-tested-in-germany-enabling-a-swarm-of-drones-to-strike-tanks/"
+        },
+        {
+          "dimension": "terms",
+          "url": "https://auterion.com/eula/",
+          "source_level": "primary_document_read",
+          "document_title": "Auterion software/services EULA"
+        },
+        {
+          "dimension": "terms_version_corroboration",
+          "url": "https://auterion.com/wp-content/uploads/2023/05/2022.11.10.-EULA-US.pdf",
+          "source_level": "primary_document_read",
+          "document_title": "Official alternate edition"
         }
       ],
       "documentary_evidence": {
@@ -194,6 +252,44 @@
         "The retained record describes a company-reported multi-manufacturer demonstration; it does not describe replacing Auterion software.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://auterion.com/auterion-raises-130-million-series-b-as-their-ai-enabled-software-powering-low-cost-commercial-hardware-at-scale-transforms-warfare/ ; https://militarnyi.com/en/news/nemyx-system-tested-in-germany-enabling-a-swarm-of-drones-to-strike-tanks/"
+      ],
+      "terms": [
+        {
+          "id": "auterion-benchmark-terms",
+          "vendor_id": "auterion",
+          "status": "primary_text_read",
+          "document_title": "Auterion software/services EULA",
+          "source_url": "https://auterion.com/eula/",
+          "source_version": "Undated live HTML, reread 2026-11-28",
+          "sections": [
+            "1",
+            "2",
+            "6(e)",
+            "19(b)"
+          ],
+          "controls": "Disclosure of covered-software and hosted-service benchmarks",
+          "summary": "Section 6(e) prohibits disclosing covered benchmark results to third parties, including results obtained without Auterion's assistance.",
+          "excerpt": "disclose the results of any benchmarking of the Software",
+          "applies_to": "Software and Hosted Services covered by the agreement and applicable order/use.",
+          "exceptions": [
+            "Section 2 preserves separate open-source and third-party licence rights.",
+            "Section 19(b) permits signed amendments and explicit written waivers; no waiver for this project was established."
+          ],
+          "limits": "Treat a benchmark of covered Auterion software separately from a test of independently licensed components. The reviewed records establish no local Auterion execution or contractual assent.",
+          "corroborating_documents": [
+            {
+              "source_url": "https://auterion.com/wp-content/uploads/2023/05/2022.11.10.-EULA-US.pdf",
+              "source_version": "2022-11-10 US EULA, official PDF",
+              "sections": [
+                "2",
+                "6(e)",
+                "18(b)"
+              ],
+              "note": "Also restricts benchmark disclosure; covers Software and describes a perpetual, revocable licence. Preserve its numbering and duration separately from the HTML subscription terms."
+            }
+          ],
+          "reviewed_on": "2026-11-28"
+        }
       ]
     },
     {
@@ -221,7 +317,8 @@
         "The bounded retained search retrieved partnership and planned-test accounts without a completed software-substitution result.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://www.castelion.com/about-us/"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "darkhive",
@@ -252,38 +349,57 @@
         "A partner case study reports interface compatibility. The retained search provides no software-removal or replacement result.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://www.darkhive.com/post/darkhive-inc-closes-4m-seed-round-to-scale-development-of-low-cost-autonomous-drones-for-defense-a ; https://doodlelabs.com/case-studies/darkhive"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "dunedain",
       "name": "Dunedain",
       "claim_class": "open-claim",
-      "claim_scope": "Operator owns integration; extensible API connects Warmind to any C2 platform",
+      "claim_scope": "Company claims two-way interoperability with existing C2 systems; its CEO describes operator-led integration through the Warmind API.",
       "public_evidence_class": "reported_integration",
-      "public_evidence_summary": "The same account reports Warmind/Lattice integration, without replacement of either vendor's software.",
+      "public_evidence_summary": "Dunedain's company page names Lattice among connected systems. CEO Mack Ohlinger reports a Warmind/Lattice integration at an Army hackathon. These company accounts establish reported integration at the stated scope; no vendor-replacement result is supplied.",
       "local_execution_status": "not_established",
       "public_citations": [
         {
           "dimension": "claim",
-          "url": "https://www.linkedin.com/in/matthew-k-kane/"
+          "url": "https://www.linkedin.com/company/dunedain-systems",
+          "source_level": "primary_company_statement_read"
         },
         {
           "dimension": "published_demonstration",
-          "url": "https://www.linkedin.com/in/matthew-k-kane/"
+          "url": "https://www.linkedin.com/posts/mack2_warmind-is-officially-jailbroken-we-just-activity-7468292735356264448-rzYq",
+          "source_level": "primary_participant_account_read"
+        },
+        {
+          "dimension": "speaker_role",
+          "url": "https://www.dunedainsystems.com/",
+          "source_level": "primary_company_search_extract"
         }
       ],
       "documentary_evidence": {
         "published_demonstration": {
           "class": "reported_integration",
-          "summary": "The same account reports Warmind/Lattice integration, without replacement of either vendor's software."
+          "summary": "Company interoperability statement and attributed CEO integration report; no substitution result or local execution receipt.",
+          "source_url": "https://www.linkedin.com/posts/mack2_warmind-is-officially-jailbroken-we-just-activity-7468292735356264448-rzYq",
+          "attribution": "Mack Ohlinger; participant account, with CEO role supported by company-site search extract"
+        },
+        "local_execution": {
+          "status": "not_established"
         }
       },
       "notes": [
-        "Claim: Operator owns integration; extensible API connects Warmind to any C2 platform",
-        "The same account reports Warmind/Lattice integration, without replacement of either vendor's software.",
-        "Local vendor execution: not established by this record.",
-        "Public citations: https://www.linkedin.com/in/matthew-k-kane/ ; https://www.linkedin.com/in/matthew-k-kane/"
-      ]
+        "Company-published interoperability wording and the original integration post replace the former profile-only citation.",
+        "The company's claimed MOSA validation remains a company assertion in this record."
+      ],
+      "source_history": [
+        {
+          "status": "superseded_profile_only_citation",
+          "url": "https://www.linkedin.com/in/matthew-k-kane/",
+          "reason": "Replaced by company statement, canonical participant post and role attribution; historical citation is retained for provenance."
+        }
+      ],
+      "terms": []
     },
     {
       "id": "epirus",
@@ -314,7 +430,8 @@
         "The retained press account reports network integration, with material test details and results undisclosed. It supplies no software-substitution result.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://www.epirusinc.com/electronic-warfare ; https://defensewarroom.com/2026/10/03/epirus-leonidas-hpm-operation-jailbreak/"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "firestorm",
@@ -345,7 +462,8 @@
         "The retained government event report concerns manufacturing demonstrations. It supplies no software-substitution result.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://launchfirestorm.wixsite.com/firestorm-labs/post/xcell-advancing-expeditionary-defense-manufacturing ; https://nps.edu/-/lasers-destroy-drones-as-additive-manufacturing-builds-them"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "helsing",
@@ -381,7 +499,8 @@
         "The retained record describes Altra/SitaWare integration, without replacing Altra.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://helsing.ai/altra ; https://www.janes.com/osint-insights/defence-news/security/dsei-2025-helsing-and-systematic-partner-on-swarming-recce-strike-c2-system ; https://helsing.ai/altra"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "neros",
@@ -408,7 +527,8 @@
         "The bounded search retrieved modularity and interoperability statements without an Archer software-substitution result.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://github.com/Neros-Technologies/APEX"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "palantir",
@@ -422,6 +542,12 @@
         {
           "dimension": "claim",
           "url": "https://www.palantir.com/assets/xrfr7uokpv1b/7BxLPkTqJU9QhLTQCjJMo6/eed1457949dc2d1cd6b6e71936c0aa9c/Enabling_Interoperability_and_Embracing_Openness_with_Foundry.pdf"
+        },
+        {
+          "dimension": "terms",
+          "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828025026244/exhibit1010-sx1.htm",
+          "source_level": "primary_document_read",
+          "document_title": "Voyager Foundry customer agreement"
         }
       ],
       "documentary_evidence": {
@@ -435,6 +561,31 @@
         "The bounded search retrieved integration accounts without removal of Palantir software.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://www.palantir.com/assets/xrfr7uokpv1b/7BxLPkTqJU9QhLTQCjJMo6/eed1457949dc2d1cd6b6e71936c0aa9c/Enabling_Interoperability_and_Embracing_Openness_with_Foundry.pdf"
+      ],
+      "terms": [
+        {
+          "id": "palantir-voyager-terms",
+          "vendor_id": "palantir",
+          "status": "primary_contract_read",
+          "document_title": "Voyager Foundry customer agreement",
+          "source_url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828025026244/exhibit1010-sx1.htm",
+          "source_version": "Voyager Space Holdings/Palantir exhibit, signed 2024-09-23; amended order effective 2024-04-01",
+          "sections": [
+            "Amended Order Form 1, Terms 1",
+            "5.1",
+            "8.3"
+          ],
+          "controls": "Customer data retrieval after termination",
+          "summary": "Section 8.3 provides thirty days of retrieval-only service access if the customer requests it after termination or expiration, followed by deletion of customer data.",
+          "excerpt": null,
+          "applies_to": "This filed Voyager customer agreement and its incorporated orders.",
+          "exceptions": [
+            "The security-metadata retention exception lasts two years after the last logged event and includes specified security-related customer information.",
+            "Section 5.1 preserves customer-data ownership; the amended order takes precedence over conflicting agreement provisions."
+          ],
+          "limits": "This exhibit is one customer's agreement. It establishes neither universal Palantir terms nor a guaranteed export format; ownership alone specifies no migration performance.",
+          "reviewed_on": "2026-11-28"
+        }
       ]
     },
     {
@@ -466,7 +617,8 @@
         "The retained account describes a multi-partner exercise connected through MOSAIC UXS, without replacing that software.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://quantum-systems.com/blog/2025/06/03/quantum-systems-launches-mosaic-uxs/ ; https://www.suasnews.com/2026/10/quantum-systems-demonstrates-integrated-multi-domain-operations-at-forward-edge-2026/"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "red-cat",
@@ -497,7 +649,8 @@
         "A partner release reports third-party software on two platforms. It supplies no removal or replacement of vendor software.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://ir.redcatholdings.com/news-events/press-releases/detail/191/red-cats-teal-drones-black-widow-system-approved-for-nato-nspa-catalogue ; https://www.palladyneai.com/press-releases/palladyne-ai-and-red-cat-announce-successful-completion-of-cross-platform-collaborative-drone-flight/"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "rune",
@@ -528,7 +681,8 @@
         "The retained account reports partner logistics integration, without replacing Rune software.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://runetech.co/ ; https://www.militaryaerospace.com/uncrewed/article/55404561/rune-havoc-integrate-logistics-software-with-autonomous-aircraft"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "saronic",
@@ -559,7 +713,8 @@
         "The retained secondary account describes integration with Lattice. It supplies no replacement of Saronic's software; a government test report was not read.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://www.prnewswire.com/news-releases/saronic-unveils-echelon-a-unified-platform-for-mission-planning-simulation-and-command-and-control-of-autonomous-surface-vessels-302517335.html ; https://theinnovationattorney.substack.com/p/saronic-technologies-autonomous-surface"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "shield-ai",
@@ -604,7 +759,8 @@
         "Participants: Shield AI and the government reference autonomy stack on a GA-ASI-owned MQ-20 during an Air Force Test Center exercise.",
         "Aircraft owner reports a midflight change of autonomy systems; the source is a participant account of the government exercise.",
         "Public citations: https://shield.ai/hivemind/ ; https://www.overtdefense.com/2025/03/07/general-atomics-avenger-ucav-demonstrates-in-flight-autonomy-system-swap/ ; https://www.ga-asi.com/ga-asi-flies-government-reference-autonomy-stack-at-orange-flag-25-1"
-      ]
+      ],
+      "terms": []
     },
     {
       "id": "skydio",
@@ -618,6 +774,12 @@
         {
           "dimension": "claim",
           "url": "https://www.skydio.com/developer-tools"
+        },
+        {
+          "dimension": "terms",
+          "url": "https://www.skydio.com/legal/api-terms-of-service",
+          "source_level": "primary_document_read",
+          "document_title": "Skydio API/ICD terms"
         }
       ],
       "documentary_evidence": {
@@ -631,7 +793,61 @@
         "The bounded retained search retrieved no software-substitution result.",
         "Local vendor execution: not established by this record.",
         "Public citations: https://www.skydio.com/developer-tools"
+      ],
+      "terms": [
+        {
+          "id": "skydio-api-terms",
+          "vendor_id": "skydio",
+          "status": "primary_text_read",
+          "document_title": "Skydio API/ICD terms",
+          "source_url": "https://www.skydio.com/legal/api-terms-of-service",
+          "source_version": "Undated current page; linked previous edition spans 2025-11-13 through 2026-08-10",
+          "sections": [
+            "preamble",
+            "2",
+            "3",
+            "6",
+            "11",
+            "16"
+          ],
+          "controls": "API/ICD access and commercial distribution",
+          "summary": "Section 6 limits API use to internal business use and conditions commercial distribution, including freemium or paid-product integrations, on approval or an approved program.",
+          "excerpt": "prior written approval or participation in a Skydio-approved program",
+          "applies_to": "Applications or products using the covered APIs or ICDs.",
+          "exceptions": [
+            "Mutually agreed written API/ICD terms prevail where they conflict.",
+            "Section 3 exempts customers in Good Standing at training time from its AI/ML prohibitions and permits specified NDA-bound delegation.",
+            "Section 11 preserves ownership of the developer's application or product."
+          ],
+          "limits": "The Good Standing exception concerns section 3; it does not itself remove section 6's distribution condition. Preserve any executed agreement's actual precedence.",
+          "reviewed_on": "2026-11-28"
+        }
       ]
     }
-  ]
+  ],
+  "review_history": [
+    {
+      "reviewed_at": "2026-11-28T07:35:07.274852+00:00",
+      "review_date_local": "2026-11-27",
+      "source_date_basis": "The retained primary_addendum_date and reviewed_at use UTC; that addendum occurred on 27 November 2026 Pacific.",
+      "revision": "vendor-findings-r01",
+      "sha256": "34c2ca7b421e1d9baff417b806e1b1cefa1716b96a0bc7578e3d44b5306bf6ea"
+    }
+  ],
+  "terms_review": {
+    "reviewed_on": "2026-11-28",
+    "scope": "Documentary reading of four vendors' published terms. Contractual applicability to a particular person, order or implementation is not established by this review.",
+    "assessment": "Openness is property-specific. Interface access, compatibility decisions, ownership, redistribution, benchmark publication and data retrieval answer different questions. Publish the restriction and its explicit exception together, attach each to the named document and object, and let execution records identify what actually ran. These documentary findings create no blanket approval requirement for publishing Research Studio's own code or research.",
+    "vendor_records_with_terms_readings": 4,
+    "document_readings": 4,
+    "unconfirmed_leads": [
+      {
+        "vendor_id": "dunedain",
+        "source_url": "https://www.dunedainsystems.com/Dunedain_EULA.pdf",
+        "status": "indexed_text_current_document_unrecovered",
+        "indexed_version": "2024-10-31",
+        "observation": "Official-domain search returned historical EULA text. Direct opening returned HTML with no readable PDF lines. Excluded from the four confirmed terms records."
+      }
+    ]
+  }
 }

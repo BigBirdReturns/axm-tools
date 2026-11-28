@@ -43,7 +43,10 @@ are touching tells you how much care to take.
    alone; shared code rots everything at once.
 2. **Nothing that can bill, expire, or be revoked.** Compute is scheduled
    and disposable; state is committed plain text in the tool's own
-   `data/`; the interface is static files. No package manifests, no keys.
+   `data/`; the interface is static files. No keys. Package manifests remain
+   excluded except for the separately invoked Research Studio public-contact
+   experiment described below, an owner-authorized local scientific-runtime
+   exception recorded on 28 November 2026.
 3. **`main` is production.** Every commit to `main` must leave the tree
    publishable — the whole repo root is served. No scratch files, ever.
 4. **Fail loud or show it.** Total failure exits nonzero so the platform
@@ -67,8 +70,12 @@ are touching tells you how much care to take.
 - The site deploy runs in the same workflow as any data commit (CI-token
   pushes do not trigger other workflows — re-verify this property on any
   new platform before trusting a standalone deploy job).
-- Python, stdlib only. The *language* is convention; the "no third-party
-  packages" property behind it is invariant #2.
+- Python, stdlib only for scheduled tools and the Research Studio reader.
+  The separately invoked `schism/research-studio/examples/public-contact/`
+  experiment pins NumPy, SciPy and MuJoCo core in an isolated local environment.
+  This bounded scientific-runtime exception follows the owner's 28 November
+  2026 instruction to finish the public experiment and adapt earlier absolutes
+  where necessary; it introduces no hosted service, account or activation key.
 
 ### Implementations — expected to rot; replace freely, keep the invariant
 - GitHub itself: Actions, Pages, runner images, workflow syntax (§7).
@@ -310,3 +317,8 @@ The June Darkhive/FleetForge argument remains available through `schism/SCHISM-v
 
 `schism/build.py` is the historical dossier builder. It writes an index, README, metadata, archives and checksums beside itself. Rebuild the frozen dossier in a separate extraction of `SCHISM-v1.2-public.zip` outside the publishing checkout, then review the result there. The current landing page is maintained directly and has no build step. The dossier's top-level `SHA256SUMS` describes its historical edition; `schism/downloads/SHA256SUMS` identifies the application-stack downloads. Retain distinct versioned artifacts, avoid overwriting either release, and keep private working records outside the published tree.
 
+
+
+## Research Studio public experiment and terms, 28 November 2026
+
+`schism/research-studio/` 0.2.2 publishes four scoped terms readings with their exceptions, corrected Dunedain attribution, and a separately runnable inert-sphere contact experiment with authored metric inputs. The static page and documentary reader retain their existing dependency boundary. The optional experiment uses an isolated, pinned scientific runtime; its inputs, unmodified retained model builder, runner, independent analytic verifier and observed receipts ship together. The new contact bench has its own identity and makes no claim to reproduce the private room export or execute a vendor implementation. Terms constrain their named agreements and components; historical claims, source custody, published reports, fresh simulations and physical evidence keep separate evidence classes. Versioned archives remain immutable.

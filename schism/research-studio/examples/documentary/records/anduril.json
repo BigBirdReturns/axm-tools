@@ -26,6 +26,12 @@
       "dimension": "published_demonstration",
       "url": "https://www.linkedin.com/posts/anduril_yfq-44a-flies-with-mission-autonomy-software-activity-7432801730733547520--oUi",
       "source_level": "primary_company_post_read"
+    },
+    {
+      "dimension": "terms",
+      "url": "https://developer.anduril.com/license",
+      "source_level": "primary_document_read",
+      "document_title": "Anduril Lattice SDK licence"
     }
   ],
   "documentary_evidence": {
@@ -41,5 +47,32 @@
     "Participants: Anduril and Shield AI on the same YFQ-44A; US Air Force program official described the flight.",
     "Mission-autonomy software exchanged; lower-layer substitution is not demonstrated in the retained accounts.",
     "Public citations: https://breakingdefense.com/2024/12/decentralizing-battle-data-cdao-anduril-open-tactical-mesh-to-third-party-developers ; https://www.airandspaceforces.com/anduril-cca-switches-ai-pilots-midflight ; https://www.linkedin.com/posts/anduril_yfq-44a-flies-with-mission-autonomy-software-activity-7432801730733547520--oUi"
+  ],
+  "terms": [
+    {
+      "id": "anduril-sdk-terms",
+      "vendor_id": "anduril",
+      "status": "primary_text_read",
+      "document_title": "Anduril Lattice SDK licence",
+      "source_url": "https://developer.anduril.com/license",
+      "source_version": "Undated live page, reread 2026-11-28",
+      "sections": [
+        "1.4",
+        "3.1",
+        "3.2",
+        "3.5",
+        "4.1"
+      ],
+      "controls": "Compatibility decisions and permitted SDK use",
+      "summary": "Anduril decides compatibility; the revocable SDK licence permits development for compatible Lattice implementations.",
+      "excerpt": "The determination of a compatible implementation is solely at the discretion of Anduril.",
+      "applies_to": "Use of the Lattice SDK under this agreement.",
+      "exceptions": [
+        "Section 3.5 assigns separately licensed open-source components solely to their respective open-source licences.",
+        "Section 3.2 permits other-platform development without this SDK; section 4.1 preserves the developer's application IP."
+      ],
+      "limits": "This SDK agreement establishes neither every component's licence nor every customer's negotiated rights. Application ownership and SDK permissions remain distinct.",
+      "reviewed_on": "2026-11-28"
+    }
   ]
 }

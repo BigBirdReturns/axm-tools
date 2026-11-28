@@ -1,0 +1,32 @@
+{
+  "schema": "schism.contact-bench-plan/1",
+  "id": "contact-bench-v1",
+  "question": "Does changing the included support geometry change where the same released spheres settle, while free fall and timestep refinement agree with declared predictions?",
+  "world_variants": ["floor", "bench"],
+  "timesteps_s": [0.001, 0.0005],
+  "duration_s": 3.0,
+  "fps": 50,
+  "gravity_m_s2": 9.81,
+  "free_fall_check_s": 0.1,
+  "rest_window_s": 0.5,
+  "acceptance": {
+    "rest_height_error_m": 0.001,
+    "settled_speed_m_s": 0.0001,
+    "rest_window_displacement_m": 0.0001,
+    "horizontal_drift_m": 0.00000001,
+    "free_fall_error_bound": "gravity * check_time * timestep + 1e-9 metres",
+    "free_fall_velocity_error_m_s": 0.000000001,
+    "half_step_error_ratio_max": 0.55,
+    "half_step_rest_difference_m": 0.001,
+    "geometry_height_difference_error_m": 0.002
+  },
+  "counting": {
+    "distinct_initial_records": 9,
+    "world_variants": 2,
+    "timesteps": 2,
+    "simulation_cases": 4,
+    "object_trajectories": 36,
+    "definition": "Each case advances nine independent sphere contact probes for three simulated seconds. The same nine initial records repeat across two world variants and two timesteps. These are not unique lives or vendor executions."
+  },
+  "scope": "Authored rigid-body contact and free-fall check using the retained Cantos v3.3 model builder. This case is distinct from the original reconstructed room and does not reproduce its private geometry, height field, or scientific comparison."
+}

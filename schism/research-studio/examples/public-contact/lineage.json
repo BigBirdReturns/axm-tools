@@ -1,0 +1,45 @@
+{
+  "schema": "schism.contact-bench-lineage/1",
+  "owner_program": "Cantos world-afterlife v3.3 fine-structure ball test",
+  "included_program": "engine/physics_v33.py",
+  "included_program_sha256": "3116bd212ea0468842b315c82ec22439c79b4d784e4fd1cc44c86740196ecde7",
+  "included_program_bytes": 23412,
+  "source_relationship": "The included owner program is byte-identical to the source used by the retained reconstructed-room reproduction. This experiment calls its existing plane_xml, box_xml, ball_xml and build_model functions unchanged.",
+  "new_authored_inputs": [
+    "scene.json",
+    "experiment.json"
+  ],
+  "new_adapters": [
+    "run.py",
+    "simulate.py",
+    "verify.py",
+    "manifest.py"
+  ],
+  "public_case_relationship": "A new authored metric contact bench. No original room input, frozen room outcome, reconstruction, or third-party spatial asset is required.",
+  "source_license": "Apache-2.0, inherited from the enclosing Research Studio release",
+  "dependency_sources": [
+    {
+      "name": "MuJoCo core",
+      "version": "4.0.1",
+      "license": "Apache-2.0",
+      "url": "https://github.com/google-deepmind/mujoco",
+      "installation": "https://mujoco.readthedocs.io/en/stable/python.html",
+      "requires_python": ">=3.11"
+    },
+    {
+      "name": "NumPy",
+      "version": "2.3.5",
+      "license": "BSD-3-Clause",
+      "url": "https://numpy.org/doc/stable/license.html",
+      "requires_python": ">=3.11"
+    },
+    {
+      "name": "SciPy",
+      "version": "1.18.1",
+      "license": "BSD-3-Clause",
+      "url": "https://scipy.org/about/",
+      "requires_python": ">=3.12"
+    }
+  ],
+  "dependency_distribution": "Requirements install the original upstream packages. This source archive does not redistribute dependency binaries. Their distributions retain their own bundled component notices."
+}

@@ -42,20 +42,24 @@ def main():
         vendor_path = HERE / vendor_filename
         if studio.load_json(vendor_path) != vendor:
             raise ValueError("Vendor record differs from aggregate findings: " + vendor["id"])
+        if "terms" in vendor and (not isinstance(vendor["terms"], list)
+                                   or any(not isinstance(term, dict) for term in vendor["terms"])):
+            raise ValueError("Vendor terms must be a list of document readings: " + vendor["id"])
         bindings = {}
-        for key in ("name", "notes", "documentary_evidence"):
+        fields = ("name", "notes", "documentary_evidence") + (("terms",) if "terms" in vendor else ())
+        for key in fields:
             bindings[key] = {"source_ref": vendor_source_id, "field": key}
         declarations.append({"id": vendor_source_id, "title": vendor["name"] + ": documentary review",
                              "kind": "documentary_review", "project": "Public vendor review",
-                             "source_date": "2026-11-27 (Pacific)", "path": str(vendor_path),
+                             "source_date": document["review_date_local"] + " (Pacific)", "path": str(vendor_path),
                              "expected_sha256": pins[vendor_filename], "expected_bytes": vendor_path.stat().st_size,
                              "extract": {key: "/" + key for key in bindings}})
         vendors.append({"id": vendor["id"], "state": "documentation_only", "project": "Public vendor review",
-                        "source_ref": vendor_source_id, "derive": bindings})
+                        "source_ref": vendor_source_id, "terms": [], "derive": bindings})
     spec = {"read_roots": [str(HERE)], "sources": [{
-        "id": source_id, "title": "Public vendor findings and citations, 27 November 2026 Pacific",
+        "id": source_id, "title": "Public vendor findings, terms and citations, " + document["review_date_local"] + " Pacific",
         "kind": "documentary_review", "project": "Public vendor review",
-        "source_date": "2026-11-27 (Pacific)", "path": str(source), "expected_sha256": expected,
+        "source_date": document["review_date_local"] + " (Pacific)", "path": str(source), "expected_sha256": expected,
         "expected_bytes": source.stat().st_size, "extract": extract,
         "notes": [document["projection"]["scope"]]}] + declarations, "catalog": {
         "title": "Research Studio: public documentary sample",
@@ -67,7 +71,10 @@ def main():
         "lineage": [{"id": "ledger-review", "date": "2026-11-27", "title": "Original vendor ledger",
                      "description": "Seventeen vendors reviewed under a bounded documentary search.", "source_refs": [source_id]},
                     {"id": "primary-addendum", "date": "2026-11-27 (Pacific)", "title": "Primary-source addendum",
-                     "description": "Participant accounts and source qualifications retained in the public findings. Retained UTC timestamp: 28 November 2026.", "source_refs": [source_id]}],
+                     "description": "Participant accounts and source qualifications retained in the public findings. Retained UTC timestamp: 28 November 2026.", "source_refs": [source_id]},
+                    {"id": "terms-and-attribution-review", "date": document["review_date_local"],
+                     "title": "Scoped terms and attributed integration review",
+                     "description": "Four primary terms readings preserve restrictions and exceptions; Dunedain links to company and participant accounts.", "source_refs": [source_id]}],
         "findings": [{"id": "public-vendor-summary", "kind": "vendor-summary", "title": document["title"],
                       "status": "retained", "source_ref": source_id,
                       "derive": {key: {"source_ref": source_id, "field": key} for key in ("summary", "notes", "metrics")}}]}}

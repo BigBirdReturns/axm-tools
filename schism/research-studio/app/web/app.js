@@ -16,7 +16,7 @@
     sources:["Sources & history","Trace each project to retained source material and dated decisions."],
     campaigns:["Recorded campaigns","Inspect execution records with their original scope, outcomes, and source identity."],
     gaps:["Research closure","Follow the dependencies and acceptance criteria that remain with each owner."],
-    vendors:["Vendor access","Read the aggregate findings, published evidence and local execution state for each named vendor."]
+    vendors:["Vendor access","Read the findings, licence terms, published evidence and local execution state for each named vendor."]
   };
   const resolveSource = ref => {
     const id = typeof ref === "object" ? ref?.id || ref?.source_ref : ref;
@@ -98,6 +98,7 @@
     if (!campaign.replay) return null;
     if (replayCache.has(campaign)) return replayCache.get(campaign);
     const raw=campaign.replay, context=campaign.replay_context || {};
+    const axes=Array.isArray(context.display_axes) && context.display_axes.length===2 && context.display_axes.every(axis=>["x","y","z"].includes(axis)) && context.display_axes[0]!==context.display_axes[1] ? context.display_axes : ["x","y"];
     let frames, objectCount;
     if (Array.isArray(raw.frames)) {
       frames=raw.frames;
@@ -108,7 +109,8 @@
         points:raw.balls.map((ball,ballIndex)=>({id:ball.id ?? `ball-${ballIndex+1}`,x:ball.traj[frameIndex][0],y:ball.traj[frameIndex][1],z:ball.traj[frameIndex][2]}))
       }));
     } else return null;
-    const replay={frames,objectCount,
+    if(axes[0]!=="x" || axes[1]!=="y") frames=frames.map(frame=>({...frame,points:asArray(frame.points).map(point=>({...point,x:point[axes[0]],y:point[axes[1]]}))}));
+    const replay={frames,objectCount,display_axes:axes,
       caption:context.caption ?? raw.caption,
       source_refs:[...new Set([...asArray(raw.source_refs),...asArray(context.source_refs)])],
       units:context.units ?? raw.units,
@@ -122,7 +124,7 @@
   function replayView(campaign,index) {
     const replay=displayReplay(campaign);
     if(!replay?.frames.length) return "";
-    return `<section class="replay" data-replay-index="${index}"><div class="replay-heading"><strong>Recorded trajectory playback</strong><span>Planar view · X / Y${replayUnit(replay,"x") ? ` · ${esc(replayUnit(replay,"x"))}` : ""}</span></div><canvas aria-label="Recorded planar trajectories for ${esc(campaign.title)}"></canvas><div class="replay-controls"><button data-play>Play</button><input data-frame type="range" min="0" max="${replay.frames.length-1}" value="0" step="1" aria-label="Recorded frame"><output data-time>Frame 1</output></div>${replay.objectCount != null ? `<p class="replay-caption">${number(replay.objectCount)} recorded objects · ${number(replay.frames.length)} frames</p>` : ""}${replay.caption ? `<p class="replay-caption">${esc(text(replay.caption))}</p>` : ""}<p class="replay-caption">Archived sample positions. Playback advances by recorded sample, without executing new dynamics.</p>${sourceRefs(replay.source_refs)}</section>`;
+    return `<section class="replay" data-replay-index="${index}"><div class="replay-heading"><strong>Recorded trajectory playback</strong><span>Planar view · ${replay.display_axes.map(axis=>axis.toUpperCase()).join(" / ")}${replayUnit(replay,replay.display_axes[0]) ? ` · ${esc(replayUnit(replay,replay.display_axes[0]))}` : ""}</span></div><canvas aria-label="Recorded planar trajectories for ${esc(campaign.title)}"></canvas><div class="replay-controls"><button data-play>Play</button><input data-frame type="range" min="0" max="${replay.frames.length-1}" value="0" step="1" aria-label="Recorded frame"><output data-time>Frame 1</output></div>${replay.objectCount != null ? `<p class="replay-caption">${number(replay.objectCount)} recorded objects · ${number(replay.frames.length)} frames</p>` : ""}${replay.caption ? `<p class="replay-caption">${esc(text(replay.caption))}</p>` : ""}<p class="replay-caption">Archived sample positions. Playback advances by recorded sample, without executing new dynamics.</p>${sourceRefs(replay.source_refs)}</section>`;
   }
 
   function campaignsView() {
@@ -150,9 +152,32 @@
     return esc(labels[kind] || pretty(kind) || "Unspecified");
   }
 
+  const termsFor = vendor => Array.isArray(vendor.terms) ? vendor.terms.filter(term=>term && typeof term === "object" && !Array.isArray(term)) : [];
+  const termsId = (vendor,term,index) => `vendor-terms-${encodeURIComponent(vendor.id || vendor.name || "vendor")}-${encodeURIComponent(term.id || index)}`;
+  const sourceUrl = value => {
+    try { const url=new URL(String(value));return ["https:","http:"].includes(url.protocol) ? url.href : ""; }
+    catch { return ""; }
+  };
+  const documentLink = (value,label) => {
+    const url=sourceUrl(value);
+    return url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label || url)} <span aria-hidden="true">↗</span></a>` : `<span>${esc(label || "Source link unavailable")}</span>`;
+  };
+  const termsSourceAvailable = vendor => !vendor.derived_from?.terms || resolveSource(vendor.derived_from.terms.source_ref)?.status === "verified";
+
+  function termsCards(vendors) {
+    const entries=vendors.flatMap(vendor=>termsSourceAvailable(vendor) ? termsFor(vendor).map((term,index)=>({vendor,term,index})) : []);
+    return `<section class="vendor-terms" aria-labelledby="vendor-terms-title"><div class="section-heading"><h2 id="vendor-terms-title">Reviewed licence terms</h2><small>${number(entries.length)} document readings</small></div><p class="scope-note">Each reading keeps the covered object and stated exceptions together. Search and project filters apply to these cards and the vendor rows. A missing review leaves the terms unknown.</p>${entries.length ? `<div class="terms-grid">${entries.map(({vendor,term,index})=>`<article class="terms-card" id="${esc(termsId(vendor,term,index))}" data-terms-id="${esc(term.id || index)}" data-terms-vendor="${esc(vendor.id)}" tabindex="-1"><div class="role-label">${esc(vendor.name)}</div><h3>${esc(term.controls || "Recorded licence terms")}</h3><p class="terms-summary">${esc(text(term.summary))}</p>${term.excerpt ? `<blockquote>${esc(text(term.excerpt))}</blockquote>` : ""}<dl class="terms-facts"><dt>Applies to</dt><dd>${esc(text(term.applies_to) || "Scope not supplied")}</dd><dt>Exceptions and retained rights</dt><dd>${asArray(term.exceptions).length ? `<ul>${asArray(term.exceptions).map(item=>`<li>${esc(text(item))}</li>`).join("")}</ul>` : "No exception recorded in this reading."}</dd>${term.limits ? `<dt>Reading scope</dt><dd>${esc(text(term.limits))}</dd>` : ""}</dl><div class="terms-source"><div>${documentLink(term.source_url,term.document_title || "Read the source document")}</div><p>${esc(asArray(term.sections).length ? "Sections " + term.sections.join(", ") : "Section not supplied")}</p><p>${esc(text(term.source_version) || "Document version not supplied")}</p>${term.reviewed_on ? `<p>Reviewed ${esc(date(term.reviewed_on))}</p>` : ""}</div>${asArray(term.corroborating_documents).length ? `<div class="terms-other"><h4>Related document</h4>${asArray(term.corroborating_documents).map(other=>`<div>${documentLink(other.source_url,other.source_version || other.document_title || "Related source document")}<p>${esc(asArray(other.sections).length ? "Sections " + other.sections.join(", ") : "")}</p>${other.note ? `<p>${esc(text(other.note))}</p>` : ""}</div>`).join("")}</div>` : ""}</article>`).join("")}</div>` : `<div class="terms-empty">No terms review supplied for the selected records.</div>`}</section>`;
+  }
+
+  function termsLinks(vendor) {
+    if(!termsSourceAvailable(vendor))return '<span class="terms-unknown">Terms source unverified</span>';
+    const terms=termsFor(vendor);
+    return terms.length ? `<div class="terms-jumps">${terms.map((term,index)=>`<button class="minor-link" data-terms-target="${esc(termsId(vendor,term,index))}">${esc(term.document_title || "Read licence terms")} <span aria-hidden="true">↑</span></button>`).join("")}</div>` : '<span class="terms-unknown">Terms review not supplied</span>';
+  }
+
   function vendorsView() {
     const vendors=selected("vendors");
-    return `${vendorFindings()}<p class="scope-note">Each row preserves the catalog's published evidence and local execution state. Search and project filters apply to the vendor rows; aggregate findings retain the full reviewed roster.</p>${vendors.length ? `<section class="panel"><div class="panel-heading"><h2>Vendor evidence</h2><span class="small-count">${number(vendors.length)} entries</span></div><div class="table-scroll"><table class="data-table vendor-table"><thead><tr><th scope="col">Vendor</th><th scope="col">Published evidence</th><th scope="col">Recorded state</th><th scope="col">Evidence and limits</th></tr></thead><tbody>${vendors.map(vendor=>`<tr><td><strong>${esc(vendor.name)}</strong></td><td class="published-evidence">${publishedEvidence(vendor)}</td><td>${pill(vendor.state)}</td><td><div class="vendor-description">${asArray(vendor.notes).map(note=>esc(text(note))).join("<br>")}</div>${sourceRefs(refsFor(vendor))}</td></tr>`).join("")}</tbody></table></div></section>` : empty("No vendor records supplied","This catalog does not establish access to additional vendor implementations.")}`;
+    return `${vendorFindings()}${termsCards(vendors)}<p class="scope-note">Each row preserves the catalog's published evidence and local execution state. Aggregate findings retain the full reviewed roster.</p>${vendors.length ? `<section class="panel"><div class="panel-heading"><h2>Vendor evidence</h2><span class="small-count">${number(vendors.length)} entries</span></div><div class="table-scroll"><table class="data-table vendor-table"><thead><tr><th scope="col">Vendor</th><th scope="col">Published evidence</th><th scope="col">Recorded state</th><th scope="col">Evidence and limits</th></tr></thead><tbody>${vendors.map(vendor=>`<tr><td><strong>${esc(vendor.name)}</strong>${termsLinks(vendor)}</td><td class="published-evidence">${publishedEvidence(vendor)}</td><td>${pill(vendor.state)}</td><td><div class="vendor-description">${asArray(vendor.notes).map(note=>esc(text(note))).join("<br>")}</div>${sourceRefs(refsFor(vendor))}</td></tr>`).join("")}</tbody></table></div></section>` : empty("No vendor records supplied","This catalog does not establish access to additional vendor implementations.")}`;
   }
 
   function render() {
@@ -261,6 +286,10 @@
   document.addEventListener("click",event=>{
     const nav=event.target.closest("[data-view]");if(nav){navigate(nav.dataset.view);return;}
     const source=event.target.closest("[data-source]");if(source){showSource(source.dataset.source);return;}
+    const terms=event.target.closest("[data-terms-target]");if(terms){
+      const target=document.getElementById(terms.dataset.termsTarget);
+      target?.scrollIntoView({block:"start",behavior:"auto"});target?.focus({preventScroll:true});return;
+    }
     const dependency=event.target.closest("[data-dependency]");if(dependency){
       const id=dependency.dataset.dependency;const gap=(state.catalog?.gaps||[]).find(item=>item.id===id);
       if(!gap){if(resolveSource(id))showSource(id);return;}

@@ -10,6 +10,12 @@
     {
       "dimension": "claim",
       "url": "https://www.palantir.com/assets/xrfr7uokpv1b/7BxLPkTqJU9QhLTQCjJMo6/eed1457949dc2d1cd6b6e71936c0aa9c/Enabling_Interoperability_and_Embracing_Openness_with_Foundry.pdf"
+    },
+    {
+      "dimension": "terms",
+      "url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828025026244/exhibit1010-sx1.htm",
+      "source_level": "primary_document_read",
+      "document_title": "Voyager Foundry customer agreement"
     }
   ],
   "documentary_evidence": {
@@ -23,5 +29,30 @@
     "The bounded search retrieved integration accounts without removal of Palantir software.",
     "Local vendor execution: not established by this record.",
     "Public citations: https://www.palantir.com/assets/xrfr7uokpv1b/7BxLPkTqJU9QhLTQCjJMo6/eed1457949dc2d1cd6b6e71936c0aa9c/Enabling_Interoperability_and_Embracing_Openness_with_Foundry.pdf"
+  ],
+  "terms": [
+    {
+      "id": "palantir-voyager-terms",
+      "vendor_id": "palantir",
+      "status": "primary_contract_read",
+      "document_title": "Voyager Foundry customer agreement",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1788060/000162828025026244/exhibit1010-sx1.htm",
+      "source_version": "Voyager Space Holdings/Palantir exhibit, signed 2024-09-23; amended order effective 2024-04-01",
+      "sections": [
+        "Amended Order Form 1, Terms 1",
+        "5.1",
+        "8.3"
+      ],
+      "controls": "Customer data retrieval after termination",
+      "summary": "Section 8.3 provides thirty days of retrieval-only service access if the customer requests it after termination or expiration, followed by deletion of customer data.",
+      "excerpt": null,
+      "applies_to": "This filed Voyager customer agreement and its incorporated orders.",
+      "exceptions": [
+        "The security-metadata retention exception lasts two years after the last logged event and includes specified security-related customer information.",
+        "Section 5.1 preserves customer-data ownership; the amended order takes precedence over conflicting agreement provisions."
+      ],
+      "limits": "This exhibit is one customer's agreement. It establishes neither universal Palantir terms nor a guaranteed export format; ownership alone specifies no migration performance.",
+      "reviewed_on": "2026-11-28"
+    }
   ]
 }

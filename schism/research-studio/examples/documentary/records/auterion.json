@@ -14,6 +14,18 @@
     {
       "dimension": "published_demonstration",
       "url": "https://militarnyi.com/en/news/nemyx-system-tested-in-germany-enabling-a-swarm-of-drones-to-strike-tanks/"
+    },
+    {
+      "dimension": "terms",
+      "url": "https://auterion.com/eula/",
+      "source_level": "primary_document_read",
+      "document_title": "Auterion software/services EULA"
+    },
+    {
+      "dimension": "terms_version_corroboration",
+      "url": "https://auterion.com/wp-content/uploads/2023/05/2022.11.10.-EULA-US.pdf",
+      "source_level": "primary_document_read",
+      "document_title": "Official alternate edition"
     }
   ],
   "documentary_evidence": {
@@ -27,5 +39,43 @@
     "The retained record describes a company-reported multi-manufacturer demonstration; it does not describe replacing Auterion software.",
     "Local vendor execution: not established by this record.",
     "Public citations: https://auterion.com/auterion-raises-130-million-series-b-as-their-ai-enabled-software-powering-low-cost-commercial-hardware-at-scale-transforms-warfare/ ; https://militarnyi.com/en/news/nemyx-system-tested-in-germany-enabling-a-swarm-of-drones-to-strike-tanks/"
+  ],
+  "terms": [
+    {
+      "id": "auterion-benchmark-terms",
+      "vendor_id": "auterion",
+      "status": "primary_text_read",
+      "document_title": "Auterion software/services EULA",
+      "source_url": "https://auterion.com/eula/",
+      "source_version": "Undated live HTML, reread 2026-11-28",
+      "sections": [
+        "1",
+        "2",
+        "6(e)",
+        "19(b)"
+      ],
+      "controls": "Disclosure of covered-software and hosted-service benchmarks",
+      "summary": "Section 6(e) prohibits disclosing covered benchmark results to third parties, including results obtained without Auterion's assistance.",
+      "excerpt": "disclose the results of any benchmarking of the Software",
+      "applies_to": "Software and Hosted Services covered by the agreement and applicable order/use.",
+      "exceptions": [
+        "Section 2 preserves separate open-source and third-party licence rights.",
+        "Section 19(b) permits signed amendments and explicit written waivers; no waiver for this project was established."
+      ],
+      "limits": "Treat a benchmark of covered Auterion software separately from a test of independently licensed components. The reviewed records establish no local Auterion execution or contractual assent.",
+      "corroborating_documents": [
+        {
+          "source_url": "https://auterion.com/wp-content/uploads/2023/05/2022.11.10.-EULA-US.pdf",
+          "source_version": "2022-11-10 US EULA, official PDF",
+          "sections": [
+            "2",
+            "6(e)",
+            "18(b)"
+          ],
+          "note": "Also restricts benchmark disclosure; covers Software and describes a perpetual, revocable licence. Preserve its numbering and duration separately from the HTML subscription terms."
+        }
+      ],
+      "reviewed_on": "2026-11-28"
+    }
   ]
 }

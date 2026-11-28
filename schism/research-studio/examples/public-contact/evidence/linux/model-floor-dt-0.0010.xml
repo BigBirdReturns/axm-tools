@@ -1,0 +1,45 @@
+<mujoco model="MuJoCo Model">
+  <compiler angle="radian"/>
+
+  <option timestep="0.001" integrator="implicitfast"/>
+
+  <worldbody>
+    <geom size="0 0 1" type="plane" contype="2" condim="6" friction="1 0 0"/>
+    <body pos="-0.5 -0.25 0.76">
+      <joint type="free"/>
+      <geom size="0.01" conaffinity="2" condim="6" friction="1 0.002 0.0004" mass="0.0032"/>
+    </body>
+    <body pos="-0.5 0 0.77">
+      <joint type="free"/>
+      <geom size="0.02" conaffinity="2" condim="6" friction="1 0.004 0.0008" mass="0.0256"/>
+    </body>
+    <body pos="-0.5 0.25 0.79">
+      <joint type="free"/>
+      <geom size="0.04" conaffinity="2" condim="6" friction="1 0.008 0.0016" mass="0.2048"/>
+    </body>
+    <body pos="0 -0.25 0.76">
+      <joint type="free"/>
+      <geom size="0.01" conaffinity="2" condim="6" friction="1 0.002 0.0004" mass="0.0032"/>
+    </body>
+    <body pos="0 0 0.77">
+      <joint type="free"/>
+      <geom size="0.02" conaffinity="2" condim="6" friction="1 0.004 0.0008" mass="0.0256"/>
+    </body>
+    <body pos="0 0.25 0.79">
+      <joint type="free"/>
+      <geom size="0.04" conaffinity="2" condim="6" friction="1 0.008 0.0016" mass="0.2048"/>
+    </body>
+    <body pos="0.5 -0.25 0.76">
+      <joint type="free"/>
+      <geom size="0.01" conaffinity="2" condim="6" friction="1 0.002 0.0004" mass="0.0032"/>
+    </body>
+    <body pos="0.5 0 0.77">
+      <joint type="free"/>
+      <geom size="0.02" conaffinity="2" condim="6" friction="1 0.004 0.0008" mass="0.0256"/>
+    </body>
+    <body pos="0.5 0.25 0.79">
+      <joint type="free"/>
+      <geom size="0.04" conaffinity="2" condim="6" friction="1 0.008 0.0016" mass="0.2048"/>
+    </body>
+  </worldbody>
+</mujoco>

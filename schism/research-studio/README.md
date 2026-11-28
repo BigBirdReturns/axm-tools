@@ -2,7 +2,19 @@
 
 Research Studio is a local, read-only projection of retained research. It binds file identities and selected JSON values to their exact source bytes, preserves original owners and evidence classes, and exposes a browser for history, recorded campaigns, research dependencies and implementation access. It can play already recorded object positions. It does not launch simulations or imported software.
 
-The application uses Python 3.11 or newer and the standard library. Its static browser files use no external dependencies. `research-index@1` describes this review projection; existing project ledgers remain authoritative.
+The application uses Python 3.11 or newer and the standard library. Its static browser files use no external dependencies. `research-index@1` describes this review projection; existing project ledgers remain authoritative. The optional public contact experiment has a separately declared scientific runtime and executes only through its explicit command.
+
+## Run the public release
+
+The source archive includes a complete documentary sample with seventeen vendor records, four scoped terms readings and their public sources:
+
+```sh
+python examples/documentary/run.py
+```
+
+The loopback reader opens at `http://127.0.0.1:8374/`. Select **Vendor access** to inspect the finding, the named records and the terms. Use `--check-only` to validate the included bytes without starting a server.
+
+`examples/public-contact/` contains a separately runnable experiment: nine inert-sphere releases, two authored support geometries and two timesteps. It reuses the byte-identical retained Cantos model builder, includes every input and an independent analytic verifier, and records both accepted outcomes and a deliberate changed-output rejection. Its README supplies Windows and Linux environment setup and exact commands. The public page plays retained positions from that case; running the example computes new dynamics locally. The original reconstructed-room case remains separately identified in `examples/room-reproduction/`.
 
 ## Collect and verify
 
@@ -26,9 +38,15 @@ First deploy the service into an empty application data directory so SCHISM reco
 
 ## Evidence and presentation
 
-Components and lineage link to exact source references. Campaigns can carry additional declared metrics and optional playback. The native retained-film shape `{balls:[{traj:[[x,y,z],...]}],frames,fps}` remains unchanged in the catalog and is normalized only for display. Coordinates retain their declared units, including undeclared units. Recorded playback and new dynamics are different evidence classes.
+Components and lineage link to exact source references. Campaigns can carry additional declared metrics and optional playback. The native retained-film shape `{balls:[{traj:[[x,y,z],...]}],frames,fps}` remains unchanged in the catalog and is normalized only for display. Coordinates retain their declared units, including undeclared units. `replay_context.display_axes` can select two distinct named axes for display; existing records default to X/Y and the contact experiment declares X/Z. Recorded playback and new dynamics are different evidence classes.
 
 Optional `findings` records carry source-bound conclusions alongside the underlying rows. A finding with `kind: "vendor-summary"` appears above the vendor table with `title`, `summary`, `metrics: [{label, value, scope}]`, `notes` and source references. Its counts describe the full reviewed roster while search and project filters select the rows below. The table exposes each vendor's published-demonstration class separately from its local execution state. Findings whose referenced source identity is unverified retain their source links while their values remain unavailable. Existing catalogs without findings remain valid.
+
+Each vendor can carry source-derived `terms` readings. The reader presents the covered object, control, exceptions, exact sections and source version together. A reviewed SDK agreement, an approved distribution program, a separately licensed component and a customer-specific order retain their distinct scope. Missing terms readings remain visibly missing. A changed source clears its derived values; altering an exception fails the same projection check as altering a finding. These records describe documentary evidence and do not assert that a particular operator accepted an agreement.
+
+## Dependencies and extension
+
+The optional physics example pins its packages in an isolated local environment. This bounded exception supplies a real scientific solver while the reader and static page remain independent of hosted services, accounts and activation keys. The archive contains source and authored inputs; upstream package distributions supply their own binaries and notices. Initial setup downloads those packages, and subsequent experiment execution uses local files. Versioned manifests identify a run's inputs. A deliberate extension creates a new manifest and new result identity; the sample documentation explains that transition.
 
 ## Validation and ownership
 

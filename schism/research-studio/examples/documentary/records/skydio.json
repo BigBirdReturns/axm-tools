@@ -10,6 +10,12 @@
     {
       "dimension": "claim",
       "url": "https://www.skydio.com/developer-tools"
+    },
+    {
+      "dimension": "terms",
+      "url": "https://www.skydio.com/legal/api-terms-of-service",
+      "source_level": "primary_document_read",
+      "document_title": "Skydio API/ICD terms"
     }
   ],
   "documentary_evidence": {
@@ -23,5 +29,34 @@
     "The bounded retained search retrieved no software-substitution result.",
     "Local vendor execution: not established by this record.",
     "Public citations: https://www.skydio.com/developer-tools"
+  ],
+  "terms": [
+    {
+      "id": "skydio-api-terms",
+      "vendor_id": "skydio",
+      "status": "primary_text_read",
+      "document_title": "Skydio API/ICD terms",
+      "source_url": "https://www.skydio.com/legal/api-terms-of-service",
+      "source_version": "Undated current page; linked previous edition spans 2025-11-13 through 2026-08-10",
+      "sections": [
+        "preamble",
+        "2",
+        "3",
+        "6",
+        "11",
+        "16"
+      ],
+      "controls": "API/ICD access and commercial distribution",
+      "summary": "Section 6 limits API use to internal business use and conditions commercial distribution, including freemium or paid-product integrations, on approval or an approved program.",
+      "excerpt": "prior written approval or participation in a Skydio-approved program",
+      "applies_to": "Applications or products using the covered APIs or ICDs.",
+      "exceptions": [
+        "Mutually agreed written API/ICD terms prevail where they conflict.",
+        "Section 3 exempts customers in Good Standing at training time from its AI/ML prohibitions and permits specified NDA-bound delegation.",
+        "Section 11 preserves ownership of the developer's application or product."
+      ],
+      "limits": "The Good Standing exception concerns section 3; it does not itself remove section 6's distribution condition. Preserve any executed agreement's actual precedence.",
+      "reviewed_on": "2026-11-28"
+    }
   ]
 }

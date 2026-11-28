@@ -2,30 +2,48 @@
   "id": "dunedain",
   "name": "Dunedain",
   "claim_class": "open-claim",
-  "claim_scope": "Operator owns integration; extensible API connects Warmind to any C2 platform",
+  "claim_scope": "Company claims two-way interoperability with existing C2 systems; its CEO describes operator-led integration through the Warmind API.",
   "public_evidence_class": "reported_integration",
-  "public_evidence_summary": "The same account reports Warmind/Lattice integration, without replacement of either vendor's software.",
+  "public_evidence_summary": "Dunedain's company page names Lattice among connected systems. CEO Mack Ohlinger reports a Warmind/Lattice integration at an Army hackathon. These company accounts establish reported integration at the stated scope; no vendor-replacement result is supplied.",
   "local_execution_status": "not_established",
   "public_citations": [
     {
       "dimension": "claim",
-      "url": "https://www.linkedin.com/in/matthew-k-kane/"
+      "url": "https://www.linkedin.com/company/dunedain-systems",
+      "source_level": "primary_company_statement_read"
     },
     {
       "dimension": "published_demonstration",
-      "url": "https://www.linkedin.com/in/matthew-k-kane/"
+      "url": "https://www.linkedin.com/posts/mack2_warmind-is-officially-jailbroken-we-just-activity-7468292735356264448-rzYq",
+      "source_level": "primary_participant_account_read"
+    },
+    {
+      "dimension": "speaker_role",
+      "url": "https://www.dunedainsystems.com/",
+      "source_level": "primary_company_search_extract"
     }
   ],
   "documentary_evidence": {
     "published_demonstration": {
       "class": "reported_integration",
-      "summary": "The same account reports Warmind/Lattice integration, without replacement of either vendor's software."
+      "summary": "Company interoperability statement and attributed CEO integration report; no substitution result or local execution receipt.",
+      "source_url": "https://www.linkedin.com/posts/mack2_warmind-is-officially-jailbroken-we-just-activity-7468292735356264448-rzYq",
+      "attribution": "Mack Ohlinger; participant account, with CEO role supported by company-site search extract"
+    },
+    "local_execution": {
+      "status": "not_established"
     }
   },
   "notes": [
-    "Claim: Operator owns integration; extensible API connects Warmind to any C2 platform",
-    "The same account reports Warmind/Lattice integration, without replacement of either vendor's software.",
-    "Local vendor execution: not established by this record.",
-    "Public citations: https://www.linkedin.com/in/matthew-k-kane/ ; https://www.linkedin.com/in/matthew-k-kane/"
-  ]
+    "Company-published interoperability wording and the original integration post replace the former profile-only citation.",
+    "The company's claimed MOSA validation remains a company assertion in this record."
+  ],
+  "source_history": [
+    {
+      "status": "superseded_profile_only_citation",
+      "url": "https://www.linkedin.com/in/matthew-k-kane/",
+      "reason": "Replaced by company statement, canonical participant post and role attribution; historical citation is retained for provenance."
+    }
+  ],
+  "terms": []
 }
