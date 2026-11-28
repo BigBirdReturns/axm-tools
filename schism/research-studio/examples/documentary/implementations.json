@@ -1,0 +1,84 @@
+{
+  "schema": "research-studio-documentary-implementations@1",
+  "records": [
+    {
+      "record": {
+        "id": "px4-upstream-v1-18-0",
+        "name": "PX4 Autopilot v1.18.0",
+        "project": "Upstream software",
+        "state": "executed_passive",
+        "artifact_sha256": "e07bb1571b5e95adec343c9690e8825a199ee00b358ed6a3b27f17ba312fdb6c",
+        "implementation": "PX4-Autopilot",
+        "invocation_id": "px4-passive-fd8c7d7d34784d12b1b25c0b9de5760e",
+        "source_commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3",
+        "version": "v1.18.0",
+        "scope": "Native source-bound PX4 startup and receive-only disarmed heartbeat observation in an isolated Linux container; no flight, controller, hardware or vendor-swap qualification.",
+        "observations": [
+          "Pinned upstream PX4 v1.18.0 native executable started the built-in SIH simulator.",
+          "18 CRC-valid PX4 heartbeat frames were retained; every observed armed flag was clear.",
+          "Heartbeat system_status values observed: 0.",
+          "Receive-only observer window: 20.0 seconds; transmitted MAVLink frames: 0.",
+          "Owned PX4 process exited with code 0; forced termination: false.",
+          "Resolved build packages and recursive upstream submodule identities accompany the executable digest."
+        ],
+        "verifier_disposition": {
+          "checks_passed": 49,
+          "checks_total": 49,
+          "method": "Offline source and artifact digests, independent raw MAVLink heartbeat CRC/field decoding, startup and termination evidence",
+          "passed": true
+        },
+        "execution_record": {
+          "path": "examples/px4-passive/evidence/execution.json",
+          "bytes": 1324,
+          "sha256": "f42bcd05ff54e71770075d15c68b94928fb95bf204a683cf3379c301ab8bdc50"
+        },
+        "build": "Clean official source and recursive submodules; pinned public Ubuntu base; resolved toolchain and package versions accompany the build receipt.",
+        "runtime": "Linux/amd64 Docker container; finite receive-only observation with no external network or mounted devices.",
+        "limits": [
+          "The observed case establishes source-bound process startup, recorded disarmed heartbeat reception and finite shutdown.",
+          "The case carries no flight, controller-performance, hardware, vendor-substitution or environment-coverage result.",
+          "Upstream source and base image are pinned. Resolved build dependencies are recorded; this release does not assert bit-identical rebuilt executables across future package repositories.",
+          "The execution belongs to upstream PX4. Auterion and the other sixteen reviewed vendor records retain their existing documentary evidence and local execution states."
+        ],
+        "links": [
+          {
+            "kind": "source",
+            "url": "https://github.com/PX4/PX4-Autopilot/tree/935addf1d6bec6e955b155494a52e7eb4b750eb3",
+            "label": "Exact upstream source"
+          },
+          {
+            "kind": "licence",
+            "url": "https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/LICENSE",
+            "label": "Upstream BSD-3-Clause licence"
+          },
+          {
+            "kind": "evidence",
+            "url": "examples/px4-passive/README.md",
+            "label": "Run the passive case"
+          },
+          {
+            "kind": "evidence",
+            "url": "examples/px4-passive/evidence/execution.json",
+            "label": "Execution receipt"
+          },
+          {
+            "kind": "evidence",
+            "url": "examples/px4-passive/evidence/verification.json",
+            "label": "Independent checks"
+          },
+          {
+            "kind": "evidence",
+            "url": "examples/px4-passive/evidence/negative-controls.json",
+            "label": "Altered-receipt controls"
+          },
+          {
+            "kind": "evidence",
+            "url": "examples/px4-passive/evidence/build.json",
+            "label": "Build and dependency record"
+          }
+        ]
+      },
+      "execution_file": "implementation-records/px4-upstream.json"
+    }
+  ]
+}

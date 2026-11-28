@@ -1,0 +1,370 @@
+{
+  "schema": "schism.research-studio-release-acceptance/1",
+  "version": "0.2.2",
+  "recorded_utc": "2026-11-28T18:58:35.185046+00:00",
+  "archive": {
+    "name": "research-studio-0.2.2-source.zip",
+    "sha256": "8578708e17f83f3516cb6c3d847ba029d076600447d7f5f2d5d4b50d2c653aa2",
+    "bytes": 389651
+  },
+  "scope": "Archive, documentary source, retained scientific evidence, new local contact computation, public browser presentation and installed research-reader projection retain distinct acceptance records.",
+  "archive_qualification": {
+    "schema": "schism.research-studio-archive-qualification/1",
+    "passed": true,
+    "qualified_utc": "2026-11-28T18:56:26.266758+00:00",
+    "archive": {
+      "name": "research-studio-0.2.2-source.zip",
+      "sha256": "8578708e17f83f3516cb6c3d847ba029d076600447d7f5f2d5d4b50d2c653aa2",
+      "bytes": 389651
+    },
+    "source_manifest": {
+      "sha256": "ed1c5d5d753b5fcab4c87f055025381066b188d46a0e3edbd9a36444fabb77d0",
+      "version": "0.2.2",
+      "verified_files": 87,
+      "verified_again_after_execution": true
+    },
+    "runtime": {
+      "python": "3.13.15",
+      "system": "Windows",
+      "machine": "AMD64",
+      "packages": {
+        "numpy": "2.3.5",
+        "scipy": "1.18.1",
+        "mujoco-core": "4.0.1"
+      }
+    },
+    "environment": "Existing isolated physics virtual environment, originally created fresh for this release; no dependency reinstallation or service mutation during archive qualification",
+    "documentary": {
+      "verified": true,
+      "vendor_records": 17,
+      "new_simulations": 0
+    },
+    "source_tests": {
+      "total": 23,
+      "passed": 23,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0
+    },
+    "included_evidence": {
+      "verified_files": 30,
+      "manifest_sha256": "bc6cff88bab3306177ec303e8dce03b9af2f96c443a1c3ddaae2adcfa78bc393",
+      "comparison_recomputed_byte_identically": true,
+      "comparison_sha256": "9d15e8112581010309c05cdca549d987aabfedf496cdc3ba5c87f7a0d2af1b5a"
+    },
+    "new_experiment": {
+      "new_simulation": true,
+      "source_manifest_sha256": "48608a0549e01e223f7ff5a4aa22b157d22772e03139589c2fe91da7b45f910e",
+      "results_sha256": "3044c204649a825c356517b2c05e71805d01c56fe16523b52e39f133f91cc375",
+      "results_identical_to_retained_linux": true,
+      "results_identical_to_retained_windows": true,
+      "checks_passed": 165,
+      "checks_total": 165,
+      "negative_control_rejected": true,
+      "negative_control_failed_checks": [
+        "bench-dt-0.0010:replay-preserves-trajectories",
+        "bench-dt-0.0010:rest-height",
+        "bench-dt-0.0010:rest-window",
+        "bench:half-step-rest-agreement",
+        "geometry-effect-dt-0.001"
+      ],
+      "simulation_elapsed_s": 0.9088281999866012,
+      "counting": {
+        "distinct_initial_records": 9,
+        "world_variants": 2,
+        "timesteps": 2,
+        "simulation_cases": 4,
+        "object_trajectories": 36,
+        "definition": "Each case advances nine independent sphere contact probes for three simulated seconds. The same nine initial records repeat across two world variants and two timesteps. These are not unique lives or vendor executions."
+      },
+      "metrics": [
+        {
+          "case_id": "bench-dt-0.0005",
+          "free_fall_error_m": 0.0002452500000000857,
+          "rest_height_error_m": 0.00016882862654965525,
+          "final_speed_max_m_s": 5.5425390839414224e-14,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 0.0
+        },
+        {
+          "case_id": "bench-dt-0.0010",
+          "free_fall_error_m": 0.0004904999999998383,
+          "rest_height_error_m": 0.00016882863638884027,
+          "final_speed_max_m_s": 2.1728880630553233e-11,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 6.427081089555031e-13
+        },
+        {
+          "case_id": "floor-dt-0.0005",
+          "free_fall_error_m": 0.0002452500000000857,
+          "rest_height_error_m": 0.00016882862617768196,
+          "final_speed_max_m_s": 6.856928219667324e-15,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 0.0
+        },
+        {
+          "case_id": "floor-dt-0.0010",
+          "free_fall_error_m": 0.0004904999999998383,
+          "rest_height_error_m": 0.00016882863603621262,
+          "final_speed_max_m_s": 4.228091401298202e-12,
+          "horizontal_drift_max_m": 0.0,
+          "rest_window_displacement_max_m": 5.45778700011823e-13
+        }
+      ]
+    },
+    "commands": [
+      {
+        "name": "documentary",
+        "argv": [
+          "python",
+          "examples/documentary/run.py",
+          "--check-only",
+          "--output",
+          "../documentary"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 0.20170879998477176
+      },
+      {
+        "name": "source-tests",
+        "argv": [
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 1.7968276999890804
+      },
+      {
+        "name": "cross-host-comparison",
+        "argv": [
+          "python",
+          "examples/public-contact/evidence/compare_hosts.py",
+          "--output",
+          "../cross-host-recomputed.json"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 0.10038180000265129
+      },
+      {
+        "name": "public-contact",
+        "argv": [
+          "python",
+          "examples/public-contact/run.py",
+          "--output",
+          "../physics"
+        ],
+        "exit_code": 0,
+        "elapsed_s": 1.706717099994421
+      }
+    ],
+    "total_elapsed_s": 4.954811400006292,
+    "scope": "Qualification of this exact integrated release archive on Windows. Documentary validation, source tests, included evidence identity and a newly executed inert-sphere contact experiment; no installed reader or service changed.",
+    "archive_delta_from_previous": {
+      "previous_archive_sha256": "fd773e2a99077f2ff146fa8a0ff5d20d79c82c8ae1e2e530f9ddcb3e265eeeb5",
+      "previous_qualification_status": "superseded",
+      "changed_files": [
+        "research-studio-0.2.2/SOURCE-MANIFEST.json",
+        "research-studio-0.2.2/public.css"
+      ],
+      "unchanged_files": 86,
+      "reason": "Final public CSS mobile clipping correction; the earlier archive and qualification remain retained."
+    }
+  },
+  "public_page_assets": {
+    "index.html": {
+      "sha256": "b8739b1db044a48994e9333c7f6b7c40afafbd5c866c7c4d9185fa492f655af7",
+      "bytes": 37372
+    },
+    "base.css": {
+      "sha256": "0d382cd4d2191248a5967d8e74d37c7deb9a9fc15f07cf9efbf0b0737b67d42d",
+      "bytes": 14328
+    },
+    "public.css": {
+      "sha256": "36154ba7df96b7dd869c87597f6c937dac4692eb144fb63f3794326bfc7a9dda",
+      "bytes": 18078
+    },
+    "public-experiment.js": {
+      "sha256": "bc23a62a4c1b88f115941d8bc5ab0ca1a60c4d88cc981225c552880240888fd9",
+      "bytes": 13243
+    },
+    "data/public-experiment.json": {
+      "sha256": "ee79fadd1f4316629596d83d746c7aa5259f5543f2cd43bb093d98851ae835c6",
+      "bytes": 583095
+    }
+  },
+  "public_browser": {
+    "desktop": {
+      "width": 1440,
+      "scroll": 1440,
+      "canvasWidth": 808.953125,
+      "terms": 4,
+      "rows": 17,
+      "cases": 4,
+      "objects": 9
+    },
+    "terms": [
+      {
+        "id": "terms-anduril",
+        "source": "https://developer.anduril.com/license",
+        "exceptions": 2
+      },
+      {
+        "id": "terms-auterion",
+        "source": "https://auterion.com/eula/",
+        "exceptions": 2
+      },
+      {
+        "id": "terms-palantir",
+        "source": "https://www.sec.gov/Archives/edgar/data/1788060/000162828025026244/exhibit1010-sx1.htm",
+        "exceptions": 2
+      },
+      {
+        "id": "terms-skydio",
+        "source": "https://www.skydio.com/legal/api-terms-of-service",
+        "exceptions": 3
+      }
+    ],
+    "next_sample": "0.02 / 3.00 s",
+    "seek": "2.00 / 3.00 s",
+    "object_inspector": "right-large · r 0.040 m · X 0.500000 · Y 0.250000 · Z 0.039831 m",
+    "raised_final": "right-large · r 0.040 m · X 0.500000 · Y 0.250000 · Z 0.279831 m",
+    "floor_final": "right-large · r 0.040 m · X 0.500000 · Y 0.250000 · Z 0.039831 m",
+    "finite_playback": {
+      "frame": "150",
+      "label": "Play",
+      "state": "Finished · saved sample 151 of 151 · 9 recorded objects."
+    },
+    "pause_frame": "5",
+    "mobile": {
+      "width": 390,
+      "scroll": 390,
+      "canvasWidth": 352,
+      "terms": 4,
+      "rows": 17,
+      "cases": 4,
+      "objects": 9
+    },
+    "mobile_interaction": "left-small · r 0.010 m · X -0.500000 · Y -0.250000 · Z 0.129831 m",
+    "narrow": {
+      "width": 320,
+      "scroll": 320,
+      "canvasWidth": 282,
+      "terms": 4,
+      "rows": 17,
+      "cases": 4,
+      "objects": 9
+    },
+    "reduced_motion": {
+      "frame": "0",
+      "state": "Paused · saved sample 1 of 151 · 9 recorded objects."
+    },
+    "console_errors": [],
+    "failed_requests": [],
+    "error_responses": [],
+    "status": "passed",
+    "source_files": {
+      "base.css": "0d382cd4d2191248a5967d8e74d37c7deb9a9fc15f07cf9efbf0b0737b67d42d",
+      "data/public-experiment.json": "ee79fadd1f4316629596d83d746c7aa5259f5543f2cd43bb093d98851ae835c6",
+      "index.html": "b8739b1db044a48994e9333c7f6b7c40afafbd5c866c7c4d9185fa492f655af7",
+      "public-experiment.js": "bc23a62a4c1b88f115941d8bc5ab0ca1a60c4d88cc981225c552880240888fd9",
+      "public.css": "275c5b662edecc803c19b954912d32ab9dc9b6ddd08658e42d30649e65b62e89"
+    }
+  },
+  "public_css_followup": {
+    "scope": "Targeted mobile lineage wrapping; no science or runtime rerun",
+    "public_css_sha256": "36154ba7df96b7dd869c87597f6c937dac4692eb144fb63f3794326bfc7a9dda",
+    "lineage": {
+      "clientWidth": 354,
+      "scrollWidth": 354,
+      "width": 354,
+      "overflowWrap": "anywhere",
+      "wordBreak": "break-word",
+      "completeSourceHash": true
+    },
+    "command_block": {
+      "overflowX": "auto",
+      "whiteSpace": "pre",
+      "clientWidth": 352,
+      "scrollWidth": 660
+    },
+    "page": {
+      "width": 390,
+      "scrollWidth": 390
+    },
+    "status": "passed"
+  },
+  "native_browser": {
+    "catalog_sha256": "fd2820af6c1b0714942dc460ceab53f2ec0d2ac4eef3a034d07f86463185ce76",
+    "initial_terms_cards": 4,
+    "initial_vendor_rows": 17,
+    "terms_sources": [
+      {
+        "id": "anduril",
+        "source": "https://developer.anduril.com/license",
+        "exceptions": 2
+      },
+      {
+        "id": "auterion",
+        "source": "https://auterion.com/eula/",
+        "exceptions": 2
+      },
+      {
+        "id": "palantir",
+        "source": "https://www.sec.gov/Archives/edgar/data/1788060/000162828025026244/exhibit1010-sx1.htm",
+        "exceptions": 2
+      },
+      {
+        "id": "skydio",
+        "source": "https://www.skydio.com/legal/api-terms-of-service",
+        "exceptions": 3
+      }
+    ],
+    "skydio_filter": {
+      "rows": 1,
+      "terms": 1,
+      "full_roster": "17"
+    },
+    "terms_jump_focus": "vendor-terms-skydio-skydio-api-terms",
+    "contact_replay": {
+      "label": "Recorded trajectory playback\nPlanar view · X / Z · m",
+      "caption": "9 recorded objects;151 frames",
+      "initial_png_sha256": "85f885844c3e0136fff9552f172c9245e68071300332e097fcf2773e3d29d461",
+      "final_png_sha256": "c5de1603f632f7592481b6fda424a499d99054f39b2ad3580d82b42e8dcb5d67",
+      "seek_output": "3.00 s · 151/151"
+    },
+    "mobile": {
+      "width": 390,
+      "scroll": 390
+    },
+    "console_errors": [],
+    "status": "passed"
+  },
+  "native_reader": {
+    "version": "0.2.2",
+    "platforms": [
+      "Linux",
+      "Windows"
+    ],
+    "catalog_sha256": "fd2820af6c1b0714942dc460ceab53f2ec0d2ac4eef3a034d07f86463185ce76",
+    "catalog_bytes": 8515008,
+    "source_identities_verified": 110,
+    "original_source_declarations_preserved": 68,
+    "components": 9,
+    "campaign_records": 13,
+    "lineage_entries": 24,
+    "dependency_records": 12,
+    "vendor_records": 17,
+    "terms_readings": 4,
+    "aggregate_findings": 1,
+    "unit_tests_per_host": {
+      "passed": 23,
+      "skipped": 0
+    },
+    "qualified_scope": "Existing signed activation, exact served assets/catalog, source verification and focused browser behavior; earlier lifecycle qualification retains its original scope."
+  }
+}

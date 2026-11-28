@@ -78,6 +78,45 @@ def main():
         "findings": [{"id": "public-vendor-summary", "kind": "vendor-summary", "title": document["title"],
                       "status": "retained", "source_ref": source_id,
                       "derive": {key: {"source_ref": source_id, "field": key} for key in ("summary", "notes", "metrics")}}]}}
+    implementation_index = HERE / "implementations.json"
+    implementations = []
+    if implementation_index.exists():
+        if implementation_index.name not in pins:
+            raise ValueError("Upstream implementation index lacks a published checksum")
+        implementation_document = studio.load_json(implementation_index)
+        if implementation_document.get("schema") != "research-studio-documentary-implementations@1":
+            raise ValueError("Unsupported upstream implementation sample")
+        for entry in implementation_document["records"]:
+            display = entry["record"]
+            filename = entry["execution_file"]
+            if filename not in pins:
+                raise ValueError("Upstream execution source lacks a published checksum")
+            execution_path = (HERE / filename).resolve(strict=True)
+            if not execution_path.is_relative_to(HERE):
+                raise ValueError("Upstream execution source escapes documentary sample")
+            execution = studio.load_json(execution_path)
+            identity = execution["execution_identity"]
+            for field in ("implementation", "version", "source_commit", "artifact_sha256", "invocation_id"):
+                if display[field] != identity[field]:
+                    raise ValueError("Upstream presentation identity differs from execution: " + field)
+            for field in ("scope", "observations", "verifier_disposition"):
+                if display[field] != execution[field]:
+                    raise ValueError("Upstream presentation differs from execution: " + field)
+            source_key = "upstream-execution-" + display["id"]
+            extracted = {field: "/execution_identity/" + field for field in identity}
+            extracted.update({field: "/" + field for field in ("execution_identity", "scope", "observations", "verifier_disposition")})
+            spec["sources"].append({"id": source_key, "title": display["name"] + ": retained passive execution",
+                "kind": "execution_record", "project": "Upstream software", "source_date": "2026-11-28",
+                "path": str(execution_path), "expected_sha256": pins[filename],
+                "expected_bytes": execution_path.stat().st_size, "extract": extracted,
+                "notes": ["The sample reads a retained execution receipt. This reader invocation executes no upstream software."]})
+            fields = ("implementation", "version", "source_commit", "artifact_sha256", "invocation_id", "scope", "observations", "verifier_disposition")
+            implementations.append({"id": display["id"], "name": display["name"],
+                "project": "Upstream software", "state": display["state"],
+                "execution_source_ref": source_key, "source_refs": [source_key],
+                "derive": {field: {"source_ref": source_key, "field": field} for field in fields}})
+        spec["catalog"]["implementations"] = implementations
+        spec["catalog"]["summary"].append("The separate software execution view reads retained upstream execution evidence; collecting this sample adds no execution.")
     spec_path = output / "collection-spec.json"
     catalog_path = output / "catalog.json"
     studio.write_json(spec_path, spec)
@@ -88,9 +127,10 @@ def main():
         raise RuntimeError("Documentary sample verification failed")
     print(json.dumps({"verified": True, "vendor_records": len(vendors), "source_sha256": expected,
                       "catalog": str(catalog_path), "verification": str(output / "verification.json"),
-                      "new_simulations": collection["new_simulations"]}, indent=2), flush=True)
+                      "new_simulations": collection["new_simulations"],
+                      "upstream_implementation_records": len(implementations)}, indent=2), flush=True)
     if not args.check_only:
-        print("Open http://127.0.0.1:" + str(args.port) + "/ and select Vendor access. Press Ctrl+C to stop.", flush=True)
+        print("Open http://127.0.0.1:" + str(args.port) + "/ and select Vendor access or Software execution. Press Ctrl+C to stop.", flush=True)
         try:
             studio.serve(catalog_path, args.port)
         except KeyboardInterrupt:

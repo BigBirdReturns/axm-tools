@@ -16,6 +16,9 @@ APP = Path(__file__).resolve().parents[1] / "app" / "studio.py"
 SPEC = importlib.util.spec_from_file_location("research_studio", APP)
 studio = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(studio)
+PUBLIC_SPEC = importlib.util.spec_from_file_location("research_public_page", APP.parents[1] / "scripts" / "build_public_page.py")
+public_page = importlib.util.module_from_spec(PUBLIC_SPEC)
+PUBLIC_SPEC.loader.exec_module(public_page)
 
 
 class StudioBoundaryTests(unittest.TestCase):
@@ -207,6 +210,112 @@ class StudioBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "does not match"):
             studio.validate_catalog(catalog)
 
+    def implementation_fixture(self):
+        identity = {"implementation": "fixture-passive-process", "version": "test-1",
+                    "source_commit": "b" * 40, "artifact_sha256": "c" * 64,
+                    "invocation_id": "synthetic-passive-invocation"}
+        receipt = {"execution_identity": identity,
+                   "scope": "Synthetic passive startup fixture; no device commands.",
+                   "observations": ["A fixture startup event was retained."],
+                   "verifier_disposition": {"passed": True, "checks_passed": 2, "checks_total": 2}}
+        self.source.write_text(json.dumps(receipt), encoding="utf-8")
+        self.spec["sources"][0].update(
+            kind="execution_record", expected_sha256=hashlib.sha256(self.source.read_bytes()).hexdigest(),
+            extract={key: "/" + key for key in receipt})
+        row = {"id": "fixture-implementation", "name": "Fixture upstream software", "project": "Fixture project",
+               "state": "executed_passive", **identity, "execution_source_ref": "record-1", "source_refs": ["record-1"],
+               "derive": {key: {"source_ref": "record-1", "field": key}
+                          for key in ("scope", "observations", "verifier_disposition")}}
+        self.spec["catalog"].update(campaigns=[], implementations=[row])
+        return receipt
+
+    def test_implementations_are_optional_and_separate_from_vendor_cohort(self):
+        _, legacy = self.collect()
+        self.assertNotIn("implementations", legacy)
+        studio.validate_catalog(legacy)
+        legacy["implementations"] = []
+        studio.validate_catalog(legacy)
+        legacy["implementations"] = {}
+        with self.assertRaisesRegex(ValueError, "implementations must be a list"):
+            studio.validate_catalog(legacy)
+        self.implementation_fixture()
+        _, catalog = self.collect()
+        self.assertEqual(len(catalog["implementations"]), 1)
+        self.assertEqual(catalog["vendors"], [])
+        self.assertEqual(catalog["collection"]["new_simulations"], 0)
+        self.assertTrue(studio.verify(self.catalog_path, [self.root])["passed"])
+
+    def test_passive_execution_requires_matching_source_identity_fields(self):
+        self.implementation_fixture()
+        _, catalog = self.collect()
+        for field in studio.EXECUTION_IDENTITY_FIELDS:
+            with self.subTest(field=field):
+                altered = copy.deepcopy(catalog)
+                altered["implementations"][0][field] = {"source_commit": "d" * 40, "artifact_sha256": "d" * 64}.get(field, "different")
+                with self.assertRaisesRegex(ValueError, "identity does not match"):
+                    studio.validate_catalog(altered)
+                missing = copy.deepcopy(catalog)
+                del missing["sources"][0]["extracted"]["execution_identity"][field]
+                with self.assertRaisesRegex(ValueError, "identity missing"):
+                    studio.validate_catalog(missing)
+
+    def test_passive_execution_rejects_reports_and_unverified_receipts(self):
+        self.implementation_fixture()
+        _, catalog = self.collect()
+        for kind in ("recorded_report", "independent_reviewer_report", "source_only"):
+            altered = copy.deepcopy(catalog)
+            altered["sources"][0]["kind"] = kind
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "verified execution_record"):
+                studio.validate_catalog(altered)
+        altered = copy.deepcopy(catalog)
+        del altered["sources"][0]["extracted"]["execution_identity"]
+        del altered["sources"][0]["extract_bindings"]["execution_identity"]
+        with self.assertRaisesRegex(ValueError, "source-derived execution identity"):
+            studio.validate_catalog(altered)
+        self.source.write_text('{"changed":true}', encoding="utf-8")
+        with self.assertRaises(ValueError):
+            self.collect()
+
+    def test_passive_scope_observations_and_verifier_stay_bound_to_receipt(self):
+        self.implementation_fixture()
+        _, catalog = self.collect()
+        for field in ("scope", "observations"):
+            altered = copy.deepcopy(catalog)
+            del altered["implementations"][0]["derived_from"][field]
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "binding to its execution source"):
+                studio.validate_catalog(altered)
+        altered = copy.deepcopy(catalog)
+        altered["implementations"][0]["observations"].append("Invented observed outcome")
+        with self.assertRaisesRegex(ValueError, "differs from its source projection"):
+            studio.validate_catalog(altered)
+        altered = copy.deepcopy(catalog)
+        del altered["implementations"][0]["derived_from"]["verifier_disposition"]
+        altered["implementations"][0]["verifier_disposition"]["checks_passed"] = 999
+        with self.assertRaisesRegex(ValueError, "verifier disposition differs"):
+            studio.validate_catalog(altered)
+        for value in (False, "true", 1):
+            altered = copy.deepcopy(catalog)
+            altered["sources"][0]["extracted"]["verifier_disposition"]["passed"] = value
+            altered["implementations"][0]["verifier_disposition"]["passed"] = value
+            with self.subTest(passed=value), self.assertRaisesRegex(ValueError, "passing source-bound verifier"):
+                studio.validate_catalog(altered)
+
+    def test_source_only_implementation_retains_source_class_without_execution(self):
+        _, catalog = self.collect()
+        record = {"id": "source-record", "name": "Fixture source", "project": "Fixture project",
+                  "state": "source_only", "implementation": "fixture-source", "version": "test-1",
+                  "source_commit": "b" * 40, "scope": "Retained source inspection.",
+                  "observations": ["Source file identity retained."], "source_refs": ["record-1"]}
+        catalog["implementations"] = [record]
+        studio.validate_catalog(catalog)
+        record["execution_source_ref"] = "record-1"
+        with self.assertRaisesRegex(ValueError, "source_only implementation cannot claim execution"):
+            studio.validate_catalog(catalog)
+        del record["execution_source_ref"]
+        record["state"] = "executed_passive"
+        with self.assertRaisesRegex(ValueError, "execution_source_ref"):
+            studio.validate_catalog(catalog)
+
     def test_overlapping_campaigns_keep_separate_counts(self):
         second = copy.deepcopy(self.spec["catalog"]["campaigns"][0])
         second.update(id="run-a-rescored", record_class="rescoring")
@@ -290,6 +399,77 @@ class StudioBoundaryTests(unittest.TestCase):
         self.collect()
         self.assertEqual(get("/api/catalog")[0], 200)
         self.assertTrue(json.loads(get("/health")[1])["catalog_present"])
+
+
+class PublicEvidencePresentationTests(unittest.TestCase):
+    def upstream(self):
+        return {"schema": "research-studio-upstream-implementations@1", "records": [{
+            "id": "fixture-upstream", "name": "Fixture upstream software", "project": "Fixture project",
+            "state": "executed_passive", "implementation": "fixture-passive", "version": "test-1",
+            "source_commit": "a" * 40, "artifact_sha256": "b" * 64, "invocation_id": "fixture-invocation",
+            "scope": "Synthetic passive process fixture.", "observations": ["Fixture event retained."],
+            "verifier_disposition": {"passed": True, "checks_passed": 2, "checks_total": 2},
+            "links": [{"kind": "source", "url": "https://example.invalid/source", "label": "Source"},
+                      {"kind": "licence", "url": "https://example.invalid/license", "label": "Licence"},
+                      {"kind": "evidence", "url": "examples/fixture/evidence.json", "label": "Execution receipt"}]}]}
+
+    def test_optional_upstream_section_preserves_exact_state_and_links(self):
+        self.assertEqual(public_page.render_implementations(None), "")
+        self.assertEqual(public_page.render_implementations({"schema": "research-studio-upstream-implementations@1", "records": []}), "")
+        document = self.upstream()
+        rendered = public_page.render_implementations(document)
+        self.assertIn('id="software-execution"', rendered)
+        self.assertIn('data-implementation-id="fixture-upstream"', rendered)
+        self.assertIn('href="examples/fixture/evidence.json"', rendered)
+        self.assertIn("PASSIVE EXECUTION RECORDED", rendered)
+        self.assertIn("<details", rendered)
+        record = document["records"][0]
+        record["state"] = "source_only"
+        with self.assertRaisesRegex(ValueError, "Source-only record cannot claim"):
+            public_page.render_implementations(document)
+        for key in ("verifier_disposition", "artifact_sha256", "invocation_id"):
+            record.pop(key)
+        rendered = public_page.render_implementations(document)
+        self.assertIn("SOURCE INSPECTION ONLY", rendered)
+        self.assertNotIn("PASSIVE EXECUTION RECORDED", rendered)
+
+    def test_public_execution_requires_evidence_identity_and_safe_links(self):
+        for key in ("artifact_sha256", "invocation_id", "verifier_disposition"):
+            document = self.upstream()
+            del document["records"][0][key]
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                public_page.render_implementations(document)
+        for url in ("https://example.invalid/evidence", "//example.invalid/evidence", "examples/../private.json", "examples/%2e%2e/private.json", "javascript:alert(1)"):
+            document = self.upstream()
+            document["records"][0]["links"][2]["url"] = url
+            with self.subTest(url=url), self.assertRaisesRegex(ValueError, "relative files under examples"):
+                public_page.render_implementations(document)
+
+    def test_independent_review_preserves_report_class_and_missing_receipts(self):
+        self.assertEqual(public_page.render_independent_review(None), "")
+        review = {"schema": "schism.independent-reproduction-review/1", "evidence_class": "independent_reviewer_report",
+                  "summary": "Synthetic reviewer report.", "review_source": {"source_boundary": "Fresh-run receipts were not retrieved."},
+                  "reported_runs": [{"recipient": "Fixture recipient", "system": "Test OS", "python": "test",
+                                     "checks_passed_reported": 2, "checks_total_reported": 2,
+                                     "result_matches_published_reported": True,
+                                     "negative_control": {"rejected_reported": True, "failed_checks_reported": 1}}]}
+        rendered = public_page.render_independent_review(review)
+        self.assertIn('id="independent-review"', rendered)
+        self.assertIn("INDEPENDENT REVIEWER REPORT", rendered)
+        self.assertIn("Fresh-run receipts were not retrieved.", rendered)
+        self.assertIn("Reported identical", rendered)
+        review["evidence_class"] = "execution_record"
+        with self.assertRaisesRegex(ValueError, "reviewer-report evidence class"):
+            public_page.render_independent_review(review)
+
+    def test_experiment_extraction_folder_follows_current_release(self):
+        record = {"title": "Fixture contact", "scope": "Test record", "method": "Fixture method",
+                  "source_lineage": "Fixture lineage", "run_command": "python fixture.py"}
+        rendered = public_page.render_experiment(record, "7.8.9")
+        self.assertIn("research-studio-7.8.9", rendered)
+        self.assertNotIn("research-studio-0.2.2", rendered)
+        self.assertIn('id="experiment-canvas"', rendered)
+        self.assertIn('id="experiment-play"', rendered)
 
 
 if __name__ == "__main__":

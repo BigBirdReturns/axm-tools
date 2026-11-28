@@ -1,0 +1,206 @@
+{
+  "checks": [
+    {
+      "id": "evidence_manifest_schema",
+      "passed": true
+    },
+    {
+      "id": "required_evidence_present",
+      "passed": true
+    },
+    {
+      "id": "all_declared_evidence_digests",
+      "passed": true
+    },
+    {
+      "id": "authored_case_manifest_schema",
+      "passed": true
+    },
+    {
+      "id": "authored_case_file_set",
+      "passed": true
+    },
+    {
+      "id": "authored_case_source_pin",
+      "passed": true
+    },
+    {
+      "id": "authored_case_input_digests",
+      "passed": true
+    },
+    {
+      "id": "run_bound_to_case_inputs",
+      "passed": true
+    },
+    {
+      "id": "build_schema",
+      "passed": true
+    },
+    {
+      "id": "official_repository",
+      "passed": true
+    },
+    {
+      "id": "exact_source_commit",
+      "passed": true
+    },
+    {
+      "id": "clean_build_source",
+      "passed": true
+    },
+    {
+      "id": "source_tree_recorded",
+      "passed": true
+    },
+    {
+      "id": "recursive_submodules_recorded",
+      "passed": true
+    },
+    {
+      "id": "source_license_identity",
+      "passed": true
+    },
+    {
+      "id": "public_pinned_base",
+      "passed": true
+    },
+    {
+      "id": "native_linux_amd64_build",
+      "passed": true
+    },
+    {
+      "id": "build_identity_format",
+      "passed": true
+    },
+    {
+      "id": "version_header_source_pin",
+      "passed": true
+    },
+    {
+      "id": "toolchain_and_packages_recorded",
+      "passed": true
+    },
+    {
+      "id": "build_recorder_identity",
+      "passed": true
+    },
+    {
+      "id": "observer_identity",
+      "passed": true
+    },
+    {
+      "id": "stock_none_model",
+      "passed": true
+    },
+    {
+      "id": "startup_argv",
+      "passed": true
+    },
+    {
+      "id": "loopback_receiver",
+      "passed": true
+    },
+    {
+      "id": "receive_only_observer",
+      "passed": true
+    },
+    {
+      "id": "external_network_absent",
+      "passed": true
+    },
+    {
+      "id": "hardware_not_mounted",
+      "passed": true
+    },
+    {
+      "id": "readonly_runtime",
+      "passed": true
+    },
+    {
+      "id": "runtime_exit",
+      "passed": true
+    },
+    {
+      "id": "finite_observation",
+      "passed": true
+    },
+    {
+      "id": "owned_process_exited",
+      "passed": true
+    },
+    {
+      "id": "multiple_raw_heartbeats",
+      "passed": true
+    },
+    {
+      "id": "heartbeat_count_consistent",
+      "passed": true
+    },
+    {
+      "id": "raw_and_decoded_fields_agree",
+      "passed": true
+    },
+    {
+      "id": "px4_heartbeat_identity",
+      "passed": true
+    },
+    {
+      "id": "all_observed_heartbeats_disarmed",
+      "passed": true
+    },
+    {
+      "id": "monotonic_observations",
+      "passed": true
+    },
+    {
+      "id": "no_invalid_heartbeats",
+      "passed": true
+    },
+    {
+      "id": "startup_success_logged",
+      "passed": true
+    },
+    {
+      "id": "internal_simulator_started",
+      "passed": true
+    },
+    {
+      "id": "shutdown_logged",
+      "passed": true
+    },
+    {
+      "id": "execution_identity_matches_raw",
+      "passed": true
+    },
+    {
+      "id": "execution_scope",
+      "passed": true
+    },
+    {
+      "id": "execution_observations_derived",
+      "passed": true
+    },
+    {
+      "id": "invocation_source_manifest_identity",
+      "passed": true
+    },
+    {
+      "id": "invocation_format",
+      "passed": true
+    },
+    {
+      "id": "exact_image_used",
+      "passed": true
+    },
+    {
+      "id": "reported_disposition_matches_recomputation",
+      "passed": true
+    }
+  ],
+  "checks_passed": 49,
+  "checks_total": 49,
+  "method": "Offline source and artifact digests, independent raw MAVLink heartbeat CRC/field decoding, startup and termination evidence",
+  "passed": true,
+  "schema": "px4-passive-verification@1",
+  "scope": "Native source-bound PX4 startup and receive-only disarmed heartbeat observation in an isolated Linux container; no flight, controller, hardware or vendor-swap qualification."
+}

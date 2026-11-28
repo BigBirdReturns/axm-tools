@@ -1,0 +1,30 @@
+{
+  "controls": [
+    {
+      "failed_checks": [
+        "execution_identity_matches_raw",
+        "reported_disposition_matches_recomputation"
+      ],
+      "id": "source-identity-change",
+      "rejected": true
+    },
+    {
+      "failed_checks": [
+        "receipt_read_or_decode",
+        "reported_disposition_matches_recomputation"
+      ],
+      "id": "raw-heartbeat-change",
+      "rejected": true
+    },
+    {
+      "failed_checks": [
+        "reported_disposition_matches_recomputation"
+      ],
+      "id": "disposition-change",
+      "rejected": true
+    }
+  ],
+  "method": "Evidence digests were refreshed after each change; verifier must reject identity mismatch, invalid raw telemetry or a false verification summary.",
+  "passed": true,
+  "schema": "px4-passive-negative-controls@1"
+}

@@ -1,0 +1,25 @@
+{
+  "execution_identity": {
+    "artifact_sha256": "e07bb1571b5e95adec343c9690e8825a199ee00b358ed6a3b27f17ba312fdb6c",
+    "implementation": "PX4-Autopilot",
+    "invocation_id": "px4-passive-fd8c7d7d34784d12b1b25c0b9de5760e",
+    "source_commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3",
+    "version": "v1.18.0"
+  },
+  "observations": [
+    "Pinned upstream PX4 v1.18.0 native executable started the built-in SIH simulator.",
+    "18 CRC-valid PX4 heartbeat frames were retained; every observed armed flag was clear.",
+    "Heartbeat system_status values observed: 0.",
+    "Receive-only observer window: 20.0 seconds; transmitted MAVLink frames: 0.",
+    "Owned PX4 process exited with code 0; forced termination: false.",
+    "Resolved build packages and recursive upstream submodule identities accompany the executable digest."
+  ],
+  "schema": "research-studio-upstream-execution@1",
+  "scope": "Native source-bound PX4 startup and receive-only disarmed heartbeat observation in an isolated Linux container; no flight, controller, hardware or vendor-swap qualification.",
+  "verifier_disposition": {
+    "checks_passed": 49,
+    "checks_total": 49,
+    "method": "Offline source and artifact digests, independent raw MAVLink heartbeat CRC/field decoding, startup and termination evidence",
+    "passed": true
+  }
+}

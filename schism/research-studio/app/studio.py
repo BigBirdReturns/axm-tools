@@ -26,6 +26,8 @@ MAX_SOURCE_BYTES = 512 * 1024 * 1024
 MAX_JSON_BYTES = 16 * 1024 * 1024
 ID = re.compile(r"^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,150}$")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
+SOURCE_COMMIT = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
+EXECUTION_IDENTITY_FIELDS = ("implementation", "version", "source_commit", "artifact_sha256", "invocation_id")
 
 
 def parse_json(payload):
@@ -132,8 +134,9 @@ def validate_catalog(catalog):
     for section in sections:
         if not isinstance(catalog.get(section), list):
             raise ValueError(f"{section} must be a list")
-    if "findings" in catalog and not isinstance(catalog["findings"], list):
-        raise ValueError("findings must be a list")
+    for optional in ("findings", "implementations"):
+        if optional in catalog and not isinstance(catalog[optional], list):
+            raise ValueError(f"{optional} must be a list")
     sources = {}
     for source in catalog["sources"]:
         if not isinstance(source, dict):
@@ -155,7 +158,7 @@ def validate_catalog(catalog):
                 raise ValueError(f"extracted values require exact pointer bindings: {key}")
             if any(not isinstance(address, str) for address in bindings.values()):
                 raise ValueError(f"invalid extraction pointer: {key}")
-    for section in ("components", "campaigns", "gaps", "vendors", "lineage", "findings"):
+    for section in ("components", "campaigns", "gaps", "vendors", "lineage", "findings", "implementations"):
         ids = set()
         for row in catalog.get(section, []):
             if not isinstance(row, dict):
@@ -173,6 +176,8 @@ def validate_catalog(catalog):
                 refs.extend(values)
             if row.get("source_ref"):
                 refs.append(row["source_ref"])
+            if row.get("execution_source_ref"):
+                refs.append(row["execution_source_ref"])
             if row.get("replay") is not None:
                 replay = row["replay"]
                 context = row.get("replay_context", {})
@@ -252,6 +257,51 @@ def validate_catalog(catalog):
                     raise ValueError(f"vendor execution identity missing {field}")
             if identity["vendor"] != row.get("name") or not SHA256.fullmatch(identity["artifact_sha256"]):
                 raise ValueError("vendor execution identity does not match the claimed implementation")
+    for row in catalog.get("implementations", []):
+        for field in ("id", "name", "project", "implementation", "version", "source_commit", "scope"):
+            if not isinstance(row.get(field), str) or not row[field].strip():
+                raise ValueError(f"implementation record requires {field}")
+        if not SOURCE_COMMIT.fullmatch(row["source_commit"]):
+            raise ValueError("implementation source_commit must identify a full source revision")
+        if not isinstance(row.get("observations"), list) or any(not isinstance(item, str) for item in row["observations"]):
+            raise ValueError("implementation observations must be a list of strings")
+        if not row.get("source_refs"):
+            raise ValueError("implementation record requires source_refs")
+        state = row.get("state")
+        if state not in {"executed_passive", "source_only"}:
+            raise ValueError("implementation requires exact state executed_passive or source_only")
+        if state == "source_only":
+            if row.get("execution_source_ref") or row.get("verifier_disposition") is not None:
+                raise ValueError("source_only implementation cannot claim execution or a verifier disposition")
+            if row.get("artifact_sha256") is not None or row.get("invocation_id") is not None:
+                raise ValueError("source_only implementation cannot carry an execution identity")
+            continue
+        ref = row.get("execution_source_ref")
+        if not isinstance(ref, str) or ref not in sources or ref not in row["source_refs"]:
+            raise ValueError("implementation execution requires its execution_source_ref in source_refs")
+        source = sources[ref]
+        if source.get("status") != "verified" or source.get("kind") != "execution_record":
+            raise ValueError("implementation execution requires a verified execution_record source")
+        extracted = source.get("extracted", {})
+        identity = extracted.get("execution_identity")
+        if not isinstance(identity, dict):
+            raise ValueError("implementation execution requires source-derived execution identity")
+        for field in EXECUTION_IDENTITY_FIELDS:
+            if not isinstance(identity.get(field), str) or not identity[field].strip():
+                raise ValueError(f"implementation execution identity missing {field}")
+            if row.get(field) != identity[field]:
+                raise ValueError(f"implementation execution identity does not match {field}")
+        if not SHA256.fullmatch(identity["artifact_sha256"]):
+            raise ValueError("implementation execution identity requires artifact SHA256")
+        disposition = extracted.get("verifier_disposition")
+        if not isinstance(disposition, dict) or disposition.get("passed") is not True:
+            raise ValueError("implementation execution requires a passing source-bound verifier disposition")
+        if row.get("verifier_disposition") != disposition:
+            raise ValueError("implementation verifier disposition differs from its source")
+        for field in ("scope", "observations"):
+            binding = row.get("derived_from", {}).get(field)
+            if not isinstance(binding, dict) or binding.get("source_ref") != ref:
+                raise ValueError(f"implementation {field} requires binding to its execution source")
     collection = catalog.get("collection", {})
     if not isinstance(collection, dict) or collection.get("aggregate_episode_count") is not None:
         raise ValueError("this catalog cannot aggregate potentially overlapping campaign episodes")
@@ -322,7 +372,7 @@ def collect(spec_path, output):
                 findings.append({"source_id": declaration["id"], "error": str(exc)})
         catalog["sources"].append(entry)
     by_id = {row["id"]: row for row in catalog["sources"]}
-    for section in ("components", "campaigns", "lineage", "gaps", "vendors", "findings"):
+    for section in ("components", "campaigns", "lineage", "gaps", "vendors", "findings", "implementations"):
         for row in catalog.get(section, []):
             bindings = row.pop("derive", {})
             if bindings:

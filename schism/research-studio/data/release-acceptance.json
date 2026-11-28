@@ -1,26 +1,26 @@
 {
   "schema": "schism.research-studio-release-acceptance/1",
-  "version": "0.2.2",
-  "recorded_utc": "2026-11-28T18:58:35.185046+00:00",
+  "version": "0.2.3",
+  "recorded_utc": "2026-11-28T20:09:17.387529+00:00",
   "archive": {
-    "name": "research-studio-0.2.2-source.zip",
-    "sha256": "8578708e17f83f3516cb6c3d847ba029d076600447d7f5f2d5d4b50d2c653aa2",
-    "bytes": 389651
+    "name": "research-studio-0.2.3-source.zip",
+    "sha256": "c7f3985ed5f232d775309cd7e65bbd0d70f963958730ea6edaa1628f49139572",
+    "bytes": 451230
   },
-  "scope": "Archive, documentary source, retained scientific evidence, new local contact computation, public browser presentation and installed research-reader projection retain distinct acceptance records.",
+  "scope": "Current distribution correction, retained contact experiment, separately identified upstream passive execution, attributed reviewer report and installed reader projection keep their distinct evidence classes.",
   "archive_qualification": {
     "schema": "schism.research-studio-archive-qualification/1",
     "passed": true,
-    "qualified_utc": "2026-11-28T18:56:26.266758+00:00",
+    "qualified_utc": "2026-11-28T20:01:24.203523+00:00",
     "archive": {
-      "name": "research-studio-0.2.2-source.zip",
-      "sha256": "8578708e17f83f3516cb6c3d847ba029d076600447d7f5f2d5d4b50d2c653aa2",
-      "bytes": 389651
+      "name": "research-studio-0.2.3-source.zip",
+      "sha256": "c7f3985ed5f232d775309cd7e65bbd0d70f963958730ea6edaa1628f49139572",
+      "bytes": 451230
     },
     "source_manifest": {
-      "sha256": "ed1c5d5d753b5fcab4c87f055025381066b188d46a0e3edbd9a36444fabb77d0",
-      "version": "0.2.2",
-      "verified_files": 87,
+      "sha256": "f4bd3a49fc0ccaaa33dfef0657e59d451d2359299a641170721ae5a20c5d035b",
+      "version": "0.2.3",
+      "verified_files": 114,
       "verified_again_after_execution": true
     },
     "runtime": {
@@ -33,15 +33,21 @@
         "mujoco-core": "4.0.1"
       }
     },
-    "environment": "Existing isolated physics virtual environment, originally created fresh for this release; no dependency reinstallation or service mutation during archive qualification",
+    "environment": "Existing isolated physics virtual environment from the preceding qualified release; this archive qualification performs no package reinstall or installed-service mutation",
     "documentary": {
       "verified": true,
       "vendor_records": 17,
+      "upstream_implementation_records": 1,
       "new_simulations": 0
     },
+    "upstream_retained_evidence": {
+      "verified_files": 11,
+      "manifest_sha256": "dce22926e8d560ace780c4439a8596acf1e444b2706249c47d15d83e08638853",
+      "scope": "Retained public source/build/run file identities checked; upstream execution belongs to its separate Linux invocation."
+    },
     "source_tests": {
-      "total": 23,
-      "passed": 23,
+      "total": 32,
+      "passed": 32,
       "skipped": 0,
       "failures": 0,
       "errors": 0
@@ -68,7 +74,7 @@
         "bench:half-step-rest-agreement",
         "geometry-effect-dt-0.001"
       ],
-      "simulation_elapsed_s": 0.9088281999866012,
+      "simulation_elapsed_s": 0.803561799984891,
       "counting": {
         "distinct_initial_records": 9,
         "world_variants": 2,
@@ -123,7 +129,7 @@
           "../documentary"
         ],
         "exit_code": 0,
-        "elapsed_s": 0.20170879998477176
+        "elapsed_s": 0.18146699998760596
       },
       {
         "name": "source-tests",
@@ -137,7 +143,7 @@
           "-v"
         ],
         "exit_code": 0,
-        "elapsed_s": 1.7968276999890804
+        "elapsed_s": 2.0371047999942675
       },
       {
         "name": "cross-host-comparison",
@@ -148,7 +154,7 @@
           "../cross-host-recomputed.json"
         ],
         "exit_code": 0,
-        "elapsed_s": 0.10038180000265129
+        "elapsed_s": 0.10482879998744465
       },
       {
         "name": "public-contact",
@@ -159,212 +165,193 @@
           "../physics"
         ],
         "exit_code": 0,
-        "elapsed_s": 1.706717099994421
+        "elapsed_s": 1.425942000001669
       }
     ],
-    "total_elapsed_s": 4.954811400006292,
-    "scope": "Qualification of this exact integrated release archive on Windows. Documentary validation, source tests, included evidence identity and a newly executed inert-sphere contact experiment; no installed reader or service changed.",
-    "archive_delta_from_previous": {
-      "previous_archive_sha256": "fd773e2a99077f2ff146fa8a0ff5d20d79c82c8ae1e2e530f9ddcb3e265eeeb5",
-      "previous_qualification_status": "superseded",
-      "changed_files": [
-        "research-studio-0.2.2/SOURCE-MANIFEST.json",
-        "research-studio-0.2.2/public.css"
-      ],
-      "unchanged_files": 86,
-      "reason": "Final public CSS mobile clipping correction; the earlier archive and qualification remain retained."
-    }
-  },
-  "public_page_assets": {
-    "index.html": {
-      "sha256": "b8739b1db044a48994e9333c7f6b7c40afafbd5c866c7c4d9185fa492f655af7",
-      "bytes": 37372
-    },
-    "base.css": {
-      "sha256": "0d382cd4d2191248a5967d8e74d37c7deb9a9fc15f07cf9efbf0b0737b67d42d",
-      "bytes": 14328
-    },
-    "public.css": {
-      "sha256": "36154ba7df96b7dd869c87597f6c937dac4692eb144fb63f3794326bfc7a9dda",
-      "bytes": 18078
-    },
-    "public-experiment.js": {
-      "sha256": "bc23a62a4c1b88f115941d8bc5ab0ca1a60c4d88cc981225c552880240888fd9",
-      "bytes": 13243
-    },
-    "data/public-experiment.json": {
-      "sha256": "ee79fadd1f4316629596d83d746c7aa5259f5543f2cd43bb093d98851ae835c6",
-      "bytes": 583095
-    }
+    "total_elapsed_s": 5.321410400007153,
+    "scope": "Qualification of this exact integrated release archive on Windows. Documentary validation, source tests, included evidence identity and a newly executed inert-sphere contact experiment; no installed reader or service changed."
   },
   "public_browser": {
-    "desktop": {
-      "width": 1440,
-      "scroll": 1440,
-      "canvasWidth": 808.953125,
-      "terms": 4,
-      "rows": 17,
-      "cases": 4,
-      "objects": 9
-    },
-    "terms": [
-      {
-        "id": "terms-anduril",
-        "source": "https://developer.anduril.com/license",
-        "exceptions": 2
-      },
-      {
-        "id": "terms-auterion",
-        "source": "https://auterion.com/eula/",
-        "exceptions": 2
-      },
-      {
-        "id": "terms-palantir",
-        "source": "https://www.sec.gov/Archives/edgar/data/1788060/000162828025026244/exhibit1010-sx1.htm",
-        "exceptions": 2
-      },
-      {
-        "id": "terms-skydio",
-        "source": "https://www.skydio.com/legal/api-terms-of-service",
-        "exceptions": 3
-      }
-    ],
-    "next_sample": "0.02 / 3.00 s",
-    "seek": "2.00 / 3.00 s",
-    "object_inspector": "right-large · r 0.040 m · X 0.500000 · Y 0.250000 · Z 0.039831 m",
-    "raised_final": "right-large · r 0.040 m · X 0.500000 · Y 0.250000 · Z 0.279831 m",
-    "floor_final": "right-large · r 0.040 m · X 0.500000 · Y 0.250000 · Z 0.039831 m",
-    "finite_playback": {
-      "frame": "150",
-      "label": "Play",
-      "state": "Finished · saved sample 151 of 151 · 9 recorded objects."
-    },
-    "pause_frame": "5",
-    "mobile": {
-      "width": 390,
-      "scroll": 390,
-      "canvasWidth": 352,
-      "terms": 4,
-      "rows": 17,
-      "cases": 4,
-      "objects": 9
-    },
-    "mobile_interaction": "left-small · r 0.010 m · X -0.500000 · Y -0.250000 · Z 0.129831 m",
-    "narrow": {
-      "width": 320,
-      "scroll": 320,
-      "canvasWidth": 282,
-      "terms": 4,
-      "rows": 17,
-      "cases": 4,
-      "objects": 9
-    },
-    "reduced_motion": {
-      "frame": "0",
-      "state": "Paused · saved sample 1 of 151 · 9 recorded objects."
-    },
-    "console_errors": [],
-    "failed_requests": [],
-    "error_responses": [],
-    "status": "passed",
-    "source_files": {
-      "base.css": "0d382cd4d2191248a5967d8e74d37c7deb9a9fc15f07cf9efbf0b0737b67d42d",
-      "data/public-experiment.json": "ee79fadd1f4316629596d83d746c7aa5259f5543f2cd43bb093d98851ae835c6",
-      "index.html": "b8739b1db044a48994e9333c7f6b7c40afafbd5c866c7c4d9185fa492f655af7",
-      "public-experiment.js": "bc23a62a4c1b88f115941d8bc5ab0ca1a60c4d88cc981225c552880240888fd9",
-      "public.css": "275c5b662edecc803c19b954912d32ab9dc9b6ddd08658e42d30649e65b62e89"
-    }
-  },
-  "public_css_followup": {
-    "scope": "Targeted mobile lineage wrapping; no science or runtime rerun",
-    "public_css_sha256": "36154ba7df96b7dd869c87597f6c937dac4692eb144fb63f3794326bfc7a9dda",
-    "lineage": {
-      "clientWidth": 354,
-      "scrollWidth": 354,
-      "width": 354,
-      "overflowWrap": "anywhere",
-      "wordBreak": "break-word",
-      "completeSourceHash": true
-    },
-    "command_block": {
-      "overflowX": "auto",
-      "whiteSpace": "pre",
-      "clientWidth": 352,
-      "scrollWidth": 660
-    },
-    "page": {
-      "width": 390,
-      "scrollWidth": 390
-    },
-    "status": "passed"
-  },
-  "native_browser": {
-    "catalog_sha256": "fd2820af6c1b0714942dc460ceab53f2ec0d2ac4eef3a034d07f86463185ce76",
-    "initial_terms_cards": 4,
-    "initial_vendor_rows": 17,
-    "terms_sources": [
-      {
-        "id": "anduril",
-        "source": "https://developer.anduril.com/license",
-        "exceptions": 2
-      },
-      {
-        "id": "auterion",
-        "source": "https://auterion.com/eula/",
-        "exceptions": 2
-      },
-      {
-        "id": "palantir",
-        "source": "https://www.sec.gov/Archives/edgar/data/1788060/000162828025026244/exhibit1010-sx1.htm",
-        "exceptions": 2
-      },
-      {
-        "id": "skydio",
-        "source": "https://www.skydio.com/legal/api-terms-of-service",
-        "exceptions": 3
-      }
-    ],
-    "skydio_filter": {
-      "rows": 1,
-      "terms": 1,
-      "full_roster": "17"
-    },
-    "terms_jump_focus": "vendor-terms-skydio-skydio-api-terms",
-    "contact_replay": {
-      "label": "Recorded trajectory playback\nPlanar view · X / Z · m",
-      "caption": "9 recorded objects;151 frames",
-      "initial_png_sha256": "85f885844c3e0136fff9552f172c9245e68071300332e097fcf2773e3d29d461",
-      "final_png_sha256": "c5de1603f632f7592481b6fda424a499d99054f39b2ad3580d82b42e8dcb5d67",
-      "seek_output": "3.00 s · 151/151"
-    },
-    "mobile": {
+    "public_software": "IDENTIFIED UPSTREAM SOFTWARE\nSoftware execution\n\nEach record names its implementation, source revision and observation scope. Execution evidence belongs to that upstream software; the seventeen-vendor documentary cohort retains its own findings.\n\nPASSIVE EXECUTION RECORDED\nUpstream software\nPX4 Autopilot v1.18.0\n\nNative source-bound PX4 startup and receive-only disarmed heartbeat observation in an isolated Linux container; no flight, controller, hardware or vendor-swap qualification.\n\nPinned upstream PX4 v1.18.0 native executable started the built-in SIH simulator.\n18 CRC-valid PX4 heartbeat frames were retained; every observed armed flag was clear.\nHeartbeat system_status values observed: 0.\nReceive-only observer window: 20.0 seconds; transmitted MAVLink frames: 0.\nOwned PX4 process exited with code 0; forced termination: false.\nResolved build packages and recursive upstream submodule identities accompany the executable digest.\n\n49 / 49 verifier checks passed\n\nExact upstream source · Upstream BSD-3-Clause licence · Run the passive case · Execution receipt · Independent checks · Altered-receipt controls · Build and dependency record\n\nBuild, runtime and limits\n\nRead the implementation records ↓",
+    "public_review": "INDEPENDENT REVIEWER REPORT · 2026-11-28\nIndependent review reports reproduction on an additional machine\n\nA separate reviewer session reports that Research Studio 0.2.2 reproduced from the public download on a Windows recipient and an additional Linux recipient that had not run this experiment before. Both reported 165 of 165 checks and results identical to the published baseline.\n\nRECIPIENT\tREPORTED RUNTIME\tCHECKS REPORTED\tRESULT REPORTED\tALTERED-RESULT CONTROL\nWindows review recipient\tWindows · Python 3.13.15\t165 / 165\tReported identical\tReported rejected · 5 checks\nAdditional Linux review recipient\nFirst use for this experiment reported\n\tLinux · Python 3.14.4\t165 / 165\tReported identical\tReported rejected · 5 checks\n\nThe retained written review was inspected. Its fresh-run output files and process receipts were not supplied by that review or retrieved from its named owner locations.\n\nReview attribution and release identity\n\nRead the attributed review addendum ↓ · Published result reference ↗",
+    "contact_inspector": "left-small · r 0.010 m · X -0.500000 · Y -0.250000 · Z 0.129831 m",
+    "public_width_390": {
       "width": 390,
       "scroll": 390
     },
+    "public_width_320": {
+      "width": 320,
+      "scroll": 320
+    },
+    "reader_software": "UPSTREAM SOFTWARE\nPX4 Autopilot v1.18.0\nPassive execution recorded\n\nNative source-bound PX4 startup and receive-only disarmed heartbeat observation in an isolated Linux container; no flight, controller, hardware or vendor-swap qualification.\n\nPinned upstream PX4 v1.18.0 native executable started the built-in SIH simulator.\n18 CRC-valid PX4 heartbeat frames were retained; every observed armed flag was clear.\nHeartbeat system_status values observed: 0.\nReceive-only observer window: 20.0 seconds; transmitted MAVLink frames: 0.\nOwned PX4 process exited with code 0; forced termination: false.\nResolved build packages and recursive upstream submodule identities accompany the executable digest.\n\n49 / 49 checks · Source identity and verifier disposition bound to the execution receipt.\n\nIdentity and recorded scope\nPX4 Autopilot v1.18.0: retained passive execution",
+    "reader_vendor_records": 17,
+    "reader_mobile": {
+      "width": 390,
+      "scroll": 390
+    },
+    "status": "passed",
     "console_errors": [],
-    "status": "passed"
+    "failed_requests": [],
+    "source_files": {
+      "index.html": "3c44c7412f40613f8cd38c4cdcdeae1a1a905f5e7c63c904c6ba1a149e018023",
+      "public.css": "161e2ee3656403f0694e26aeb86f455b618c2a2e349dbf89ab9e43b81d745c29",
+      "scripts/build_public_page.py": "95c60417d053cd71e227be6078bbfbe39d8019df8f38d444a56286c07d85ddfd",
+      "app/studio.py": "3bf00a8f35a920680f67bf1e5338c9f133092e156df23592db6a14cea75afa0a",
+      "app/web/app.js": "d6b716311589c0706698cc61625d3e3be6bd3c176413959795d6b3374b874dfe",
+      "app/web/index.html": "5375c78d869d1ee092ce490ed7808400f81e2a0782b0e08f05de80f7caca0c6c",
+      "app/web/style.css": "5b1ab66d4b00451c98b6abf26151656ec20c216623214380cfe2aefdb428bc4b"
+    }
   },
   "native_reader": {
-    "version": "0.2.2",
+    "version": "0.2.3",
+    "catalog_revision": "r06",
+    "catalog_sha256": "1e2037362e108b51927d44656e8087369cbfbfe8b86be4776c7bcec3d191ae27",
+    "catalog_bytes": 8625811,
+    "counts": {
+      "components": 9,
+      "sources": 152,
+      "campaigns": 13,
+      "lineage": 27,
+      "gaps": 12,
+      "vendors": 17,
+      "findings": 1,
+      "implementations": 1
+    },
+    "terms_readings": 4,
+    "sources_verified": 152,
+    "original_source_declarations_preserved": 110,
+    "campaign_counts_unchanged": true,
+    "review_evidence_class": "independent_reviewer_report",
+    "unit_unchanged": true,
+    "runtime_unchanged": true,
+    "signing_authority_unchanged": true,
+    "new_simulations_during_reader_update": 0,
+    "host_reboot_executed": false,
+    "crash_recovery_requalified": false,
     "platforms": [
       "Linux",
       "Windows"
     ],
-    "catalog_sha256": "fd2820af6c1b0714942dc460ceab53f2ec0d2ac4eef3a034d07f86463185ce76",
-    "catalog_bytes": 8515008,
-    "source_identities_verified": 110,
-    "original_source_declarations_preserved": 68,
-    "components": 9,
-    "campaign_records": 13,
-    "lineage_entries": 24,
-    "dependency_records": 12,
-    "vendor_records": 17,
-    "terms_readings": 4,
-    "aggregate_findings": 1,
-    "unit_tests_per_host": {
-      "passed": 23,
-      "skipped": 0
+    "tests_per_host": [
+      {
+        "run": 32,
+        "passed": 32,
+        "skipped": 0,
+        "exit_code": 0
+      },
+      {
+        "run": 32,
+        "passed": 32,
+        "skipped": 0,
+        "exit_code": 0
+      }
+    ],
+    "live_browser": {
+      "schema": "research-studio-live-browser-check@1",
+      "catalog_sha256": "1e2037362e108b51927d44656e8087369cbfbfe8b86be4776c7bcec3d191ae27",
+      "catalog_bytes": 8625811,
+      "upstream_implementation_records": 1,
+      "execution_identity_fields_rendered": 5,
+      "execution_source_refs": 22,
+      "execution_source_dialog": "opened",
+      "vendor_records": 17,
+      "terms_readings": 4,
+      "source_rows": 152,
+      "mobile": {
+        "width": 390,
+        "scroll": 390
+      },
+      "console_errors": [],
+      "status": "passed",
+      "passed": true
     },
-    "qualified_scope": "Existing signed activation, exact served assets/catalog, source verification and focused browser behavior; earlier lifecycle qualification retains its original scope."
-  }
+    "px4_offline_verification": {
+      "passed": true,
+      "checks_passed": 49,
+      "checks_total": 49
+    }
+  },
+  "upstream_execution": {
+    "implementation_identity": {
+      "artifact_sha256": "e07bb1571b5e95adec343c9690e8825a199ee00b358ed6a3b27f17ba312fdb6c",
+      "implementation": "PX4-Autopilot",
+      "invocation_id": "px4-passive-fd8c7d7d34784d12b1b25c0b9de5760e",
+      "source_commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3",
+      "version": "v1.18.0"
+    },
+    "scope": "Native source-bound PX4 startup and receive-only disarmed heartbeat observation in an isolated Linux container; no flight, controller, hardware or vendor-swap qualification.",
+    "source_manifest_sha256": "571b010096a9f43d8f4842f7c87dfe5f5f98db6ad4f41ffa461a87a8186ce099",
+    "evidence_manifest_sha256": "dce22926e8d560ace780c4439a8596acf1e444b2706249c47d15d83e08638853",
+    "verifier_disposition": {
+      "checks_passed": 49,
+      "checks_total": 49,
+      "method": "Offline source and artifact digests, independent raw MAVLink heartbeat CRC/field decoding, startup and termination evidence",
+      "passed": true
+    },
+    "negative_controls": {
+      "controls": [
+        {
+          "failed_checks": [
+            "execution_identity_matches_raw",
+            "reported_disposition_matches_recomputation"
+          ],
+          "id": "source-identity-change",
+          "rejected": true
+        },
+        {
+          "failed_checks": [
+            "receipt_read_or_decode",
+            "reported_disposition_matches_recomputation"
+          ],
+          "id": "raw-heartbeat-change",
+          "rejected": true
+        },
+        {
+          "failed_checks": [
+            "reported_disposition_matches_recomputation"
+          ],
+          "id": "disposition-change",
+          "rejected": true
+        }
+      ],
+      "method": "Evidence digests were refreshed after each change; verifier must reject identity mismatch, invalid raw telemetry or a false verification summary.",
+      "passed": true,
+      "schema": "px4-passive-negative-controls@1"
+    },
+    "receipt": "examples/px4-passive/evidence/execution.json",
+    "new_native_invocations_recorded": 1,
+    "independent_operator_reproduction": "not_established_for_this_upstream_case",
+    "reviewed_vendor_executions_added": 0,
+    "flight_episodes_added": 0
+  },
+  "independent_review": {
+    "record": "data/independent-review.json",
+    "evidence_class": "independent_reviewer_report",
+    "written_source_sha256": "396079f28595c7ca252516eb5fe25fd2b9f73cf428d71a8961f62913ded128f7",
+    "reported_repetitions": 2,
+    "additional_machine_reported": 1,
+    "source_boundary": "The retained written review was inspected. Its fresh-run output files and process receipts were not supplied by that review or retrieved from its named owner locations."
+  },
+  "distribution_correction": {
+    "schema": "research-studio-replacement-distribution-check@1",
+    "passed": true,
+    "version": "0.2.3",
+    "current_text_and_binary_files_inspected": 117,
+    "active_archive_members_inspected": 115,
+    "misattributed_profile_reference_present": false,
+    "vendor_records": 17,
+    "vendor_classifications_unchanged": true,
+    "current_citation_urls_unchanged": 39,
+    "prior_contact_case_files_preserved_exactly": 42,
+    "contact_player_and_public_samples_preserved_exactly": true,
+    "prior_acceptance_preserved_exactly": true,
+    "archive": {
+      "name": "research-studio-0.2.3-source.zip",
+      "bytes": 451230,
+      "sha256": "c7f3985ed5f232d775309cd7e65bbd0d70f963958730ea6edaa1628f49139572"
+    },
+    "scope": "Current staged distribution and every archive member; publication deployment and historical external copies require separate observation."
+  },
+  "historical_qualification": "data/release-history/release-0.2.2-acceptance.json",
+  "retired_distribution_identities": "data/retired-distributions.json"
 }

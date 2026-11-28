@@ -1,0 +1,62 @@
+{
+  "argv": [
+    "/opt/px4/build/px4_sitl_default/bin/px4",
+    "-d",
+    "-w",
+    "/result/state",
+    "/opt/px4/build/px4_sitl_default/etc"
+  ],
+  "claim_scope": "Native source-bound startup and receive-only disarmed identity telemetry",
+  "elapsed_seconds": 20.0127020010259,
+  "environment": {
+    "HEADLESS": "1",
+    "LANG": "C.UTF-8",
+    "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "PX4_SIM_MODEL": "none"
+  },
+  "health_scope": "Heartbeat system_status and retained startup health warnings only; no flight qualification",
+  "heartbeat_count": 18,
+  "message_counts": {
+    "0": 18,
+    "1": 94,
+    "105": 944,
+    "111": 188,
+    "132": 188,
+    "141": 188,
+    "147": 9,
+    "2": 18,
+    "22": 5,
+    "230": 18,
+    "241": 9,
+    "245": 94,
+    "30": 1202,
+    "31": 601,
+    "32": 566,
+    "331": 566,
+    "380": 9,
+    "4": 18,
+    "410": 43,
+    "411": 7,
+    "42": 18,
+    "436": 9,
+    "514": 18,
+    "74": 188,
+    "76": 4,
+    "8": 18
+  },
+  "observation_window_seconds": 20.0,
+  "observer_sha256": "952003df0b4eaf309dda75699da9134eb46fe300b2dd2f7bb646d165759fb8c5",
+  "receive_errors": [],
+  "received_bytes": 344881,
+  "received_datagrams": 5040,
+  "schema": "px4-passive-observation@1",
+  "shutdown": {
+    "exit_code": 0,
+    "forced_kill": false,
+    "live_group_members_after": 0,
+    "signal": "SIGTERM"
+  },
+  "socket_binding": "127.0.0.1:14540",
+  "subject": "upstream PX4-Autopilot",
+  "transmitted_frames": 0
+}

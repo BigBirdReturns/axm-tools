@@ -1,0 +1,39 @@
+{
+  "schema": "schism.implementation-license-reading/1",
+  "id": "px4-upstream-license-v1.18.0",
+  "reviewed_on": "2026-11-28",
+  "subject": "PX4 Autopilot upstream v1.18.0",
+  "evidence_class": "primary_document_read",
+  "sources": [
+    {
+      "title": "PX4 Autopilot v1.18.0 LICENSE",
+      "url": "https://github.com/PX4/PX4-Autopilot/blob/935addf1d6bec6e955b155494a52e7eb4b750eb3/LICENSE",
+      "git_blob_sha1": "57c2b07f688250779ab411d84708b5282d6b3245",
+      "sha256": "0e31cba0e521c572e59a350286c6d1272abff7a7b6ebecb0e7d9eee6547a2106",
+      "bytes": 1527,
+      "tag_url": "https://github.com/PX4/PX4-Autopilot/blob/v1.18.0/LICENSE",
+      "revision_check": "The official LICENSE was fetched at the exact revision and at v1.18.0; both returned the same Git blob and UTF-8 content."
+    },
+    {
+      "title": "PX4 official licence overview",
+      "url": "https://docs.px4.io/main/en/contribute/licenses"
+    },
+    {
+      "title": "Auterion Software and Hosted Services agreement",
+      "url": "https://auterion.com/eula/",
+      "sections": [
+        "scope preamble",
+        "2",
+        "6(e)"
+      ]
+    }
+  ],
+  "px4_license": "BSD-3-Clause",
+  "px4_reading": "The pinned upstream licence permits source and binary redistribution and use, including modifications, subject to retention of the copyright notice, conditions and disclaimer and the restriction on endorsement using contributor names. This licence text contains no benchmark-publication restriction.",
+  "component_boundary": "The official licence overview identifies the PX4 flight stack and middleware as BSD, hardware as CC-BY-SA 3.0 and the documentation as CC BY 4.0. A release should retain the actual notices for each included component.",
+  "auterion_reading": "Auterion section 6(e) addresses benchmarking of its defined Software or Hosted Services. Section 2 preserves the licences of separately licensed open-source and third-party software. Those clauses support keeping upstream PX4 and an Auterion product as distinct software and evidence records.",
+  "attribution_decision": "An execution of identified upstream PX4 source is credited to PX4. It does not establish execution of Auterion Software or Hosted Services and should not change Auterion's documentary-only row.",
+  "bounded_conclusion": "For a case composed of identified upstream PX4 and independently licensed dependencies, report the exact implementation and its own terms. The existence of the BSD licence does not determine what a particular operator separately agreed with Auterion or identify uninspected components as upstream PX4.",
+  "new_execution_performed_for_this_reading": false,
+  "upstream_revision": "935addf1d6bec6e955b155494a52e7eb4b750eb3"
+}

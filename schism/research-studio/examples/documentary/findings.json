@@ -1,6 +1,6 @@
 {
   "schema": "schism.vendor-findings/1",
-  "id": "vendor-findings-r02",
+  "id": "vendor-findings-r03",
   "title": "Vendor openness and substitution findings",
   "reviewed_at": "2026-11-28T18:35:05.719441+00:00",
   "evidence_window": {
@@ -44,7 +44,7 @@
     "kind": "public_documentary_excerpt",
     "retained_findings_sha256": "ba0ce16c53c524e445fdc1b59a1fc32da8dfc24fc9f75a714a34d77d23205819",
     "scope": "Authored summaries and public citations from the dated vendor review. Local collection checks these included bytes and their projections; it does not fetch or reverify the cited websites.",
-    "parent_public_findings_sha256": "34c2ca7b421e1d9baff417b806e1b1cefa1716b96a0bc7578e3d44b5306bf6ea",
+    "parent_public_findings_sha256": "bfa46395b3931c23e618e44ab573cc58356a9abd2c7aaa19db5e56a8f1e0918e",
     "review_inputs": [
       {
         "id": "terms-review.json",
@@ -53,6 +53,10 @@
       {
         "id": "dunedain-review.json",
         "sha256": "12c109765184daeec186587cabe51d09158704491925604ef7a75cd5d5da5ec1"
+      },
+      {
+        "id": "independent-review-0.2.2-20261128",
+        "sha256": "f786cfee3b78ec427b44ffbda547b3afed14028b4af4405b35d57fc7da7467ae"
       }
     ]
   },
@@ -395,8 +399,7 @@
       "source_history": [
         {
           "status": "superseded_profile_only_citation",
-          "url": "https://www.linkedin.com/in/matthew-k-kane/",
-          "reason": "Replaced by company statement, canonical participant post and role attribution; historical citation is retained for provenance."
+          "reason": "The earlier attribution used an unrelated personal-profile source. Company and participant sources now support the record; the obsolete personal reference was removed from active distribution."
         }
       ],
       "terms": []
@@ -832,6 +835,13 @@
       "source_date_basis": "The retained primary_addendum_date and reviewed_at use UTC; that addendum occurred on 27 November 2026 Pacific.",
       "revision": "vendor-findings-r01",
       "sha256": "34c2ca7b421e1d9baff417b806e1b1cefa1716b96a0bc7578e3d44b5306bf6ea"
+    },
+    {
+      "revision": "vendor-findings-r02",
+      "sha256": "bfa46395b3931c23e618e44ab573cc58356a9abd2c7aaa19db5e56a8f1e0918e",
+      "reviewed_at": "2026-11-28T18:35:05.719441+00:00",
+      "review_date_local": "2026-11-28",
+      "source_date_basis": "The original 27 November Pacific review and 28 November UTC addendum are preserved in review_history. This revision rereads four terms documents and corrects Dunedain attribution on 28 November Pacific."
     }
   ],
   "terms_review": {
@@ -849,5 +859,7 @@
         "observation": "Official-domain search returned historical EULA text. Direct opening returned HTML with no readable PDF lines. Excluded from the four confirmed terms records."
       }
     ]
-  }
+  },
+  "updated_at": "2026-11-28T19:48:24.246686+00:00",
+  "revision_scope": "Correction-history privacy: remove a superseded misattributed personal-profile address while preserving the correction, current company and participant sources, all classifications and the 17-vendor roster."
 }

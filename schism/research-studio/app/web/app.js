@@ -16,7 +16,8 @@
     sources:["Sources & history","Trace each project to retained source material and dated decisions."],
     campaigns:["Recorded campaigns","Inspect execution records with their original scope, outcomes, and source identity."],
     gaps:["Research closure","Follow the dependencies and acceptance criteria that remain with each owner."],
-    vendors:["Vendor access","Read the findings, licence terms, published evidence and local execution state for each named vendor."]
+    vendors:["Vendor access","Read the findings, licence terms, published evidence and local execution state for each named vendor."],
+    implementations:["Software execution","Inspect identified upstream software, its recorded observations and the exact execution scope."]
   };
   const resolveSource = ref => {
     const id = typeof ref === "object" ? ref?.id || ref?.source_ref : ref;
@@ -180,21 +181,35 @@
     return `${vendorFindings()}${termsCards(vendors)}<p class="scope-note">Each row preserves the catalog's published evidence and local execution state. Aggregate findings retain the full reviewed roster.</p>${vendors.length ? `<section class="panel"><div class="panel-heading"><h2>Vendor evidence</h2><span class="small-count">${number(vendors.length)} entries</span></div><div class="table-scroll"><table class="data-table vendor-table"><thead><tr><th scope="col">Vendor</th><th scope="col">Published evidence</th><th scope="col">Recorded state</th><th scope="col">Evidence and limits</th></tr></thead><tbody>${vendors.map(vendor=>`<tr><td><strong>${esc(vendor.name)}</strong>${termsLinks(vendor)}</td><td class="published-evidence">${publishedEvidence(vendor)}</td><td>${pill(vendor.state)}</td><td><div class="vendor-description">${asArray(vendor.notes).map(note=>esc(text(note))).join("<br>")}</div>${sourceRefs(refsFor(vendor))}</td></tr>`).join("")}</tbody></table></div></section>` : empty("No vendor records supplied","This catalog does not establish access to additional vendor implementations.")}`;
   }
 
+  function implementationsView() {
+    const records=selected("implementations");
+    return `<p class="scope-note">Each implementation keeps its own source revision, artifact and receipt. Passive startup observations establish the stated software behavior. The vendor documentary roster retains its separate evidence classes.</p>${records.length ? `<section class="implementation-list">${records.map(record=>{
+      const executed=record.state==="executed_passive";
+      const disposition=record.verifier_disposition || {};
+      const checks=Number.isInteger(disposition.checks_passed)&&Number.isInteger(disposition.checks_total) ? `${number(disposition.checks_passed)} / ${number(disposition.checks_total)} checks` : "Receipt verifier passed";
+      const identity=[["Implementation",record.implementation],["Version",record.version],["Source revision",record.source_commit],["Artifact SHA-256",record.artifact_sha256],["Invocation",record.invocation_id]].filter(([,value])=>value);
+      const links=asArray(record.links).filter(link=>link&&sourceUrl(link.url));
+      return `<article class="implementation-card" data-implementation-id="${esc(record.id)}"><div class="role-label">${esc(record.project)}</div><div class="card-top"><h2>${esc(record.name)}</h2><span class="pill ${executed ? "good" : ""}">${executed ? "Passive execution recorded" : "Source inspection only"}</span></div><p class="implementation-scope">${esc(record.scope)}</p>${listNotes(record.observations)}${executed ? `<p class="implementation-verification">${esc(checks)} · Source identity and verifier disposition bound to the execution receipt.</p>` : '<p class="implementation-verification">This record establishes retained source material.</p>'}${links.length ? `<div class="implementation-links">${links.map(link=>documentLink(link.url,link.label||pretty(link.kind))).join(" · ")}</div>` : ""}<details class="implementation-details"><summary>Identity and recorded scope</summary><dl class="provenance-grid">${identity.map(([label,value])=>`<dt>${esc(label)}</dt><dd><code>${esc(value)}</code></dd>`).join("")}</dl>${record.runtime ? `<p>Runtime: ${esc(text(record.runtime))}</p>` : ""}${asArray(record.limits).length ? `<h3>Limits</h3>${listNotes(record.limits)}` : ""}</details>${sourceRefs(refsFor(record))}</article>`;
+    }).join("")}</section>` : empty()}`;
+  }
+
   function render() {
     if (!state.catalog) return;
+    if(state.view==="implementations"&&!state.catalog.implementations?.length)state.view="overview";
     state.replayStops.forEach(stop=>stop()); state.replayStops=[];
     const [title,description]=views[state.view] || views.overview;
     $("#view-title").textContent=title;
     $("#view-description").textContent=description;
     $("#eyebrow").textContent=state.view === "overview" ? "Research workspace" : "Evidence explorer";
     $$("#nav [data-view]").forEach(button=>{
+      if(button.dataset.view==="implementations")button.hidden=!state.catalog.implementations?.length;
       const active=button.dataset.view===state.view;
       button.classList.toggle("active",active);
       if(active) button.setAttribute("aria-current","page"); else button.removeAttribute("aria-current");
     });
     $$("[data-count]").forEach(node=>node.textContent=number(selected(node.dataset.count).length));
     const content=$("#content");
-    content.innerHTML=({overview,sources:sourcesView,campaigns:campaignsView,gaps:gapsView,vendors:vendorsView}[state.view] || overview)();
+    content.innerHTML=({overview,sources:sourcesView,campaigns:campaignsView,gaps:gapsView,vendors:vendorsView,implementations:implementationsView}[state.view] || overview)();
     content.insertAdjacentHTML("beforeend",`<p class="catalog-footer">Catalog observation: ${esc(date(state.catalog.generated_at))}</p>`);
     content.setAttribute("aria-busy","false");
     $("#clear-filters").hidden=!state.query&&!state.project;
@@ -267,9 +282,9 @@
       const catalog=await response.json();
       if(!catalog||typeof catalog!=="object")throw new Error("The catalog is not an object.");
       if(catalog.schema&&catalog.schema!=="research-index@1")throw new Error(`Unsupported catalog schema: ${catalog.schema}`);
-      for(const key of ["components","sources","campaigns","lineage","gaps","vendors","findings"])if(catalog[key]&&!Array.isArray(catalog[key]))throw new Error(`Catalog field ${key} must be an array.`);
+      for(const key of ["components","sources","campaigns","lineage","gaps","vendors","findings","implementations"])if(catalog[key]&&!Array.isArray(catalog[key]))throw new Error(`Catalog field ${key} must be an array.`);
       state.catalog=catalog;
-      const projects=[...new Set([...(catalog.sources||[]),...(catalog.campaigns||[])].map(item=>item.project).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+      const projects=[...new Set([...(catalog.sources||[]),...(catalog.campaigns||[]),...(catalog.implementations||[])].map(item=>item.project).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
       $("#project").innerHTML='<option value="">All projects</option>'+projects.map(project=>`<option value="${esc(project)}">${esc(project)}</option>`).join("");
       if(!projects.includes(state.project))state.project="";
       $("#project").value=state.project;$("#catalog-time").textContent=date(catalog.generated_at);$("#catalog-state").textContent="Local catalog";
