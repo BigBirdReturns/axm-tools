@@ -73,7 +73,7 @@ jobs:
   qualify:
     needs: materialize
     if: always() && (needs.materialize.result == 'success' || needs.materialize.result == 'skipped')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
