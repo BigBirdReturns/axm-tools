@@ -1,0 +1,512 @@
+{
+  "schema": "schism-blueprint-qualification@1",
+  "edition": "2026-11-29",
+  "status": "passed",
+  "scope": "Dated static analytical edition and the associated front-door/evidence links. This verifies source correspondence, rendering and navigation; it adds no system-substitution result or runtime qualification.",
+  "evidence_class": "in_house_page_and_record_verification",
+  "completed_utc": "2026-11-29T16:47:37.786Z",
+  "document_verification": {
+    "six_original_areas": 6,
+    "public_source_records": 14,
+    "valid_source_references": 68,
+    "proposed_procurement_questions": 8,
+    "buyer_schedule_status": "proposed_and_unagreed",
+    "successor_command_outcomes": 38,
+    "successor_successes": 33,
+    "successor_expected_authorization_refusals": 5,
+    "projection_source_hashes_preserved": true,
+    "claim_scope_and_public_private_boundary_reviewed": true
+  },
+  "browser": {
+    "version": "Chrome/155.0.8059.84",
+    "normal_browser_sandbox_preserved": true,
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "pages": [
+      "schism/blueprint/index.html",
+      "schism/index.html",
+      "schism/evidence.html"
+    ],
+    "checks_passed": 83,
+    "checks_total": 83,
+    "local_link_and_fragment_targets": 66,
+    "native_keyboard_disclosures": 16,
+    "page_runtime_errors": 0,
+    "failed_page_resources": 0,
+    "document_horizontal_overflow": false,
+    "blueprint_desktop_and_mobile_captures_visually_reviewed": true,
+    "native_environment_note": "Five thread-allocation diagnostics occurred in the native browser log under the existing process task limit. All scoped page observations completed; the browser exited successfully.",
+    "raw_receipt_sha256": "5e5023d68967d9e1cdfa389955deceefe6b91a450937283e34ae0992fa53db8c",
+    "checks": [
+      {
+        "name": "blueprint-desktop: document HTTP 200",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: page has title and heading",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: no document horizontal overflow",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: no runtime errors",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: no failed page resources",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: images loaded",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: six continuity areas visible",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: fourteen source records rendered",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: disclosure controls are present",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 1",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 2",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 3",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 4",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 5",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 6",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 7",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 8",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 9",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 10",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 11",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 12",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 13",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 14",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 15",
+        "passed": true
+      },
+      {
+        "name": "blueprint-desktop: keyboard toggles disclosure 16",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-desktop: document HTTP 200",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-desktop: page has title and heading",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-desktop: no document horizontal overflow",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-desktop: no runtime errors",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-desktop: no failed page resources",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-desktop: images loaded",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-desktop: blueprint navigation exists",
+        "passed": true
+      },
+      {
+        "name": "evidence-desktop: document HTTP 200",
+        "passed": true
+      },
+      {
+        "name": "evidence-desktop: page has title and heading",
+        "passed": true
+      },
+      {
+        "name": "evidence-desktop: no document horizontal overflow",
+        "passed": true
+      },
+      {
+        "name": "evidence-desktop: no runtime errors",
+        "passed": true
+      },
+      {
+        "name": "evidence-desktop: no failed page resources",
+        "passed": true
+      },
+      {
+        "name": "evidence-desktop: images loaded",
+        "passed": true
+      },
+      {
+        "name": "evidence-desktop: blueprint navigation exists",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: document HTTP 200",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: page has title and heading",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: no document horizontal overflow",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: no runtime errors",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: no failed page resources",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: images loaded",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: mobile viewport honored",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: six continuity areas visible",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: fourteen source records rendered",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: disclosure controls are present",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 1",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 2",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 3",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 4",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 5",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 6",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 7",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 8",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 9",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 10",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 11",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 12",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 13",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 14",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 15",
+        "passed": true
+      },
+      {
+        "name": "blueprint-mobile: keyboard toggles disclosure 16",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-mobile: document HTTP 200",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-mobile: page has title and heading",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-mobile: no document horizontal overflow",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-mobile: no runtime errors",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-mobile: no failed page resources",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-mobile: images loaded",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-mobile: mobile viewport honored",
+        "passed": true
+      },
+      {
+        "name": "frontdoor-mobile: blueprint navigation exists",
+        "passed": true
+      },
+      {
+        "name": "evidence-mobile: document HTTP 200",
+        "passed": true
+      },
+      {
+        "name": "evidence-mobile: page has title and heading",
+        "passed": true
+      },
+      {
+        "name": "evidence-mobile: no document horizontal overflow",
+        "passed": true
+      },
+      {
+        "name": "evidence-mobile: no runtime errors",
+        "passed": true
+      },
+      {
+        "name": "evidence-mobile: no failed page resources",
+        "passed": true
+      },
+      {
+        "name": "evidence-mobile: images loaded",
+        "passed": true
+      },
+      {
+        "name": "evidence-mobile: mobile viewport honored",
+        "passed": true
+      },
+      {
+        "name": "evidence-mobile: blueprint navigation exists",
+        "passed": true
+      },
+      {
+        "name": "All local navigation, source and record targets resolve",
+        "passed": true
+      },
+      {
+        "name": "Research Studio 0.3.0 directory remains unchanged",
+        "passed": true
+      }
+    ],
+    "captures": [
+      {
+        "file": "blueprint-desktop-viewport.png",
+        "kind": "viewport",
+        "page": "blueprint",
+        "viewport": "desktop",
+        "width": 1440,
+        "height": 1000,
+        "sha256": "06321a4fe526b88ca58518c771c8761c2b5fc9632ddf30026425eb83bed81e2f"
+      },
+      {
+        "file": "frontdoor-desktop-viewport.png",
+        "kind": "viewport",
+        "page": "frontdoor",
+        "viewport": "desktop",
+        "width": 1440,
+        "height": 1000,
+        "sha256": "7f07510221059c4807454ea1562e3406166f2e95c75e3c48f7d326485375aa16"
+      },
+      {
+        "file": "evidence-desktop-viewport.png",
+        "kind": "viewport",
+        "page": "evidence",
+        "viewport": "desktop",
+        "width": 1440,
+        "height": 1000,
+        "sha256": "aad4db82cdba244e707fb739a7dd5d0a089557ab5e64d9cce3b32e937b584193"
+      },
+      {
+        "file": "blueprint-mobile-viewport.png",
+        "kind": "viewport",
+        "page": "blueprint",
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844,
+        "sha256": "f83fdf49421f999d98183085c5298bddc0825ffe79b91c6d3c5bd45a8beef909"
+      },
+      {
+        "file": "frontdoor-mobile-viewport.png",
+        "kind": "viewport",
+        "page": "frontdoor",
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844,
+        "sha256": "9b0ab27f1f58203f2bbde5155f892dc72d0fd953d39ab7a7fe2c1f31a0453786"
+      },
+      {
+        "file": "evidence-mobile-viewport.png",
+        "kind": "viewport",
+        "page": "evidence",
+        "viewport": "mobile",
+        "width": 390,
+        "height": 844,
+        "sha256": "b6fe42b68ccc262266002b1f616baf351661ca5d1f646b878f4659f75d079af7"
+      }
+    ]
+  },
+  "frozen_records": {
+    "research_studio_version": "0.3.0",
+    "research_studio_release_commit": "4c1c8d281f01d35417a1ac87e1bf2e013e0f7959",
+    "research_studio_directory_changed": false,
+    "research_studio_archive_sha256": "16e6a27a8801cc0ae25a06db04f39beb07f3fa028458b486d9584088b38cd9ab",
+    "historical_public_dossier_edition": "1.2",
+    "historical_public_dossier_rewritten": false,
+    "stack_runtime_changed": false
+  },
+  "new_simulations": 0,
+  "new_lifecycle_runs": 0,
+  "source_manifest": [
+    {
+      "path": "schism/blueprint/BLUEPRINT.md",
+      "bytes": 37251,
+      "sha256": "f78af09e1fc8bb30ea9ed3c7b523f93890f16a03c1d70b2a3fdf7717d5abe540"
+    },
+    {
+      "path": "schism/blueprint/README.md",
+      "bytes": 2476,
+      "sha256": "e52716ae4710311533e3bb1d351e13ffad4e583b6b0fb9a2862bb783c7bb786d"
+    },
+    {
+      "path": "schism/blueprint/SHA256SUMS",
+      "bytes": 420,
+      "sha256": "3c81075275a2dd8a7782ad457a44215fc78688eca0be8677ea2decdbccc3d350"
+    },
+    {
+      "path": "schism/blueprint/blueprint.json",
+      "bytes": 41322,
+      "sha256": "14dfe580494b41f0f7bab1d5c993803468f56a26a3a768ddb3964c55b8cd2bf1"
+    },
+    {
+      "path": "schism/blueprint/build.py",
+      "bytes": 15481,
+      "sha256": "85b4901ede23ad0c302f487fa8208b78b2ba94548fa681a34ac04573b477e6ec"
+    },
+    {
+      "path": "schism/blueprint/evidence/successor-publisher-20261129/README.md",
+      "bytes": 3111,
+      "sha256": "109811673e11c3e7bf888d1d56e8a8d26266ced9a1baddae982387126ffc107e"
+    },
+    {
+      "path": "schism/blueprint/evidence/successor-publisher-20261129/successor-publisher-evidence.json",
+      "bytes": 18385,
+      "sha256": "7eabfac99b7fdeaf5d7a1317e979924215a6013a6abffdbf41bee250dc644ea9"
+    },
+    {
+      "path": "schism/blueprint/evidence/successor-publisher-20261129/successor_test.py",
+      "bytes": 7159,
+      "sha256": "e2b88b7f048c51c2eb0068297d646d31332e89f833e303644b5fbd50f4d30aed"
+    },
+    {
+      "path": "schism/blueprint/index.html",
+      "bytes": 52951,
+      "sha256": "d09c47dc1c902106ac8a985627f218725f73281be44df4a2dda2c3419a2a3791"
+    },
+    {
+      "path": "schism/blueprint/style.css",
+      "bytes": 9364,
+      "sha256": "7c1fdeb3ee0e28e4e63631099bbe260f8e580968874238e92b0e1cff366a04b5"
+    },
+    {
+      "path": "schism/index.html",
+      "bytes": 11893,
+      "sha256": "cccc1b5fbc3f85b0ff076f977feee47a51907d802a2d4edd74240fd872c23b0d"
+    },
+    {
+      "path": "schism/evidence.html",
+      "bytes": 7234,
+      "sha256": "432c4045135348184c6dcbdf3ac683df8a089a3f73b391250cde6f58638424b7"
+    }
+  ]
+}

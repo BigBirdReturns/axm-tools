@@ -1,0 +1,142 @@
+/* Dated analytical supplement; release and historical styles stay independent. */
+.blueprint-page main{max-width:1240px}
+.blueprint-page .masthead{height:auto;min-height:104px;gap:30px}
+.blueprint-page .masthead nav{gap:22px;flex-wrap:wrap;justify-content:flex-end}
+.blueprint-page a:not(.button):not(.wordmark){text-underline-offset:3px}
+.blueprint-hero{display:grid;grid-template-columns:1.35fr .85fr;gap:64px;align-items:center;padding:72px 0 64px}
+.blueprint-hero h1{font-size:clamp(40px,4.4vw,60px);max-width:680px}
+.blueprint-hero .lead{max-width:680px;font-size:17px}
+.hero-conclusion{font-size:15px;line-height:1.75;max-width:640px;color:var(--ink)}
+.position-panel{background:var(--dark);border-radius:8px;color:#f3faf7;overflow:hidden}
+.position-panel dl{margin:0;padding:0 26px}
+.position-panel dl>div{padding:20px 0;border-bottom:1px solid #ffffff21}
+.position-panel dt{font-size:16px;font-weight:650}
+.position-panel dd{font-size:13px;margin:6px 0 0;color:#c0d1cc;line-height:1.7}
+.position-panel>p{font-size:11px;line-height:1.6;color:#b2c8c0;padding:20px 26px;margin:0}
+.blueprint-page .section{padding:56px 0}
+.section-title{max-width:870px;margin-bottom:28px}
+.section-title .eyebrow{margin-bottom:14px}
+.section-title h2{max-width:800px;font-size:32px}
+.section-title p{font-size:15px;max-width:860px;line-height:1.8}
+.blueprint-page .prose{max-width:900px}
+.blueprint-page .prose p{font-size:15px;line-height:1.8}
+.scope-note{padding:20px 24px;border-left:3px solid #86ac99;background:#edf3ef;color:#3a535a;font-size:14px;line-height:1.8;margin:24px 0}
+.scope-note strong{color:var(--ink)}
+.citations{display:flex;flex-wrap:wrap;gap:7px 13px;margin:15px 0 0!important;font:10px/1.6 var(--mono)!important}
+.citations a{color:var(--teal);text-decoration:underline;overflow-wrap:anywhere}
+.blueprint-page details{border-top:1px solid var(--line);padding:16px 0 0}
+.blueprint-page summary{font-size:13px;font-weight:650;cursor:pointer;line-height:1.65}
+.blueprint-page summary:focus-visible{outline:3px solid #4ea99a;outline-offset:5px}
+.detail-body{padding:18px 0 2px}
+.detail-body h4{font-size:12px;margin:0 0 7px;font-weight:750;color:var(--ink)}
+.detail-body p{font-size:13px;line-height:1.8}
+.blueprint-page .glossary{margin-top:26px}
+.glossary dl{margin:20px 0 0;max-width:950px}
+.glossary dl>div{display:grid;grid-template-columns:180px 1fr;gap:25px;padding:15px 0;border-top:1px solid var(--line)}
+.glossary dt{font-size:14px;font-weight:650}
+.glossary dd{font-size:14px;line-height:1.8;margin:0;color:var(--muted)}
+.glossary dd span{display:block;margin-top:7px;color:#667980}
+.area-navigation{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:28px 0;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.area-navigation a{display:flex;gap:12px;align-items:center;font-size:12px;font-weight:650;padding:17px 18px;background:white;border:1px solid #e7eeea;line-height:1.6}
+.area-navigation span{font:11px var(--mono);color:var(--teal)}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.area{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px;min-width:0;scroll-margin-top:24px}
+.area-heading{display:flex;gap:16px;align-items:flex-start}
+.area-number{font:12px var(--mono);margin-top:5px;color:var(--teal)}
+.area h3{font-size:21px;margin:0 0 6px}
+.area .status{font:10px/1.5 var(--mono);text-transform:uppercase;color:#687b73;margin:0 0 20px}
+.area .question{color:var(--ink);font-size:14px;line-height:1.8}
+.evidence-pair{margin:0}
+.evidence-pair>div{margin:19px 0}
+.evidence-pair dt{font-size:11px;font-weight:750;letter-spacing:.025em;margin-bottom:7px;color:#355b50}
+.evidence-pair dd{margin:0;font-size:13px;line-height:1.85;color:var(--muted)}
+.table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:white}
+.table-wrap:focus-visible{outline:3px solid #4ea99a;outline-offset:4px}
+.blueprint-page table{border-collapse:collapse;width:100%;font-size:13px;min-width:780px;line-height:1.8}
+.blueprint-page th,.blueprint-page td{vertical-align:top;text-align:left;padding:18px;border-bottom:1px solid var(--line)}
+.blueprint-page th{color:var(--ink);font-weight:650}
+.blueprint-page td{color:var(--muted)}
+.blueprint-page td p{font-size:13px;margin:6px 0 0;line-height:1.8}
+.blueprint-page thead th{background:#edf3ef;font-size:11px;letter-spacing:.015em}
+.blueprint-page tr:last-child>*{border-bottom:0}
+.blueprint-page tbody th{width:22%}
+.blueprint-page td .citations{font-size:9px!important}
+.context-row{display:grid;grid-template-columns:.7fr 1.5fr;gap:60px;padding:27px 0;border-top:1px solid var(--line)}
+.context-row:last-child{padding-bottom:0}
+.context-row h3{margin:8px 0 0;font-size:23px}
+.overline{font:10px/1.6 var(--mono);color:var(--teal)}
+.context-row p{font-size:15px;line-height:1.8;margin-bottom:12px}
+.boundary{font-size:13px!important;color:#65767c;line-height:1.8}
+.rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.rights-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:25px;min-width:0}
+.rights-card h3{margin:0 0 15px;font-size:20px}
+.rights-card>p{font-size:14px;line-height:1.8}
+.download-line{font-size:13px;line-height:2;margin:26px 0 0}
+.download-line a{color:var(--teal);text-decoration:underline}
+.record-counts{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:6px;background:white;padding:23px 0;margin:28px 0}
+.record-counts>div{padding:0 23px;border-right:1px solid var(--line)}
+.record-counts>div:last-child{border:0}
+.record-counts strong{display:block;font-size:29px;font-weight:650;letter-spacing:-.04em}
+.record-counts span{display:block;font-size:11px;margin-top:4px;line-height:1.6;color:var(--muted)}
+.phase-list{counter-reset:phase;list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+.phase-list li{counter-increment:phase;position:relative;padding-left:36px}
+.phase-list li:before{content:counter(phase,decimal-leading-zero);position:absolute;left:0;top:2px;font:11px/1.8 var(--mono);color:var(--teal)}
+.phase-list h3{font-size:17px;margin:0 0 8px}
+.phase-list p{font-size:13px;line-height:1.8;margin:0}
+.command-record{margin-top:24px}
+.command-record .table-wrap{margin-top:20px;max-height:530px}
+.command-record table{min-width:600px}
+.command-record tbody th{width:5%}
+.record-identity{font:11px/1.9 var(--mono);margin-top:24px;overflow-wrap:anywhere;color:#5b6d70}
+.record-identity code{font:inherit;overflow-wrap:anywhere}
+.terminal-list{list-style:none;margin:0;padding:0}
+.terminal-list li{display:grid;grid-template-columns:1fr 220px;gap:35px;align-items:start;border-top:1px solid var(--line);padding:22px 0}
+.terminal-list h3{font-size:19px;margin:0 0 8px}
+.terminal-list p{font-size:14px;line-height:1.8;margin:0}
+.open-state{display:block;width:fit-content;max-width:100%;padding:6px 10px;font:10px/1.65 var(--mono);color:#776331;border:1px solid #ddd5bb;border-radius:4px;background:#f8f4e8}
+.source-list{list-style:none;padding:0;margin:0}
+.source-list li{display:grid;grid-template-columns:155px 1fr;gap:28px;padding:23px 0;border-top:1px solid var(--line);scroll-margin-top:24px}
+.source-id{font:10px/1.8 var(--mono);color:var(--teal);padding-top:2px;overflow-wrap:anywhere}
+.source-list h3{font-size:16px;margin:0 0 7px}
+.source-list h3 a{color:var(--teal);text-decoration:underline}
+.source-list p{font-size:13px;line-height:1.8;margin:6px 0 0}
+.source-list .source-meta{font-size:11px;color:#6e7d80}
+.blueprint-page footer a{color:var(--teal)}
+.blueprint-page .archive-strip{padding-top:32px}
+.blueprint-page .archive-strip .record-identity{font-size:10px}
+@media(max-width:1000px){
+.blueprint-hero{gap:30px;grid-template-columns:1.2fr 1fr}
+.blueprint-page .masthead nav{gap:15px;font-size:11px}
+.area{padding:23px}.context-row{gap:30px}
+.record-counts>div{padding:0 17px}
+}
+@media(max-width:760px){
+.blueprint-page .masthead{min-height:90px;align-items:flex-start}
+.blueprint-page .masthead nav{max-width:290px;font-size:10px}
+.blueprint-hero{grid-template-columns:1fr;gap:30px;padding:46px 0}
+.blueprint-hero h1{font-size:45px;max-width:620px}
+.blueprint-hero .lead{font-size:16px}
+.position-panel{max-width:620px}
+.blueprint-page .section{padding:42px 0}.section-title h2{font-size:29px}
+.areas,.rights-grid{grid-template-columns:1fr}
+.area-navigation{grid-template-columns:1fr 1fr}
+.context-row{grid-template-columns:1fr;gap:15px;padding:24px 0}
+.context-row h3{font-size:22px}
+.record-counts{grid-template-columns:1fr 1fr;gap:22px 0}
+.record-counts>div:nth-child(2){border:0}
+.phase-list{grid-template-columns:1fr;gap:22px}
+.terminal-list li{grid-template-columns:1fr;gap:13px}
+.source-list li{grid-template-columns:1fr;gap:8px}
+.glossary dl>div{grid-template-columns:1fr;gap:7px}
+.scope-note{padding:17px 20px;font-size:13px}
+}
+@media(max-width:420px){
+.blueprint-page .masthead{display:block;padding:22px 18px}
+.blueprint-page .masthead nav{max-width:none;justify-content:flex-start;margin-top:15px;gap:9px 18px}
+.blueprint-hero h1{font-size:40px}
+.area-navigation a{padding:12px 13px;font-size:11px}
+.area{padding:21px 19px}.rights-card{padding:23px 19px}
+.area h3{font-size:20px}.area-heading{gap:12px}
+.blueprint-page .section-title h2{font-size:27px}
+.record-counts strong{font-size:27px}.record-counts>div{padding:0 15px}
+}

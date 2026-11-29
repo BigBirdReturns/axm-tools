@@ -1,0 +1,646 @@
+{
+  "schema": "schism.successor-publisher-evidence/1",
+  "id": "successor-publisher-ledger-20261129",
+  "title": "Successor publisher takeover: bounded in-house application test",
+  "status": "passed_in_house",
+  "project": "SCHISM Stack",
+  "record_class": "application_lifecycle",
+  "evidence_class": "in_house_reviewer_execution",
+  "scope": "One reviewer exercised a small append-only ledger on one Linux machine using four distinct signing identities and separate operator states. The retained sequence demonstrates customer-selected publisher replacement, data continuity, revocation, successor update and rollback, fresh-operator restoration and evidence verification. Role separation is logical within one host.",
+  "summary": "A customer selected a successor publisher with a new signing identity, retained application data, revoked the original publisher, and recovered under a fresh operator.",
+  "recorded_execution_utc": {
+    "first_retained_timestamp": "2026-11-29T15:44:17.489Z",
+    "last_retained_timestamp": "2026-11-29T15:44:28.728Z"
+  },
+  "attribution": {
+    "reviewer_class": "in_house",
+    "people": 1,
+    "physical_hosts": 1,
+    "operating_system": "Linux",
+    "operator_states": 4,
+    "distinct_signing_identities": 4,
+    "roles": {
+      "A": "first publisher",
+      "B": "successor publisher",
+      "C": "customer",
+      "C2": "customer's fresh operator"
+    },
+    "second_organisation_takeover": "not_demonstrated",
+    "independent_external_reproduction": "not_established"
+  },
+  "release": {
+    "product": "SCHISM Stack",
+    "version": "0.1.1",
+    "archive": {
+      "name": "schism-stack-0.1.1-source.zip",
+      "sha256": "f189463ca1b600401db2db831128bfa90086cc0897f6c2c67a088826a9e14cab",
+      "bytes": 139887
+    },
+    "public_archive_verification": {
+      "url": "https://bigbirdreturns.github.io/axm-tools/schism/downloads/schism-stack-0.1.1-source.zip",
+      "checked_utc": "2026-11-29T16:30:22.835280+00:00",
+      "status": "exact_match",
+      "http_status": 200,
+      "bytes": 139887,
+      "sha256": "f189463ca1b600401db2db831128bfa90086cc0897f6c2c67a088826a9e14cab"
+    },
+    "execution_archive_linkage": "The reviewer identifies the public 0.1.1 archive and its f189463c prefix. The retained command record does not contain the full archive digest; the full digest here was checked against the public download during this projection."
+  },
+  "chronological_correction": {
+    "earlier_assessment": "Successor-publisher takeover was listed as an untested outcome.",
+    "new_evidence": "A later in-house reviewer exercised the successor-publisher path on 2026-11-29 using the public 0.1.1 source release.",
+    "current_assessment": "The bounded application mechanism has a passing retained test. Second-organisation takeover, platform substitution and commercial impact remain unestablished.",
+    "historical_record_policy": "Retain the earlier assessment as history and append this dated correction."
+  },
+  "counting": {
+    "unit": "logged_cli_commands",
+    "total": 38,
+    "successful_commands": 33,
+    "expected_authorization_refusals": 5,
+    "unexpected_outcomes": 0,
+    "experiment_runs_in_this_projection": 0,
+    "relationship_to_release_test_suite": "Separate sequence; not the release's 38 automated source tests."
+  },
+  "metrics": [
+    {
+      "value": 38,
+      "unit": "commands",
+      "label": "Logged CLI commands"
+    },
+    {
+      "value": 5,
+      "unit": "commands",
+      "label": "Expected authorization refusals"
+    },
+    {
+      "value": 5,
+      "unit": "entries",
+      "label": "Ledger entries preserved on restore"
+    },
+    {
+      "value": 6,
+      "unit": "entries",
+      "label": "Ledger entries after restored run"
+    },
+    {
+      "value": 1,
+      "unit": "host",
+      "label": "Physical hosts"
+    },
+    {
+      "value": 1,
+      "unit": "person",
+      "label": "People acting as operators"
+    }
+  ],
+  "observed_phases": [
+    {
+      "id": "initial-authority",
+      "title": "Customer authorizes the first publisher",
+      "step_numbers": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "result": "The customer refuses the first release until it authorizes publisher A, then runs it twice and retains two entries."
+    },
+    {
+      "id": "successor-takeover",
+      "title": "Successor publishes under its own identity",
+      "step_numbers": [
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "result": "Publisher B packages version 1.1.0 from available application source with its own key. The customer must authorize B; the successor release reads the two existing entries and appends a third."
+    },
+    {
+      "id": "revocation",
+      "title": "Customer revokes the first publisher",
+      "step_numbers": [
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "result": "After revocation of A, rollback to A's 1.0.0 and deployment of A's new 1.2.0 both fail authorization. Importing a package alone does not authorize execution."
+    },
+    {
+      "id": "successor-maintenance",
+      "title": "Successor update and rollback preserve the ledger",
+      "step_numbers": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "result": "The customer updates to B's 1.1.1, runs it, rolls back to B's 1.1.0 and runs again. The ledger contains five ordered entries."
+    },
+    {
+      "id": "fresh-operator",
+      "title": "A fresh operator restores and authorizes the successor",
+      "step_numbers": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "result": "C2 restores the customer backup stopped and untrusted. Its first run is refused. After authorizing B only, it retains the five prior entries and appends the sixth."
+    },
+    {
+      "id": "evidence",
+      "title": "The fresh operator verifies the customer's record",
+      "step_numbers": [
+        37,
+        38
+      ],
+      "result": "C2 verifies C's exported record with a pinned public identity: one application, four releases and 54 recorded events."
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "label": "init A",
+      "role": "A",
+      "command": "init",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 2,
+      "label": "init B",
+      "role": "B",
+      "command": "init",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 3,
+      "label": "init C",
+      "role": "C",
+      "command": "init",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 4,
+      "label": "init C2",
+      "role": "C2",
+      "command": "init",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 5,
+      "label": "identity A",
+      "role": "A",
+      "command": "identity",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 6,
+      "label": "identity B",
+      "role": "B",
+      "command": "identity",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 7,
+      "label": "identity C",
+      "role": "C",
+      "command": "identity",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 8,
+      "label": "A packs 1.0.0",
+      "role": "A",
+      "command": "pack",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 9,
+      "label": "C imports A 1.0.0",
+      "role": "C",
+      "command": "import",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 10,
+      "label": "C deploys A 1.0.0 before authorising A (must refuse)",
+      "role": "C",
+      "command": "deploy",
+      "exit_code": 1,
+      "expected_result": "authorization_refused",
+      "as_expected": true
+    },
+    {
+      "number": 11,
+      "label": "C authorises A for ledger",
+      "role": "C",
+      "command": "trust",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 12,
+      "label": "C deploys A 1.0.0",
+      "role": "C",
+      "command": "deploy",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 13,
+      "label": "C runs 1.0.0",
+      "role": "C",
+      "command": "run",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 14,
+      "label": "C runs 1.0.0",
+      "role": "C",
+      "command": "run",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 15,
+      "label": "B packs 1.1.0 under its own key",
+      "role": "B",
+      "command": "pack",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 16,
+      "label": "C imports B 1.1.0",
+      "role": "C",
+      "command": "import",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 17,
+      "label": "C deploys B 1.1.0 before authorising B (must refuse)",
+      "role": "C",
+      "command": "deploy",
+      "exit_code": 1,
+      "expected_result": "authorization_refused",
+      "as_expected": true
+    },
+    {
+      "number": 18,
+      "label": "C authorises B for ledger",
+      "role": "C",
+      "command": "trust",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 19,
+      "label": "C deploys B 1.1.0 over A's 1.0.0",
+      "role": "C",
+      "command": "deploy",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 20,
+      "label": "C runs 1.1.0 on the inherited data",
+      "role": "C",
+      "command": "run",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 21,
+      "label": "C revokes A",
+      "role": "C",
+      "command": "revoke",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 22,
+      "label": "C rolls back to A's 1.0.0 after revoking A (must refuse)",
+      "role": "C",
+      "command": "rollback",
+      "exit_code": 1,
+      "expected_result": "authorization_refused",
+      "as_expected": true
+    },
+    {
+      "number": 23,
+      "label": "A packs 1.2.0",
+      "role": "A",
+      "command": "pack",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 24,
+      "label": "C imports A 1.2.0",
+      "role": "C",
+      "command": "import",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 25,
+      "label": "C deploys A 1.2.0 after revoking A (must refuse)",
+      "role": "C",
+      "command": "deploy",
+      "exit_code": 1,
+      "expected_result": "authorization_refused",
+      "as_expected": true
+    },
+    {
+      "number": 26,
+      "label": "B packs 1.1.1",
+      "role": "B",
+      "command": "pack",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 27,
+      "label": "C imports B 1.1.1",
+      "role": "C",
+      "command": "import",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 28,
+      "label": "C deploys B 1.1.1",
+      "role": "C",
+      "command": "deploy",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 29,
+      "label": "C runs 1.1.1",
+      "role": "C",
+      "command": "run",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 30,
+      "label": "C rolls back to B's 1.1.0",
+      "role": "C",
+      "command": "rollback",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 31,
+      "label": "C runs 1.1.0 again",
+      "role": "C",
+      "command": "run",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 32,
+      "label": "C backs up ledger",
+      "role": "C",
+      "command": "backup",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 33,
+      "label": "C2 restores the backup",
+      "role": "C2",
+      "command": "restore",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 34,
+      "label": "C2 runs before authorising anyone (must refuse)",
+      "role": "C2",
+      "command": "run",
+      "exit_code": 1,
+      "expected_result": "authorization_refused",
+      "as_expected": true
+    },
+    {
+      "number": 35,
+      "label": "C2 authorises B only",
+      "role": "C2",
+      "command": "trust",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 36,
+      "label": "C2 runs on the restored data",
+      "role": "C2",
+      "command": "run",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 37,
+      "label": "C exports evidence",
+      "role": "C",
+      "command": "export-evidence",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    },
+    {
+      "number": 38,
+      "label": "another operator verifies C's evidence",
+      "role": "C2",
+      "command": "verify-evidence",
+      "exit_code": 0,
+      "expected_result": "success",
+      "as_expected": true
+    }
+  ],
+  "data_continuity": {
+    "customer_ledger": [
+      {
+        "entry": 1,
+        "written_by": "1.0.0"
+      },
+      {
+        "entry": 2,
+        "written_by": "1.0.0"
+      },
+      {
+        "entry": 3,
+        "written_by": "1.1.0",
+        "earlier_entries_read": 2
+      },
+      {
+        "entry": 4,
+        "written_by": "1.1.1",
+        "earlier_entries_read": 3
+      },
+      {
+        "entry": 5,
+        "written_by": "1.1.0",
+        "earlier_entries_read": 4
+      }
+    ],
+    "restored_ledger": [
+      {
+        "entry": 1,
+        "written_by": "1.0.0"
+      },
+      {
+        "entry": 2,
+        "written_by": "1.0.0"
+      },
+      {
+        "entry": 3,
+        "written_by": "1.1.0",
+        "earlier_entries_read": 2
+      },
+      {
+        "entry": 4,
+        "written_by": "1.1.1",
+        "earlier_entries_read": 3
+      },
+      {
+        "entry": 5,
+        "written_by": "1.1.0",
+        "earlier_entries_read": 4
+      },
+      {
+        "entry": 6,
+        "written_by": "1.1.0",
+        "earlier_entries_read": 5
+      }
+    ],
+    "preserved_prefix_entries": 5,
+    "final_customer_application": {
+      "version": "1.1.0",
+      "generation": 4,
+      "status": "ready"
+    },
+    "final_fresh_operator_application": {
+      "version": "1.1.0",
+      "generation": 1,
+      "status": "ready"
+    }
+  },
+  "evidence_verification": {
+    "valid": true,
+    "identity_pinned": true,
+    "applications": 1,
+    "releases": 4,
+    "events": 54
+  },
+  "first_attempt": {
+    "basis": "reviewer_report",
+    "issue": "Newline lost in the test application during transit.",
+    "raw_first_attempt_record_in_supplied_inputs": false,
+    "corrected_source_uses": "chr(10)",
+    "current_retained_record": "corrected_passing_attempt"
+  },
+  "notes": [
+    "This is one in-house mechanism test. It does not demonstrate takeover by a second organisation or measured commercial switching costs.",
+    "The successor was given editable application source. The stack does not create maintenance capability or legal rights for unavailable proprietary source.",
+    "Revoking the first publisher also disables rollback to that publisher's release; fallback survives only through a publisher that remains authorized.",
+    "No Lattice entity, interface, deployed Lattice workload, vehicle stack, or incumbent platform substitution was exercised.",
+    "The 38 outcomes count logged CLI commands, including setup and five expected refusals. They are distinct from the release's separately reported 38-test source suite.",
+    "The reviewer reports that the first attempt failed in its own test program because a newline was lost in transit. Only the corrected script and final passing record were supplied; the corrected program uses chr(10)."
+  ],
+  "provenance": {
+    "original_artifacts": [
+      {
+        "name": "STEPS.json",
+        "sha256": "a03a645d8af7c59ffd8bf0e119dfed44b508c048fa8728c2fba38a8556662c0f",
+        "bytes": 27682
+      },
+      {
+        "name": "successor_test.py",
+        "sha256": "e2b88b7f048c51c2eb0068297d646d31332e89f833e303644b5fbd50f4d30aed",
+        "bytes": 7159
+      },
+      {
+        "name": "REVIEW-moat-assessment-20261129.md",
+        "sha256": "8b301a07a0b5178bd75a7829f7b13fa45ccecf96ceea71b4a5f39cdab4002c28",
+        "bytes": 4212
+      }
+    ],
+    "derivation": "Projection of retained files; no application lifecycle or source tests were rerun.",
+    "raw_capture_limit": "The reviewer retained at most 500 stdout characters and 400 trailing stderr characters per logged command."
+  },
+  "projection_validation": {
+    "passed": true,
+    "checks": {
+      "logged_command_count_is_38": true,
+      "recorded_summary_matches_commands": true,
+      "all_recorded_expectations_met": true,
+      "all_exit_codes_match_reviewed_sequence": true,
+      "five_refusals_are_authorization_refusals": true,
+      "four_distinct_signing_identities": true,
+      "all_five_original_ledger_entries_preserved": true,
+      "ledger_entries_are_ordered": true,
+      "successor_reads_inherited_entries": true,
+      "successor_update_then_rollback_preserves_data": true,
+      "restored_application_starts_stopped_and_untrusted": true,
+      "restored_run_reads_all_five_prior_entries": true,
+      "second_operator_authorizes_only_successor_in_recorded_sequence": true,
+      "evidence_verification_succeeded": true,
+      "evidence_counts_match": true
+    }
+  }
+}
