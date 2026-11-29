@@ -1,0 +1,16 @@
+name: Wait for Pages artifact visibility
+description: Check the deploy action's exact artifact listing and public expiry metadata
+inputs:
+  artifact-name:
+    description: Exact attempt-scoped artifact name
+    required: true
+  artifact-id:
+    description: Artifact ID returned by upload-pages-artifact
+    required: true
+  token:
+    description: Token for the read-only public metadata request
+    required: true
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: index.js

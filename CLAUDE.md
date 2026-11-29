@@ -349,3 +349,28 @@ The browser engine uses Web Crypto SHA-256 and therefore requires HTTPS or local
 Python's ordinary equality treats `True` and `1` as equal, including inside containers. The existing Research Studio validator uses ordinary equality in some projection comparisons. The separate catalogue-transfer experiment therefore adds canonical type-sensitive comparison and retains original source-byte identity; it preserves null versus absent, Boolean versus numeric values, ordered samples and explicit unit mappings. SQLite affinity and PostgreSQL JSON/JSONB representation differ, so native query columns do not replace retained typed source records. See `schism/catalog-transfer/README.md` and the cited official database type contracts.
 
 A receiving analysis ID must remain distinct from predecessor campaign IDs and its generated source ID must remain distinct from original sources. Otherwise an apparently valid append can create a catalogue the original reader refuses. The transfer core rejects both collisions before mutation and when validating retained receiving state; the observed failure controls exercise that boundary. A refused source connection means `ECONNREFUSED`; HTTP failures and timeouts do not establish that the original service stopped.
+
+
+## Pages retry and artifact visibility, 29 November 2026
+
+Run 46294608353 uploaded the expected attempt-specific Pages artifact, then
+deploy-pages 5.0.1 could not find it in its immediate metadata listing. The
+public REST API showed it later; the underlying visibility failure remains
+unestablished. Re-running that job then failed its data push because checkout
+selected the original event revision, behind the first attempt's data commit.
+
+The PTA publisher now checks out current main explicitly, preserving history,
+and waits boundedly for the exact upload ID/name through the same read-only
+Actions results ListArtifacts RPC used by deploy-pages 5.0.1. Public REST
+metadata independently checks expiry and workflow-run identity. A small local
+JavaScript action supplies runtime credentials to the standard-library Python
+guard in memory; credentials never enter workflow files or logs. This internal
+listing contract is pinned to the current deploy action and must be rechecked
+when that action changes. Duplicate names, wrong identities, expiry and the
+deadline fail the job. Existing release gates and external action versions stay
+in place.
+
+The deployment receipt retains legacy source_sha as the triggering event SHA
+for existing consumers and repeats it explicitly as trigger_sha. The separate
+deployed_source_sha records actual repository HEAD immediately before upload,
+after any data commit. artifact_id binds the receipt to that upload.
