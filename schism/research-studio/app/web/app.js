@@ -91,6 +91,20 @@
     return `${counts.length ? `<div class="run-metrics">${counts.map(([label,value])=>`<div class="run-metric"><span>${label}</span><strong>${number(value)}</strong></div>`).join("")}</div>` : ""}${declared.length ? `<div class="declared-metrics"><table class="metrics-table"><thead><tr><th scope="col">Recorded measure</th><th scope="col">Value</th><th scope="col">Scope</th></tr></thead><tbody>${declared.map(metric=>`<tr><td>${esc(metric.label || metric.name || "Measure")}</td><td>${esc(typeof metric.value === "number" ? metric.value.toLocaleString(undefined,{maximumFractionDigits:20}) : text(metric.value) || "Unspecified")}${metric.unit ? ` <span>${esc(metric.unit)}</span>` : ""}</td><td>${esc(text(metric.scope))}</td></tr>`).join("")}</tbody></table></div>` : ""}`;
   }
 
+
+  function campaignTables(campaign) {
+    const binding=campaign.derived_from?.tables;
+    if(campaign.tables == null) return binding ? '<section class="comparison-table-unavailable"><p>Table source unavailable. Values remain withheld.</p>'+sourceRefs([binding.source_ref])+'</section>' : "";
+    return asArray(campaign.tables).map(table=>{
+      const refs=[...new Set([binding?.source_ref,...asArray(table.source_refs)].filter(Boolean))];
+      const available=refs.length>0 && refs.every(ref=>resolveSource(ref)?.status==="verified");
+      if(!available) return '<section class="comparison-table-unavailable"><p>Table source unavailable. Values remain withheld.</p>'+sourceRefs(refs)+'</section>';
+      const scopeId="table-scope-"+campaign.id+"-"+table.id;
+      const cell=value=>esc(typeof value==="number" ? value.toLocaleString(undefined,{maximumFractionDigits:20}) : value == null ? "Not supplied" : String(value));
+      return '<section class="comparison-section" data-comparison-table="'+esc(table.id)+'"><p class="comparison-scope" id="'+esc(scopeId)+'">'+esc(table.scope)+'</p><div class="comparison-scroll" role="region" aria-label="'+esc(table.title)+'" aria-describedby="'+esc(scopeId)+'" tabindex="0"><table class="comparison-table"><caption>'+esc(table.title)+'</caption><thead><tr>'+table.columns.map(column=>'<th scope="col">'+esc(column.label)+'</th>').join("")+'</tr></thead><tbody>'+table.rows.map(row=>'<tr>'+table.columns.map((column,index)=>index===0 ? '<th scope="row">'+cell(row[column.key])+'</th>' : '<td>'+cell(row[column.key])+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'+sourceRefs(refs)+'</section>';
+    }).join("");
+  }
+
   function replayUnit(replay,axis) {
     return typeof replay.units === "string" ? (axis === "t" ? "" : replay.units) : text(replay.units?.[axis] || (axis === "t" ? replay.time_unit : replay.position_unit));
   }
@@ -130,7 +144,7 @@
 
   function campaignsView() {
     const campaigns=selected("campaigns");
-    return `<p class="scope-note">Counts belong to each recorded campaign. Replays, superseded runs, and overlapping evidence retain their own identities.</p>${campaigns.length ? `<section class="campaign-list">${campaigns.map((campaign,index)=>`<article class="campaign-card"><div class="campaign-head"><div class="role-label">${esc(campaign.project || "Recorded campaign")} · ${esc(pretty(campaign.record_class || "Class unspecified"))}</div><div class="card-top"><h3>${esc(campaign.title || campaign.id)}</h3>${pill(campaign.status)}</div><p>${esc(text(campaign.scope))}</p></div><div class="campaign-body">${campaignMetrics(campaign)}${listNotes(campaign.notes)}${sourceRefs(refsFor(campaign))}${replayView(campaign,index)}</div></article>`).join("")}</section>` : empty()}`;
+    return `<p class="scope-note">Counts belong to each recorded campaign. Replays, superseded runs, and overlapping evidence retain their own identities.</p>${campaigns.length ? `<section class="campaign-list">${campaigns.map((campaign,index)=>`<article class="campaign-card"><div class="campaign-head"><div class="role-label">${esc(campaign.project || "Recorded campaign")} · ${esc(pretty(campaign.record_class || "Class unspecified"))}</div><div class="card-top"><h3>${esc(campaign.title || campaign.id)}</h3>${pill(campaign.status)}</div><p>${esc(text(campaign.scope))}</p></div><div class="campaign-body">${campaignMetrics(campaign)}${campaignTables(campaign)}${listNotes(campaign.notes)}${sourceRefs(refsFor(campaign))}${replayView(campaign,index)}</div></article>`).join("")}</section>` : empty()}`;
   }
 
   function gapsView() {
@@ -228,7 +242,7 @@
       else if(key.includes("date")||key==="observed_at") value=date(value);
       else value=text(value)||"Unspecified";
       return `<dt>${label}</dt><dd>${["path","sha256","id"].includes(key) ? `<code>${esc(value)}</code>` : key==="status" ? sourcePill(source) : esc(value)}</dd>`;
-    }).join("")}</dl>${source.notes ? `<div class="dialog-note">${asArray(source.notes).map(note=>esc(text(note))).join("<br>")}</div>` : ""}` : `<p class="dialog-note">This record references ${esc(id)}, but the catalog does not contain its source details.</p>`;
+    }).join("")}</dl>${source.metadata_correction ? `<div class="dialog-note"><strong>Current attribution correction</strong><p>${esc(source.metadata_correction.reason)}</p><p>Prior ${esc(source.metadata_correction.previous_catalog_revision)} metadata: ${esc(source.metadata_correction.prior?.title)} · ${esc(source.metadata_correction.prior?.kind)}</p>${sourceRefs([source.metadata_correction.source_ref])}</div>` : ""}${source.notes ? `<div class="dialog-note">${asArray(source.notes).map(note=>esc(text(note))).join("<br>")}</div>` : ""}` : `<p class="dialog-note">This record references ${esc(id)}, but the catalog does not contain its source details.</p>`;
     if(!dialog.open) dialog.showModal();
   }
 

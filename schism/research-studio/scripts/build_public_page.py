@@ -219,8 +219,8 @@ def render_implementations(document):
 def render_independent_review(record):
     if record is None:
         return ""
-    if not isinstance(record, dict) or record.get("schema") != "schism.independent-reproduction-review/1" or record.get("evidence_class") != "independent_reviewer_report":
-        raise ValueError("Independent review must retain its reviewer-report evidence class")
+    if not isinstance(record, dict) or record.get("schema") != "schism.reproduction-review/1" or record.get("evidence_class") != "in_house_reviewer_report":
+        raise ValueError("In-house review must retain its in-house reviewer-report evidence class")
     rows = []
     for run in record.get("reported_runs", []):
         checks = f'{run.get("checks_passed_reported", "Unspecified")} / {run.get("checks_total_reported", "Unspecified")}'
@@ -234,10 +234,171 @@ def render_independent_review(record):
     source, release = record.get("review_source", {}), record.get("release_under_review", {})
     baseline = record.get("published_result_reference", {})
     baseline_link = primary_link(baseline["url"], "Published result reference ↗") if baseline.get("url") else ""
-    return f'''<section id="independent-review" class="section independent-review" aria-labelledby="review-title"><div class="section-heading"><div><div class="eyebrow">INDEPENDENT REVIEWER REPORT · {esc(record.get('reviewed_on', ''))}</div><h2 id="review-title">{esc(record.get('title', 'Independent reproduction review'))}</h2></div><p>{esc(record.get('summary', ''))}</p></div><div class="review-table-wrap" role="region" aria-label="Reviewer-reported reproductions" tabindex="0"><table class="review-table"><thead><tr><th scope="col">Recipient</th><th scope="col">Reported runtime</th><th scope="col">Checks reported</th><th scope="col">Result reported</th><th scope="col">Altered-result control</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><p class="review-boundary">{esc(source.get('source_boundary', 'See the retained review for its evidence boundary.'))}</p><details class="upstream-details"><summary>Review attribution and release identity</summary><p>{esc(source.get('reviewer_relationship', ''))}</p><dl><dt>Release reviewed</dt><dd>{esc(release.get('version', ''))}</dd><dt>Source revision</dt><dd>{esc(release.get('source_commit', ''))}</dd><dt>Archive SHA-256</dt><dd>{esc(release.get('archive_sha256', ''))}</dd><dt>Written-review SHA-256</dt><dd>{esc(source.get('sha256', ''))}</dd></dl><p>{esc(record.get('interpretation', ''))}</p></details><p class="upstream-record-link"><a href="data/independent-review.json">Read the attributed review addendum ↓</a>{' · ' + baseline_link if baseline_link else ''}</p></section>'''
+    return f'''<section id="independent-review" class="section independent-review" aria-labelledby="review-title"><div class="section-heading"><div><div class="eyebrow">IN-HOUSE REVIEWER REPORT · {esc(record.get('reviewed_on', ''))}</div><h2 id="review-title">{esc(record.get('title', 'In-house repetition report'))}</h2></div><p>{esc(record.get('summary', ''))}</p></div><div class="review-table-wrap" role="region" aria-label="Reviewer-reported reproductions" tabindex="0"><table class="review-table"><thead><tr><th scope="col">Recipient</th><th scope="col">Reported runtime</th><th scope="col">Checks reported</th><th scope="col">Result reported</th><th scope="col">Altered-result control</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div><p class="review-boundary">{esc(source.get('source_boundary', 'See the retained review for its evidence boundary.'))}</p><details class="upstream-details"><summary>Review attribution and release identity</summary><p>{esc(source.get('reviewer_relationship', ''))}</p><dl><dt>Release reviewed</dt><dd>{esc(release.get('version', ''))}</dd><dt>Source revision</dt><dd>{esc(release.get('source_commit', ''))}</dd><dt>Archive SHA-256</dt><dd>{esc(release.get('archive_sha256', ''))}</dd><dt>Written-review SHA-256</dt><dd>{esc(source.get('sha256', ''))}</dd></dl><p>{esc(record.get('interpretation', ''))}</p></details><p class="upstream-record-link"><a href="data/independent-review.json">Read the corrected in-house report ↓</a>{' · ' + baseline_link if baseline_link else ''}</p></section>'''
 
 
-def build(findings, experiment, version, implementations=None, independent_review=None):
+def owned_path(value):
+    """Accept only canonical public artifact paths in the declared local areas."""
+    if not isinstance(value, str) or not value:
+        raise ValueError("Owned workflow link requires a local artifact path")
+    parsed = urlparse(value)
+    decoded = unquote(value)
+    parts = value.split("/")
+    if (parsed.scheme or parsed.netloc or parsed.params or parsed.query or parsed.fragment
+            or decoded != value or "\\" in value
+            or any(part in ("", ".", "..") for part in parts)
+            or parts[0] not in {"examples", "data"}):
+        raise ValueError("Owned workflow links must be safe relative examples/ or data/ paths")
+    return value
+
+
+def owned_tables(tables):
+    if tables is None:
+        return ""
+    if not isinstance(tables, list):
+        raise ValueError("Owned result tables must be a list")
+    rendered = []
+    for table in tables:
+        if not isinstance(table, dict) or not isinstance(table.get("title"), str) or not isinstance(table.get("scope"), str):
+            raise ValueError("Owned result table requires title and scope")
+        columns, rows = table.get("columns"), table.get("rows")
+        if not isinstance(columns, list) or not columns or not isinstance(rows, list):
+            raise ValueError("Owned result table requires columns and rows")
+        keys = [column.get("key") for column in columns if isinstance(column, dict)]
+        if len(keys) != len(columns) or len(set(keys)) != len(keys) or any(not isinstance(k, str) for k in keys):
+            raise ValueError("Owned result table columns must be unique")
+        if any(not isinstance(column.get("label"), str) for column in columns):
+            raise ValueError("Owned result table column requires a label")
+        body = []
+        for row in rows:
+            if not isinstance(row, dict) or set(row) != set(keys):
+                raise ValueError("Owned result table rows must match columns")
+            if any(value is not None and not isinstance(value, (str, bool, int, float)) for value in row.values()):
+                raise ValueError("Owned result table cells must be scalar")
+            cells = "".join((f'<th scope="row">{esc(words(row[key]))}</th>' if index == 0
+                             else f'<td>{esc(words(row[key]))}</td>')
+                            for index, key in enumerate(keys))
+            body.append("<tr>" + cells + "</tr>")
+        headers = "".join(f'<th scope="col">{esc(column["label"])}</th>' for column in columns)
+        rendered.append(f'<section class="owned-comparison"><p class="owned-table-scope">{esc(table["scope"])}</p>'
+                        f'<div class="owned-table-scroll" role="region" aria-label="{esc(table["title"])}" tabindex="0">'
+                        f'<table class="owned-table"><caption>{esc(table["title"])}</caption>'
+                        f'<thead><tr>{headers}</tr></thead><tbody>{"".join(body)}</tbody></table></div></section>')
+    return "".join(rendered)
+
+
+def owned_stages(record):
+    stages = record.get("stages")
+    if stages is None:
+        return ""
+    if not isinstance(stages, list):
+        raise ValueError("Owned continuation stages must be a list")
+    rows = []
+    for stage in stages:
+        if not isinstance(stage, dict) or any(key not in stage for key in
+                ("stage", "system", "start_s", "end_s", "integration_steps")):
+            raise ValueError("Owned continuation stage is incomplete")
+        if any(not isinstance(stage[key], (int, float)) or isinstance(stage[key], bool)
+               for key in ("start_s", "end_s")):
+            raise ValueError("Owned continuation stage times must be numeric")
+        if not isinstance(stage["integration_steps"], int) or isinstance(stage["integration_steps"], bool) or stage["integration_steps"] < 0:
+            raise ValueError("Owned continuation stage steps must be nonnegative integers")
+        rows.append({"stage": stage["stage"], "system": stage["system"],
+                     "start_s": stage["start_s"], "end_s": stage["end_s"],
+                     "integration_steps": stage["integration_steps"]})
+    return owned_tables([{"title": "Observed native execution stages",
+                          "scope": "Producer, receiver and comparison reference retain separate execution roles.",
+                          "columns": [{"key": key, "label": label} for key, label in (
+                              ("stage", "Stage"), ("system", "System"),
+                              ("start_s", "Start (s)"), ("end_s", "End (s)"),
+                              ("integration_steps", "Integration steps"))], "rows": rows}])
+
+
+def render_owned_record(record, section_id, eyebrow, record_path):
+    if record is None:
+        return ""
+    if not isinstance(record, dict) or any(not isinstance(record.get(key), str) or not record[key].strip()
+                                           for key in ("schema", "id", "title", "status", "scope")):
+        raise ValueError("Owned result requires schema, identity, title, status and scope")
+    if record["status"].lower().replace("-", "_").replace(" ", "_") in {"pending", "queued", "running", "submitted", "in_progress"}:
+        raise ValueError("Owned result must describe a terminal observed outcome")
+    json.dumps(record, allow_nan=False)
+    metrics = record.get("metrics")
+    if not isinstance(metrics, list):
+        raise ValueError("Owned result requires scoped metrics")
+    metric_rows = []
+    for metric in metrics:
+        if not isinstance(metric, dict) or any(key not in metric for key in ("label", "value", "scope")):
+            raise ValueError("Owned metric requires label, value and scope")
+        value = words(metric["value"]) + (" " + str(metric["unit"]) if metric.get("unit") else "")
+        metric_rows.append(f'<tr><th scope="row">{esc(metric["label"])}</th><td>{esc(value)}</td><td>{esc(metric["scope"])}</td></tr>')
+    metric_table = ('<div class="owned-table-scroll" role="region" aria-label="Observed result measures" tabindex="0">'
+                    '<table class="owned-table owned-metrics"><thead><tr><th scope="col">Observed measure</th>'
+                    '<th scope="col">Value</th><th scope="col">Scope</th></tr></thead><tbody>'
+                    + "".join(metric_rows) + '</tbody></table></div>')
+    commands = record.get("commands")
+    if not isinstance(commands, dict) or set(commands) != {"windows", "linux"}:
+        raise ValueError("Owned result requires explicit Windows and Linux commands")
+    command_panels = []
+    for key, label in (("windows", "Windows"), ("linux", "Linux")):
+        lines = commands[key]
+        if not isinstance(lines, list) or not lines or any(not isinstance(line, str) for line in lines):
+            raise ValueError("Owned workflow commands must be nonempty string lists")
+        command_panels.append(f'<section class="owned-command"><h3>{label}</h3><pre><code>{esc(chr(10).join(lines))}</code></pre></section>')
+    links = []
+    for link in record.get("links", []):
+        links.append(f'<a href="{esc(owned_path(link["path"]))}">{esc(link["label"])} ↗</a>')
+    artifacts = []
+    for artifact in record.get("artifacts", []):
+        checksum = artifact.get("sha256")
+        if not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum):
+            raise ValueError("Owned artifact requires an exact SHA-256")
+        artifacts.append(f'<li><a href="{esc(owned_path(artifact["path"]))}">{esc(artifact["label"])} ↗</a>'
+                         f'<code>{esc(checksum)}</code></li>')
+    artifact_html = ('<details class="owned-artifacts"><summary>Native artifacts and exact identities</summary><ul>'
+                     + "".join(artifacts) + '</ul></details>') if artifacts else ""
+    notes = record.get("notes", [])
+    if not isinstance(notes, list) or any(not isinstance(note, str) for note in notes):
+        raise ValueError("Owned result notes must be strings")
+    notes_html = '<ul class="owned-notes">' + "".join(f"<li>{esc(note)}</li>" for note in notes) + '</ul>' if notes else ""
+    change_html = ""
+    change = record.get("input_change")
+    if change is not None:
+        if not isinstance(change, dict) or any(key not in change for key in
+                ("description", "before_m", "after_m", "observed_height_shift_m")):
+            raise ValueError("Owned continuation input change is incomplete")
+        change_html = (f'<section class="owned-input-change"><h3>Changed input, observed result</h3><p>{esc(change["description"])}</p>'
+                       f'<dl><dt>Original input</dt><dd>{esc(change["before_m"])} m</dd>'
+                       f'<dt>Changed input</dt><dd>{esc(change["after_m"])} m</dd>'
+                       f'<dt>Observed height shift</dt><dd>{esc(change["observed_height_shift_m"])} m</dd></dl></section>')
+    record_link = f'<a href="{esc(owned_path(record_path))}">Read the result record ↓</a>'
+    return (f'<section id="{esc(section_id)}" class="section owned-workflow" aria-labelledby="{esc(section_id)}-title">'
+            f'<div class="section-heading"><div><div class="eyebrow">{esc(eyebrow)}</div>'
+            f'<h2 id="{esc(section_id)}-title">{esc(record["title"])}</h2></div><p>{esc(record["scope"])}</p></div>'
+            f'<p class="owned-status"><span class="tag">{esc(record["status"])}</span></p>'
+            + change_html + owned_stages(record) + metric_table + owned_tables(record.get("tables")) + notes_html
+            + '<div class="owned-commands">' + "".join(command_panels) + '</div>' + artifact_html
+            + '<p class="owned-links">' + " · ".join([record_link] + links) + '</p></section>')
+
+
+def owned_hero(record):
+    if record is None:
+        return ('<aside class="research-result workflow-result" aria-label="Local experiment workflow">'
+                '<div class="panel-cap">EDITABLE INPUTS · NATIVE STATE · LOCAL RECEIVER</div>'
+                '<div class="result-copy"><h2>Run, checkpoint, continue.</h2>'
+                '<p>Use the supplied experiment and receiver code with your own local files.</p></div></aside>')
+    stages = record.get("stages", [])
+    items = "".join(f'<li><strong>{esc(stage["stage"])}</strong><span>{esc(stage["system"])} · '
+                    f'{esc(stage["start_s"])}–{esc(stage["end_s"])} s · '
+                    f'{esc(stage["integration_steps"])} integration steps</span></li>' for stage in stages)
+    return ('<aside class="research-result workflow-result" aria-label="Observed native continuation">'
+            '<div class="panel-cap">OBSERVED NATIVE STATE CONTINUATION</div>'
+            f'<div class="result-copy"><h2>{esc(record["title"])}</h2><ol class="workflow-stages">{items}</ol>'
+            '<p class="result-qualifier">The retained record identifies each input, native state and receiving computation.</p></div></aside>')
+
+
+def build(findings, experiment, version, implementations=None, independent_review=None,
+          retained_records=None, continuation=None):
     vendors = findings["vendors"]
     counts = findings["counts"]
     if len({v["id"] for v in vendors}) != len(vendors):
@@ -255,17 +416,21 @@ def build(findings, experiment, version, implementations=None, independent_revie
     archive = f"downloads/research-studio-{version}-source.zip"
     upstream = render_implementations(implementations)
     upstream_nav = '<a href="#software-execution">Software execution</a>' if upstream else ""
+    retained_section = render_owned_record(retained_records, "retained-records", "RERUN RETAINED RECORDS", "data/retained-records.json")
+    continuation_section = render_owned_record(continuation, "continuation", "RUN · CHECKPOINT · CONTINUE", "data/continuation-experiment.json")
+    owned_nav = ('<a href="#continuation">Continue an experiment</a>' if continuation_section else "") + ('<a href="#retained-records">Retained records</a>' if retained_section else "")
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Research Studio: a reproducible inert-object experiment, a 17-vendor evidence ledger, and scoped licence findings with their primary sources."><meta name="theme-color" content="#142c35"><title>Research Studio · SCHISM</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="public.css"><script defer src="public-experiment.js"></script></head>
-<body class="research-public"><a class="skip-link" href="#main">Skip to content</a><header class="masthead"><a class="wordmark" href="../">SCHISM <span>/</span> RESEARCH STUDIO</a><nav aria-label="Main navigation"><a href="#experiment">Experiment</a>{upstream_nav}<a href="#terms">Terms</a><a href="#ledger">Vendor ledger</a><a href="{SOURCE_URL}">Source ↗</a></nav></header>
-<main id="main"><section class="hero"><div class="hero-copy"><div class="eyebrow">OPEN-SOURCE RESEARCH STUDIO · {esc(version)}</div><h1>Run the test and inspect its evidence.</h1><p class="lead">A public physics experiment with its inputs, code and saved trajectory. Upstream PX4 with a separately recorded passive execution. A {n}-vendor ledger with the claims, reported results and contract clauses attached. Every result keeps its own scope and source.</p><div class="actions"><a class="button primary" href="{archive}">Download source + experiment <span>↓</span></a><a class="button secondary" href="#experiment">Inspect the experiment <span>↓</span></a></div><p class="release-line">Apache-2.0 project source · Local execution · Published inputs and records</p></div>
-<aside class="research-result" aria-label="Reviewed vendor findings"><div class="panel-cap">DOCUMENTARY REVIEW · {reviewed.upper()} PACIFIC</div><div class="research-counts"><div><strong>{n}</strong><span>vendor records</span></div><div><strong>{claims}</strong><span>openness claims</span></div><div><strong>{swaps}</strong><span>vendors with substitution evidence</span></div></div><div class="result-copy"><h2>The published substitutions reach mission autonomy.</h2><p>The reviewed record contains no demonstrated substitution below that layer. {counts['reported_integration_records']} vendor records carry integration reports; {counts['no_substitution_result_retrieved_records']} have no retrieved substitution result.</p><p class="result-qualifier">These counts describe external vendor records. The public experiment below is a separate inert-object computation.</p></div></aside></section>
+<meta name="description" content="Research Studio: run a local experiment, retain native simulation state and continue on another machine with editable inputs, source and inspectable results."><meta name="theme-color" content="#142c35"><title>Research Studio · SCHISM</title><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="public.css"><script defer src="public-experiment.js"></script></head>
+<body class="research-public"><a class="skip-link" href="#main">Skip to content</a><header class="masthead"><a class="wordmark" href="../">SCHISM <span>/</span> RESEARCH STUDIO</a><nav aria-label="Main navigation">{owned_nav}<a href="#experiment">Contact bench</a>{upstream_nav}<a href="#terms">Terms</a><a href="#ledger">Vendor ledger</a><a href="{SOURCE_URL}">Source ↗</a></nav></header>
+<main id="main"><section class="hero"><div class="hero-copy"><div class="eyebrow">OPEN-SOURCE RESEARCH STUDIO · {esc(version)}</div><h1>Run an experiment.<br>Carry its state forward.</h1><p class="lead">Run local physics, retain native simulation state and continue it on another machine. The complete source includes editable inputs, producers, receivers and verification. Recorded School and PX4 cases remain available alongside the underlying vendor research.</p><div class="actions"><a class="button primary" href="{archive}">Download complete source <span>↓</span></a><a class="button secondary" href="#{'continuation' if continuation_section else 'experiment'}">Run, checkpoint, continue <span>↓</span></a></div><p class="release-line">Apache-2.0 project source · Local execution · Editable inputs and retained results</p></div>{owned_hero(continuation)}</section>
+{continuation_section}
+{retained_section}
 {render_experiment(experiment, version)}
 {upstream}
 {render_independent_review(independent_review)}
 <section id="terms" class="section terms-section" aria-labelledby="terms-title"><div class="section-heading"><div><div class="eyebrow">FOUR PRIMARY DOCUMENT READINGS</div><h2 id="terms-title">What the terms control</h2></div><p>SDK compatibility, benchmark disclosure, commercial distribution and data retrieval carry different conditions. Read each restriction with its named object, explicit exceptions and source. Applicability depends on the actual agreement and implementation.</p></div><div class="terms-grid">{render_terms(vendors)}</div></section>
-<section id="ledger" class="section"><div class="section-heading"><div><div class="eyebrow">THE FINDING AND ITS SOURCES</div><h2>Read each claim at its stated scope.</h2></div><p>Openness covers interfaces, platform independence, payload protocols, manufacturing and customer IP. The {claims} claims have these specific scopes. Local execution of vendor implementations remains unestablished by this documentary record.</p></div><div class="ledger-wrap" role="region" aria-label="Seventeen-vendor documentary ledger" tabindex="0"><table class="public-ledger"><thead><tr><th scope="col">Vendor</th><th scope="col">Claim scope</th><th scope="col">Published evidence</th></tr></thead><tbody>{render_vendor_rows(vendors)}</tbody></table></div><div class="ledger-notes"><p><strong>Review:</strong> {reviewed} Pacific. The original review used at most eight searches and eight page reads per vendor. This release adds four scoped terms readings and corrected Dunedain attribution. An unretrieved result remains a finding about that bounded review.</p><p><strong>Classification:</strong> substitution means a reported component change; integration means components worked together in the reported account. Castelion and Saronic supplied vertical-integration statements, a separate property from interface access.</p><p><a href="examples/documentary/findings.json">Findings and public citations as JSON ↓</a> · <a href="examples/documentary/SHA256SUMS">Fixture checksum</a></p></div></section>
+<section id="ledger" class="section"><div class="section-heading"><div><div class="eyebrow">THE FINDING AND ITS SOURCES</div><h2>Read each claim at its stated scope.</h2></div><p>Openness covers interfaces, platform independence, payload protocols, manufacturing and customer IP. The {claims} claims have these specific scopes. Local execution of vendor implementations remains unestablished by this documentary record.</p></div><div class="ledger-summary"><div class="research-counts"><div><strong>{n}</strong><span>vendor records</span></div><div><strong>{claims}</strong><span>openness claims</span></div><div><strong>{swaps}</strong><span>vendors with substitution evidence</span></div></div><h3>The reported substitutions reach mission autonomy.</h3><p>The reviewed record contains no demonstrated substitution below that layer. {counts['reported_integration_records']} vendor records carry integration reports; {counts['no_substitution_result_retrieved_records']} have no retrieved substitution result. These counts describe external vendor records and retain their documentary scope.</p></div><div class="ledger-wrap" role="region" aria-label="Seventeen-vendor documentary ledger" tabindex="0"><table class="public-ledger"><thead><tr><th scope="col">Vendor</th><th scope="col">Claim scope</th><th scope="col">Published evidence</th></tr></thead><tbody>{render_vendor_rows(vendors)}</tbody></table></div><div class="ledger-notes"><p><strong>Review:</strong> {reviewed} Pacific. The original review used at most eight searches and eight page reads per vendor. This release adds four scoped terms readings and corrected Dunedain attribution. An unretrieved result remains a finding about that bounded review.</p><p><strong>Classification:</strong> substitution means a reported component change; integration means components worked together in the reported account. Castelion and Saronic supplied vertical-integration statements, a separate property from interface access.</p><p><a href="examples/documentary/findings.json">Findings and public citations as JSON ↓</a> · <a href="examples/documentary/SHA256SUMS">Fixture checksum</a></p></div></section>
 <section class="section" aria-labelledby="events-title"><div class="section-heading"><div><div class="eyebrow">REPORTED SUBSTITUTIONS</div><h2 id="events-title">Preserve the participant and the layer.</h2></div><p>These three vendor records lead with different events. Shield AI also appears in Anduril’s event. Each account supports its stated substitution and retains the reporting participant’s attribution.</p></div><div class="event-grid">{render_events(vendors)}</div></section>
 <section id="run" class="section run-section"><div><div class="eyebrow">RUN THE DOCUMENTARY READER</div><h2>Take the record with you.</h2><p>From the extracted <code>research-studio-{esc(version)}</code> folder, run the command shown here. It builds a fresh catalog from the included public findings, verifies the included source bytes and opens a local reader at <code>http://127.0.0.1:8375/</code>. Select <strong>Vendor access</strong> to inspect the aggregate and each vendor.</p><p>Python 3.11 or newer supplies everything the documentary reader needs. It reads the bundled records locally; the cited websites remain the sources for the underlying claims.</p><p><a class="text-link" href="examples/documentary/README.md">Documentary sample instructions ↗</a> · <a class="text-link" href="README.md">Release instructions ↗</a></p></div><div><pre><code>python examples/documentary/run.py --port 8375</code></pre><div class="command-note"><h3>Verify the included record</h3><pre><code>python examples/documentary/run.py --check-only</code></pre><p>Use <code>--output PATH</code> to retain its catalog and receipt in a chosen directory.</p></div><p><a href="downloads/SHA256SUMS">Archive checksum</a> · <a href="LICENSE">Apache-2.0 licence</a></p></div></section>
 <section class="section release-scope"><div class="eyebrow">RELEASE {esc(version)}</div><h2>A public experiment and a traceable record.</h2><div class="scope-grid"><div><h3>New public computation</h3><p>The inert-object bench publishes its authored scene, declared runtime, code, numerical checks and sampled trajectory. Its result describes that experiment.</p></div><div><h3>Vendor documentary findings</h3><p>The ledger preserves external claims and reported evidence for {n} vendors. Four terms readings carry their specific restrictions, exceptions and document boundaries.</p></div><div><h3>Retained research history</h3><p>The wider program retains separate campaigns and the earlier room reproduction. Their sources and execution records remain distinct from this new public case.</p></div></div><p><a href="QUALIFICATION.md">Qualification record</a> · <a href="{SOURCE_URL}">Browse the source</a> · <a href="../SCHISM-v1.2-offline.html">SCHISM dossier</a></p></section>
@@ -279,21 +444,28 @@ def main():
     parser.add_argument("--experiment", type=Path, default=ROOT / "data/public-experiment.json")
     parser.add_argument("--implementations", type=Path, default=ROOT / "data/upstream-implementations.json")
     parser.add_argument("--independent-review", type=Path, default=ROOT / "data/independent-review.json")
+    parser.add_argument("--retained-records", type=Path, default=ROOT / "data/retained-records.json")
+    parser.add_argument("--continuation", type=Path, default=ROOT / "data/continuation-experiment.json")
     parser.add_argument("--output", type=Path, default=ROOT / "index.html")
     parser.add_argument("--version", default=json.loads((ROOT / "app/schism.json").read_text(encoding="utf-8"))["version"])
     parser.add_argument("--require-experiment", action="store_true")
+    parser.add_argument("--require-owned-workflows", action="store_true")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     findings = json.loads(args.findings.read_text(encoding="utf-8"))
     experiment = json.loads(args.experiment.read_text(encoding="utf-8")) if args.experiment.is_file() else None
     implementations = json.loads(args.implementations.read_text(encoding="utf-8")) if args.implementations.is_file() else None
     independent_review = json.loads(args.independent_review.read_text(encoding="utf-8")) if args.independent_review.is_file() else None
+    retained_records = json.loads(args.retained_records.read_text(encoding="utf-8")) if args.retained_records.is_file() else None
+    continuation = json.loads(args.continuation.read_text(encoding="utf-8")) if args.continuation.is_file() else None
+    if args.require_owned_workflows and (retained_records is None or continuation is None):
+        parser.error("Release requires actual retained-record and native-continuation results")
     if args.require_experiment:
         if not experiment or not experiment.get("cases") or not experiment.get("run_command"):
             parser.error("Release page requires an actual experiment record, cases and run command")
         if sum(bool(terms_for(vendor)) for vendor in findings["vendors"]) < 4:
             parser.error("Release page requires all four reviewed terms records")
-    output = build(findings, experiment, args.version, implementations, independent_review)
+    output = build(findings, experiment, args.version, implementations, independent_review, retained_records, continuation)
     if args.check:
         if not args.output.is_file() or args.output.read_text(encoding="utf-8") != output:
             parser.error("Public page differs from its declared source records; rebuild it")

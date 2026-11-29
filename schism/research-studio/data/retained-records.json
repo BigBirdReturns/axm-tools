@@ -1,0 +1,212 @@
+{
+  "schema": "research-studio-retained-records@1",
+  "id": "public-retained-records-030",
+  "title": "Run the complete recorded-data replay",
+  "status": "passed",
+  "scope": "Complete source and inputs for rechecking one nominal recorded episode and 144 PX4 telemetry captures. The later 92-flight diagnostic table retains its separate reported scope.",
+  "source_manifest_sha256": "2b14ba8da1455038dc7efd7ffa3d83ff61c6747fd39f959cf3a559bba8cf04bb",
+  "source_files": 164,
+  "result_sha256": "408aa9957b22a66e4cac981a49ecbb6e1db2e41727071babca072deef13fa724",
+  "counts": {
+    "new_episodes": 0,
+    "new_flights": 0,
+    "original_hold_flights": 144,
+    "original_nominal_episodes": 1,
+    "separate_alignment_report_flights": 92
+  },
+  "metrics": [
+    {
+      "label": "Nominal recorded episodes",
+      "value": 1,
+      "unit": "episode",
+      "scope": "Original October record; 260 saved ticks and two abstract agents."
+    },
+    {
+      "label": "Original PX4 captures recomputed",
+      "value": 144,
+      "unit": "flights",
+      "scope": "Two retained 72-flight campaigns; no new flight execution."
+    },
+    {
+      "label": "Later alignment study",
+      "value": 92,
+      "unit": "logged flights",
+      "scope": "Separate retained diagnostic table, not a new ULog analysis."
+    },
+    {
+      "label": "Complete published input/source inventory",
+      "value": 165,
+      "unit": "files",
+      "scope": "Includes the source manifest; Python standard library only."
+    }
+  ],
+  "tables": [
+    {
+      "id": "original-comparisons",
+      "title": "Original capture comparisons",
+      "scope": "Original reported PX4 local-position drift. Startup alignment and correlated starts qualify these comparisons.",
+      "columns": [
+        {
+          "key": "campaign",
+          "label": "Original campaign"
+        },
+        {
+          "key": "release",
+          "label": "Release"
+        },
+        {
+          "key": "flights",
+          "label": "Captures"
+        },
+        {
+          "key": "completed",
+          "label": "Completed"
+        },
+        {
+          "key": "median_max_drift_m",
+          "label": "Median maximum drift (m)"
+        }
+      ],
+      "rows": [
+        {
+          "campaign": "machine-a",
+          "release": "v1.17.0",
+          "flights": 36,
+          "completed": 36,
+          "median_max_drift_m": 4.414610477492
+        },
+        {
+          "campaign": "machine-a",
+          "release": "v1.18.0",
+          "flights": 36,
+          "completed": 36,
+          "median_max_drift_m": 3.246664727997
+        },
+        {
+          "campaign": "machine-b",
+          "release": "v1.17.0",
+          "flights": 36,
+          "completed": 36,
+          "median_max_drift_m": 5.578761973146
+        },
+        {
+          "campaign": "machine-b",
+          "release": "v1.18.0",
+          "flights": 36,
+          "completed": 36,
+          "median_max_drift_m": 9.435688995154
+        }
+      ],
+      "source_refs": []
+    },
+    {
+      "id": "gps-alignment",
+      "title": "GPS-start alignment in the later diagnostic study",
+      "scope": "Separate later in-house diagnostic report covering 92 logged flights. Its original table bytes are retained; this invocation does not recompute its ULogs. GPS startup time marks correlated initialization changes. The exact triggering module remains unresolved. The 144 original hold captures have no direct alignment logs; their assignment to later groups remains an inference.",
+      "columns": [
+        {
+          "key": "gps_start_s",
+          "label": "GPS start (s)"
+        },
+        {
+          "key": "hosts",
+          "label": "Hosts"
+        },
+        {
+          "key": "old_n",
+          "label": "v1.17 flights"
+        },
+        {
+          "key": "old_m",
+          "label": "v1.17 median drift (m)"
+        },
+        {
+          "key": "new_n",
+          "label": "v1.18 flights"
+        },
+        {
+          "key": "new_m",
+          "label": "v1.18 median drift (m)"
+        }
+      ],
+      "rows": [
+        {
+          "gps_start_s": "1.008",
+          "hosts": "W03",
+          "old_n": 18,
+          "old_m": 6.17,
+          "new_n": 16,
+          "new_m": 9.48
+        },
+        {
+          "gps_start_s": "1.012 to 1.020",
+          "hosts": "W03",
+          "old_n": 6,
+          "old_m": 4.19,
+          "new_n": 9,
+          "new_m": 3.69
+        },
+        {
+          "gps_start_s": "1.136 to 1.148",
+          "hosts": "W02, W03",
+          "old_n": 13,
+          "old_m": 4.11,
+          "new_n": 9,
+          "new_m": 3.2
+        },
+        {
+          "gps_start_s": "1.268 to 1.280",
+          "hosts": "W02, W03",
+          "old_n": 9,
+          "old_m": 3.66,
+          "new_n": 10,
+          "new_m": 3.03
+        },
+        {
+          "gps_start_s": "1.396 to 1.412",
+          "hosts": "W02",
+          "old_n": 0,
+          "old_m": "Not logged",
+          "new_n": 2,
+          "new_m": 2.79
+        }
+      ],
+      "source_refs": []
+    }
+  ],
+  "notes": [
+    "The public codec has its own source identity. Its compatible candidate record matches the historical native School record; it executes no native controller or training pipeline.",
+    "Raw nominal trace and all 144 received captures retain their original bytes. The source, data, notices and reproducible command ship together.",
+    "The original two campaigns show a host-dependent release reversal. The later GPS alignment table explains a boot-timing association; its exact triggering initialization dependency remains unresolved."
+  ],
+  "commands": {
+    "windows": [
+      "python examples/retained-records/run.py --output retained-replay"
+    ],
+    "linux": [
+      "python3 examples/retained-records/run.py --output retained-replay"
+    ]
+  },
+  "links": [
+    {
+      "label": "Complete replay README",
+      "path": "examples/retained-records/README.md"
+    },
+    {
+      "label": "Source and input manifest",
+      "path": "examples/retained-records/SOURCE-MANIFEST.json"
+    },
+    {
+      "label": "Full observed result",
+      "path": "data/retained-records-result.json"
+    },
+    {
+      "label": "Original alignment table",
+      "path": "examples/retained-records/inputs/alignment/alignment-table.json"
+    },
+    {
+      "label": "Source attribution and licences",
+      "path": "examples/retained-records/NOTICE.md"
+    }
+  ]
+}

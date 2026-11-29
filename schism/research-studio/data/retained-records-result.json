@@ -1,0 +1,1666 @@
+{
+  "alignment": {
+    "file": "alignment-table.json",
+    "qualification": "GPS startup time marks correlated initialization changes. The exact triggering module remains unresolved. The 144 original hold captures have no direct alignment logs; their assignment to later groups remains an inference.",
+    "reported_logged_flights": 92,
+    "scope": "Separate later in-house diagnostic report covering 92 logged flights. Its original table bytes are retained; this invocation does not recompute its ULogs.",
+    "sha256": "1f8315fcb113e5ecbf5e818ba86ef7bcf30a189f0f1539ec898ff1cf0a531690",
+    "table": {
+      "v1.17.0": {
+        "1.008": {
+          "above_6m": 11,
+          "accel_bias_at_limit": 13,
+          "hosts": [
+            "W03"
+          ],
+          "max": 7.65,
+          "median": 6.17,
+          "min": 4.3,
+          "n": 18
+        },
+        "1.012 to 1.020": {
+          "above_6m": 0,
+          "accel_bias_at_limit": 6,
+          "hosts": [
+            "W03"
+          ],
+          "max": 5.24,
+          "median": 4.19,
+          "min": 3.68,
+          "n": 6
+        },
+        "1.136 to 1.148": {
+          "above_6m": 3,
+          "accel_bias_at_limit": 8,
+          "hosts": [
+            "W02",
+            "W03"
+          ],
+          "max": 6.92,
+          "median": 4.11,
+          "min": 2.69,
+          "n": 13
+        },
+        "1.268 to 1.280": {
+          "above_6m": 0,
+          "accel_bias_at_limit": 3,
+          "hosts": [
+            "W02",
+            "W03"
+          ],
+          "max": 4.95,
+          "median": 3.66,
+          "min": 2.73,
+          "n": 9
+        }
+      },
+      "v1.18.0": {
+        "1.008": {
+          "above_6m": 15,
+          "accel_bias_at_limit": 16,
+          "hosts": [
+            "W03"
+          ],
+          "max": 11.36,
+          "median": 9.48,
+          "min": 4.5,
+          "n": 16
+        },
+        "1.012 to 1.020": {
+          "above_6m": 3,
+          "accel_bias_at_limit": 7,
+          "hosts": [
+            "W03"
+          ],
+          "max": 9.54,
+          "median": 3.69,
+          "min": 2.95,
+          "n": 9
+        },
+        "1.136 to 1.148": {
+          "above_6m": 3,
+          "accel_bias_at_limit": 3,
+          "hosts": [
+            "W02",
+            "W03"
+          ],
+          "max": 10.87,
+          "median": 3.2,
+          "min": 1.82,
+          "n": 9
+        },
+        "1.268 to 1.280": {
+          "above_6m": 0,
+          "accel_bias_at_limit": 4,
+          "hosts": [
+            "W02",
+            "W03"
+          ],
+          "max": 4.19,
+          "median": 3.03,
+          "min": 1.25,
+          "n": 10
+        },
+        "1.396 to 1.412": {
+          "above_6m": 0,
+          "accel_bias_at_limit": 1,
+          "hosts": [
+            "W02"
+          ],
+          "max": 3.1,
+          "median": 2.79,
+          "min": 2.48,
+          "n": 2
+        }
+      }
+    }
+  },
+  "counts": {
+    "new_episodes": 0,
+    "new_flights": 0,
+    "original_hold_flights": 144,
+    "original_nominal_episodes": 1,
+    "separate_alignment_report_flights": 92
+  },
+  "distribution": {
+    "files": 164,
+    "manifest_sha256": "2b14ba8da1455038dc7efd7ffa3d83ff61c6747fd39f959cf3a559bba8cf04bb",
+    "status": "PASS"
+  },
+  "historical_scope": "The earlier 649-file private native circulation and its School admission retain their own source and execution identities. This public distribution verifies its own complete source and input closure.",
+  "hold": {
+    "changed_capture_error": "checksum failure at byte 0",
+    "changed_capture_rejected": true,
+    "curriculum_imported": false,
+    "flight_table": {
+      "machine-a": [
+        {
+          "alt_sd_m": 0.911733447451,
+          "completed": true,
+          "flight": "01",
+          "hold_final_drift_m": 5.574575013444,
+          "hold_max_drift_m": 5.654053762471,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.478644297976,
+          "completed": true,
+          "flight": "02",
+          "hold_final_drift_m": 0.325950760236,
+          "hold_max_drift_m": 3.841985520362,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.454382345429,
+          "completed": true,
+          "flight": "03",
+          "hold_final_drift_m": 1.431577383338,
+          "hold_max_drift_m": 3.56619117032,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.90585219125,
+          "completed": true,
+          "flight": "04",
+          "hold_final_drift_m": 1.018894485016,
+          "hold_max_drift_m": 2.442314849819,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.738637602756,
+          "completed": true,
+          "flight": "05",
+          "hold_final_drift_m": 5.029238778503,
+          "hold_max_drift_m": 5.823920225303,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.512943004454,
+          "completed": true,
+          "flight": "06",
+          "hold_final_drift_m": 1.633375069065,
+          "hold_max_drift_m": 3.464084261965,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.754316283115,
+          "completed": true,
+          "flight": "07",
+          "hold_final_drift_m": 4.757530637523,
+          "hold_max_drift_m": 5.534022099822,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.909077118184,
+          "completed": true,
+          "flight": "08",
+          "hold_final_drift_m": 3.662039335509,
+          "hold_max_drift_m": 3.662039335509,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.509541008054,
+          "completed": true,
+          "flight": "09",
+          "hold_final_drift_m": 1.62410491115,
+          "hold_max_drift_m": 2.925692168346,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.869525342353,
+          "completed": true,
+          "flight": "10",
+          "hold_final_drift_m": 4.388447383498,
+          "hold_max_drift_m": 4.388447383498,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.616852659936,
+          "completed": true,
+          "flight": "11",
+          "hold_final_drift_m": 1.303640200704,
+          "hold_max_drift_m": 4.592986520546,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.498895926622,
+          "completed": true,
+          "flight": "12",
+          "hold_final_drift_m": 6.362015116892,
+          "hold_max_drift_m": 6.362015116892,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.237309500658,
+          "completed": true,
+          "flight": "13",
+          "hold_final_drift_m": 6.503505651958,
+          "hold_max_drift_m": 7.17174521233,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.628013221097,
+          "completed": true,
+          "flight": "14",
+          "hold_final_drift_m": 6.730886417748,
+          "hold_max_drift_m": 6.730886417748,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.624640782521,
+          "completed": true,
+          "flight": "15",
+          "hold_final_drift_m": 4.332821285389,
+          "hold_max_drift_m": 4.332821285389,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.579669301931,
+          "completed": true,
+          "flight": "16",
+          "hold_final_drift_m": 7.061286194962,
+          "hold_max_drift_m": 7.061286194962,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.586643489313,
+          "completed": true,
+          "flight": "17",
+          "hold_final_drift_m": 7.808851741386,
+          "hold_max_drift_m": 7.808851741386,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.79991008044,
+          "completed": true,
+          "flight": "18",
+          "hold_final_drift_m": 6.909058647235,
+          "hold_max_drift_m": 6.909058647235,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.665892249304,
+          "completed": true,
+          "flight": "19",
+          "hold_final_drift_m": 3.20071362008,
+          "hold_max_drift_m": 3.248750385423,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.673678797701,
+          "completed": true,
+          "flight": "20",
+          "hold_final_drift_m": 3.316476271876,
+          "hold_max_drift_m": 3.524631497707,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.646508949835,
+          "completed": true,
+          "flight": "21",
+          "hold_final_drift_m": 4.440773571485,
+          "hold_max_drift_m": 4.440773571485,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.900008496209,
+          "completed": true,
+          "flight": "22",
+          "hold_final_drift_m": 4.275673832949,
+          "hold_max_drift_m": 4.443091688003,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.9358982438,
+          "completed": true,
+          "flight": "23",
+          "hold_final_drift_m": 4.04718589115,
+          "hold_max_drift_m": 4.31912103978,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.86598088246,
+          "completed": true,
+          "flight": "24",
+          "hold_final_drift_m": 3.116311840226,
+          "hold_max_drift_m": 4.365170787391,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.852556415298,
+          "completed": true,
+          "flight": "25",
+          "hold_final_drift_m": 3.042161735971,
+          "hold_max_drift_m": 4.281739743648,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.955829483525,
+          "completed": true,
+          "flight": "26",
+          "hold_final_drift_m": 6.194149483759,
+          "hold_max_drift_m": 7.405085176693,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.9523966966,
+          "completed": true,
+          "flight": "27",
+          "hold_final_drift_m": 3.554016153553,
+          "hold_max_drift_m": 4.3519250444,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.136008941115,
+          "completed": true,
+          "flight": "28",
+          "hold_final_drift_m": 6.52858977291,
+          "hold_max_drift_m": 6.802723096292,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.856497011777,
+          "completed": true,
+          "flight": "29",
+          "hold_final_drift_m": 1.696510829361,
+          "hold_max_drift_m": 3.807088852931,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.08630132365,
+          "completed": true,
+          "flight": "30",
+          "hold_final_drift_m": 6.288276689016,
+          "hold_max_drift_m": 6.755825685262,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.926299280858,
+          "completed": true,
+          "flight": "31",
+          "hold_final_drift_m": 5.519231061884,
+          "hold_max_drift_m": 6.09189295532,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.858364391639,
+          "completed": true,
+          "flight": "32",
+          "hold_final_drift_m": 1.374567651562,
+          "hold_max_drift_m": 3.7505782705,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.951634034063,
+          "completed": true,
+          "flight": "33",
+          "hold_final_drift_m": 5.510886770366,
+          "hold_max_drift_m": 6.144688242183,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.881002500045,
+          "completed": true,
+          "flight": "34",
+          "hold_final_drift_m": 2.036338185971,
+          "hold_max_drift_m": 3.832370738411,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.575388517866,
+          "completed": true,
+          "flight": "35",
+          "hold_final_drift_m": 4.821429229487,
+          "hold_max_drift_m": 6.343510215042,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.812482262008,
+          "completed": true,
+          "flight": "36",
+          "hold_final_drift_m": 1.243350273049,
+          "hold_max_drift_m": 3.525703403422,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.609035047205,
+          "completed": true,
+          "flight": "01",
+          "hold_final_drift_m": 1.088018303606,
+          "hold_max_drift_m": 2.89769624383,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.269605234994,
+          "completed": true,
+          "flight": "02",
+          "hold_final_drift_m": 0.106653011254,
+          "hold_max_drift_m": 1.783109873942,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.279253023355,
+          "completed": true,
+          "flight": "03",
+          "hold_final_drift_m": 1.31205899871,
+          "hold_max_drift_m": 2.345951303492,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.499987553376,
+          "completed": true,
+          "flight": "04",
+          "hold_final_drift_m": 2.954549535752,
+          "hold_max_drift_m": 3.687722013951,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 1.099524135074,
+          "completed": true,
+          "flight": "05",
+          "hold_final_drift_m": 1.23452170391,
+          "hold_max_drift_m": 3.958652243445,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.509296739388,
+          "completed": true,
+          "flight": "06",
+          "hold_final_drift_m": 3.736747373777,
+          "hold_max_drift_m": 3.804781248895,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.770189410529,
+          "completed": true,
+          "flight": "07",
+          "hold_final_drift_m": 4.825564792319,
+          "hold_max_drift_m": 4.825564792319,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.929626492578,
+          "completed": true,
+          "flight": "08",
+          "hold_final_drift_m": 4.208319953078,
+          "hold_max_drift_m": 4.361476853718,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 1.11810486292,
+          "completed": true,
+          "flight": "09",
+          "hold_final_drift_m": 3.46586833384,
+          "hold_max_drift_m": 4.248107181819,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.933929547988,
+          "completed": true,
+          "flight": "10",
+          "hold_final_drift_m": 5.691588565386,
+          "hold_max_drift_m": 5.691588565386,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.630148241164,
+          "completed": true,
+          "flight": "11",
+          "hold_final_drift_m": 4.114169995788,
+          "hold_max_drift_m": 4.466731659482,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.551916497851,
+          "completed": true,
+          "flight": "12",
+          "hold_final_drift_m": 3.336084891454,
+          "hold_max_drift_m": 3.769290780937,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.925827072845,
+          "completed": true,
+          "flight": "13",
+          "hold_final_drift_m": 4.610442414091,
+          "hold_max_drift_m": 4.639315210825,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.955922484648,
+          "completed": true,
+          "flight": "14",
+          "hold_final_drift_m": 4.033118674975,
+          "hold_max_drift_m": 4.052822303746,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 1.021479587171,
+          "completed": true,
+          "flight": "15",
+          "hold_final_drift_m": 4.11368144175,
+          "hold_max_drift_m": 4.140624925501,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.751391605555,
+          "completed": true,
+          "flight": "16",
+          "hold_final_drift_m": 2.008289409138,
+          "hold_max_drift_m": 2.297792048094,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.93419272659,
+          "completed": true,
+          "flight": "17",
+          "hold_final_drift_m": 3.075285798428,
+          "hold_max_drift_m": 3.430441401896,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.683755101178,
+          "completed": true,
+          "flight": "18",
+          "hold_final_drift_m": 0.917231664205,
+          "hold_max_drift_m": 1.506743994583,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.856428976036,
+          "completed": true,
+          "flight": "19",
+          "hold_final_drift_m": 2.46301802977,
+          "hold_max_drift_m": 2.715652570799,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.583498461026,
+          "completed": true,
+          "flight": "20",
+          "hold_final_drift_m": 1.138361708745,
+          "hold_max_drift_m": 2.068601869702,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.779019295146,
+          "completed": true,
+          "flight": "21",
+          "hold_final_drift_m": 2.901903085067,
+          "hold_max_drift_m": 3.745156174349,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.674478212025,
+          "completed": true,
+          "flight": "22",
+          "hold_final_drift_m": 0.556441246535,
+          "hold_max_drift_m": 2.010809841067,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.745746841888,
+          "completed": true,
+          "flight": "23",
+          "hold_final_drift_m": 2.171051331042,
+          "hold_max_drift_m": 3.212919953955,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.714002641225,
+          "completed": true,
+          "flight": "24",
+          "hold_final_drift_m": 0.604395277955,
+          "hold_max_drift_m": 2.328893153453,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.671365313365,
+          "completed": true,
+          "flight": "25",
+          "hold_final_drift_m": 0.951573990972,
+          "hold_max_drift_m": 2.166631058724,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.763358907209,
+          "completed": true,
+          "flight": "26",
+          "hold_final_drift_m": 0.975758440153,
+          "hold_max_drift_m": 2.433166379922,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.604054247464,
+          "completed": true,
+          "flight": "27",
+          "hold_final_drift_m": 0.789875412779,
+          "hold_max_drift_m": 2.009917931817,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 1.017047362912,
+          "completed": true,
+          "flight": "28",
+          "hold_final_drift_m": 0.235345027982,
+          "hold_max_drift_m": 1.898211867457,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.693238712489,
+          "completed": true,
+          "flight": "29",
+          "hold_final_drift_m": 0.443047130924,
+          "hold_max_drift_m": 1.509249647228,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.483739559288,
+          "completed": true,
+          "flight": "30",
+          "hold_final_drift_m": 0.205435021313,
+          "hold_max_drift_m": 2.15892751504,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.495895826351,
+          "completed": true,
+          "flight": "31",
+          "hold_final_drift_m": 0.397605018811,
+          "hold_max_drift_m": 2.289874144395,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.514202914904,
+          "completed": true,
+          "flight": "32",
+          "hold_final_drift_m": 3.89129298311,
+          "hold_max_drift_m": 4.453666015321,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.403891831385,
+          "completed": true,
+          "flight": "33",
+          "hold_final_drift_m": 2.29630661866,
+          "hold_max_drift_m": 3.28040950204,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.647996138545,
+          "completed": true,
+          "flight": "34",
+          "hold_final_drift_m": 0.655981204853,
+          "hold_max_drift_m": 1.791350812773,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.259244271322,
+          "completed": true,
+          "flight": "35",
+          "hold_final_drift_m": 1.972902036856,
+          "hold_max_drift_m": 4.930567131244,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.345989043426,
+          "completed": true,
+          "flight": "36",
+          "hold_final_drift_m": 2.72861956681,
+          "hold_max_drift_m": 3.463804920155,
+          "landed": true,
+          "release": "v1.18.0"
+        }
+      ],
+      "machine-b": [
+        {
+          "alt_sd_m": 0.286290420056,
+          "completed": true,
+          "flight": "01",
+          "hold_final_drift_m": 5.661791025853,
+          "hold_max_drift_m": 6.523781112923,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.647668660114,
+          "completed": true,
+          "flight": "02",
+          "hold_final_drift_m": 1.348372368837,
+          "hold_max_drift_m": 2.846699318631,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.483169426928,
+          "completed": true,
+          "flight": "03",
+          "hold_final_drift_m": 4.222470748993,
+          "hold_max_drift_m": 5.84548755445,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.615128217749,
+          "completed": true,
+          "flight": "04",
+          "hold_final_drift_m": 5.154216509314,
+          "hold_max_drift_m": 7.292817192877,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.437457832294,
+          "completed": true,
+          "flight": "05",
+          "hold_final_drift_m": 3.463238605628,
+          "hold_max_drift_m": 5.484198616708,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.488040057108,
+          "completed": true,
+          "flight": "06",
+          "hold_final_drift_m": 2.980812966436,
+          "hold_max_drift_m": 4.134586568751,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.441924300065,
+          "completed": true,
+          "flight": "07",
+          "hold_final_drift_m": 2.952366807887,
+          "hold_max_drift_m": 4.438895445237,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.613541072735,
+          "completed": true,
+          "flight": "08",
+          "hold_final_drift_m": 3.277052905965,
+          "hold_max_drift_m": 4.664972210035,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.56209723292,
+          "completed": true,
+          "flight": "09",
+          "hold_final_drift_m": 3.051975973201,
+          "hold_max_drift_m": 4.991827709728,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.567078611043,
+          "completed": true,
+          "flight": "10",
+          "hold_final_drift_m": 2.458403084419,
+          "hold_max_drift_m": 4.719786034189,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.485497844302,
+          "completed": true,
+          "flight": "11",
+          "hold_final_drift_m": 3.088946608627,
+          "hold_max_drift_m": 4.690934891017,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.634513870557,
+          "completed": true,
+          "flight": "12",
+          "hold_final_drift_m": 4.309553119785,
+          "hold_max_drift_m": 5.155761179245,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.83718783916,
+          "completed": true,
+          "flight": "13",
+          "hold_final_drift_m": 7.232690472462,
+          "hold_max_drift_m": 7.275138912027,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.797633048354,
+          "completed": true,
+          "flight": "14",
+          "hold_final_drift_m": 6.381553385228,
+          "hold_max_drift_m": 6.381553385228,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.759824166206,
+          "completed": true,
+          "flight": "15",
+          "hold_final_drift_m": 6.417760649599,
+          "hold_max_drift_m": 6.437065336398,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.346985009238,
+          "completed": true,
+          "flight": "16",
+          "hold_final_drift_m": 4.171715255768,
+          "hold_max_drift_m": 4.807506819059,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.680650375831,
+          "completed": true,
+          "flight": "17",
+          "hold_final_drift_m": 4.864557365095,
+          "hold_max_drift_m": 4.864557365095,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.923312912326,
+          "completed": true,
+          "flight": "18",
+          "hold_final_drift_m": 5.229981680069,
+          "hold_max_drift_m": 5.229981680069,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.724528538492,
+          "completed": true,
+          "flight": "19",
+          "hold_final_drift_m": 4.824976236041,
+          "hold_max_drift_m": 5.737501004995,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.04657721465,
+          "completed": true,
+          "flight": "20",
+          "hold_final_drift_m": 4.98590524812,
+          "hold_max_drift_m": 5.002426527435,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.209722614445,
+          "completed": true,
+          "flight": "21",
+          "hold_final_drift_m": 5.763387497372,
+          "hold_max_drift_m": 5.821824819714,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.412203185224,
+          "completed": true,
+          "flight": "22",
+          "hold_final_drift_m": 5.711292865504,
+          "hold_max_drift_m": 5.769534608108,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.330566855172,
+          "completed": true,
+          "flight": "23",
+          "hold_final_drift_m": 6.341236442965,
+          "hold_max_drift_m": 6.415680611146,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.239695769688,
+          "completed": true,
+          "flight": "24",
+          "hold_final_drift_m": 6.276124397123,
+          "hold_max_drift_m": 6.415361371055,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.127914520108,
+          "completed": true,
+          "flight": "25",
+          "hold_final_drift_m": 6.784220046836,
+          "hold_max_drift_m": 6.950876018904,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.163263114107,
+          "completed": true,
+          "flight": "26",
+          "hold_final_drift_m": 6.771319962044,
+          "hold_max_drift_m": 7.00451935176,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.037311976307,
+          "completed": true,
+          "flight": "27",
+          "hold_final_drift_m": 6.014885477607,
+          "hold_max_drift_m": 6.221120002375,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.961522085232,
+          "completed": true,
+          "flight": "28",
+          "hold_final_drift_m": 5.918665165294,
+          "hold_max_drift_m": 6.16423685034,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.222331782696,
+          "completed": true,
+          "flight": "29",
+          "hold_final_drift_m": 3.704761156277,
+          "hold_max_drift_m": 3.918823482457,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.566250745259,
+          "completed": true,
+          "flight": "30",
+          "hold_final_drift_m": 5.230760425249,
+          "hold_max_drift_m": 5.673325329585,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.658826232502,
+          "completed": true,
+          "flight": "31",
+          "hold_final_drift_m": 5.779558422815,
+          "hold_max_drift_m": 5.909670059125,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.512318255322,
+          "completed": true,
+          "flight": "32",
+          "hold_final_drift_m": 2.661196672341,
+          "hold_max_drift_m": 2.661196672341,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.771429487092,
+          "completed": true,
+          "flight": "33",
+          "hold_final_drift_m": 2.70037501652,
+          "hold_max_drift_m": 4.37895087096,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.311608156904,
+          "completed": true,
+          "flight": "34",
+          "hold_final_drift_m": 4.709070193647,
+          "hold_max_drift_m": 5.081511289239,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.574050472215,
+          "completed": true,
+          "flight": "35",
+          "hold_final_drift_m": 5.317361683766,
+          "hold_max_drift_m": 6.056814325814,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 1.010070737176,
+          "completed": true,
+          "flight": "36",
+          "hold_final_drift_m": 2.463366313472,
+          "hold_max_drift_m": 2.551790301888,
+          "landed": true,
+          "release": "v1.17.0"
+        },
+        {
+          "alt_sd_m": 0.614136362994,
+          "completed": true,
+          "flight": "01",
+          "hold_final_drift_m": 10.652035819217,
+          "hold_max_drift_m": 10.652035819217,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.732353140273,
+          "completed": true,
+          "flight": "02",
+          "hold_final_drift_m": 9.23233164656,
+          "hold_max_drift_m": 9.35400473952,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.443153012207,
+          "completed": true,
+          "flight": "03",
+          "hold_final_drift_m": 2.438280114191,
+          "hold_max_drift_m": 2.438280114191,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.676882724345,
+          "completed": true,
+          "flight": "04",
+          "hold_final_drift_m": 9.194169493796,
+          "hold_max_drift_m": 9.194169493796,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.671123435391,
+          "completed": true,
+          "flight": "05",
+          "hold_final_drift_m": 9.047078469626,
+          "hold_max_drift_m": 9.047078469626,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.690290701249,
+          "completed": true,
+          "flight": "06",
+          "hold_final_drift_m": 9.852288141161,
+          "hold_max_drift_m": 9.859456018747,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.420438195299,
+          "completed": true,
+          "flight": "07",
+          "hold_final_drift_m": 4.139826364982,
+          "hold_max_drift_m": 5.925254605419,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.494851547395,
+          "completed": true,
+          "flight": "08",
+          "hold_final_drift_m": 6.135847440922,
+          "hold_max_drift_m": 7.028799715663,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.490901375207,
+          "completed": true,
+          "flight": "09",
+          "hold_final_drift_m": 10.177795599798,
+          "hold_max_drift_m": 10.227125896623,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.848728080729,
+          "completed": true,
+          "flight": "10",
+          "hold_final_drift_m": 11.485867321204,
+          "hold_max_drift_m": 11.485867321204,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.855879069634,
+          "completed": true,
+          "flight": "11",
+          "hold_final_drift_m": 8.79932429033,
+          "hold_max_drift_m": 9.002927144606,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.978663869356,
+          "completed": true,
+          "flight": "12",
+          "hold_final_drift_m": 11.506562307926,
+          "hold_max_drift_m": 11.506562307926,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.71201300071,
+          "completed": true,
+          "flight": "13",
+          "hold_final_drift_m": 4.184337290505,
+          "hold_max_drift_m": 7.231625447326,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.576283083633,
+          "completed": true,
+          "flight": "14",
+          "hold_final_drift_m": 10.121679087813,
+          "hold_max_drift_m": 10.149139173944,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 1.086392941791,
+          "completed": true,
+          "flight": "15",
+          "hold_final_drift_m": 12.345906497982,
+          "hold_max_drift_m": 12.360717125105,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 1.071963233393,
+          "completed": true,
+          "flight": "16",
+          "hold_final_drift_m": 12.272527500544,
+          "hold_max_drift_m": 12.272527500544,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 1.007016444463,
+          "completed": true,
+          "flight": "17",
+          "hold_final_drift_m": 13.128242890568,
+          "hold_max_drift_m": 13.128242890568,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.838775840947,
+          "completed": true,
+          "flight": "18",
+          "hold_final_drift_m": 10.414696033398,
+          "hold_max_drift_m": 10.513411288616,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.439706544106,
+          "completed": true,
+          "flight": "19",
+          "hold_final_drift_m": 2.639128842768,
+          "hold_max_drift_m": 4.263025540933,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.535057975288,
+          "completed": true,
+          "flight": "20",
+          "hold_final_drift_m": 11.97067138232,
+          "hold_max_drift_m": 12.08874220014,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.595072493274,
+          "completed": true,
+          "flight": "21",
+          "hold_final_drift_m": 9.281627253542,
+          "hold_max_drift_m": 10.090936763007,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.586935211782,
+          "completed": true,
+          "flight": "22",
+          "hold_final_drift_m": 12.631426559789,
+          "hold_max_drift_m": 12.645446321917,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.454342351936,
+          "completed": true,
+          "flight": "23",
+          "hold_final_drift_m": 0.439429469516,
+          "hold_max_drift_m": 1.745910730728,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.7242195257,
+          "completed": true,
+          "flight": "24",
+          "hold_final_drift_m": 9.855857529888,
+          "hold_max_drift_m": 9.862730576499,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.481101105528,
+          "completed": true,
+          "flight": "25",
+          "hold_final_drift_m": 2.972520461753,
+          "hold_max_drift_m": 5.300893469974,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.533661660765,
+          "completed": true,
+          "flight": "26",
+          "hold_final_drift_m": 8.019643183012,
+          "hold_max_drift_m": 8.495476911953,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.43140620124,
+          "completed": true,
+          "flight": "27",
+          "hold_final_drift_m": 6.146094885484,
+          "hold_max_drift_m": 7.162254014105,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.486499098662,
+          "completed": true,
+          "flight": "28",
+          "hold_final_drift_m": 6.236179686473,
+          "hold_max_drift_m": 7.115208201503,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.430977067501,
+          "completed": true,
+          "flight": "29",
+          "hold_final_drift_m": 6.074447861864,
+          "hold_max_drift_m": 7.101832361621,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.504863331958,
+          "completed": true,
+          "flight": "30",
+          "hold_final_drift_m": 5.206579799614,
+          "hold_max_drift_m": 7.081039281285,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.429372433345,
+          "completed": true,
+          "flight": "31",
+          "hold_final_drift_m": 6.746970819143,
+          "hold_max_drift_m": 7.456536333926,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.620380827757,
+          "completed": true,
+          "flight": "32",
+          "hold_final_drift_m": 1.229816028086,
+          "hold_max_drift_m": 1.75880930268,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.445483104618,
+          "completed": true,
+          "flight": "33",
+          "hold_final_drift_m": 9.517373250788,
+          "hold_max_drift_m": 9.517373250788,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.384503935431,
+          "completed": true,
+          "flight": "34",
+          "hold_final_drift_m": 10.990552431559,
+          "hold_max_drift_m": 10.990552431559,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.453655111165,
+          "completed": true,
+          "flight": "35",
+          "hold_final_drift_m": 13.284418174532,
+          "hold_max_drift_m": 13.284418174532,
+          "landed": true,
+          "release": "v1.18.0"
+        },
+        {
+          "alt_sd_m": 0.430777159609,
+          "completed": true,
+          "flight": "36",
+          "hold_final_drift_m": 12.227600600389,
+          "hold_max_drift_m": 12.227600600389,
+          "landed": true,
+          "release": "v1.18.0"
+        }
+      ]
+    },
+    "machines": {
+      "machine-a": {
+        "comparison": {
+          "alpha": 0.01,
+          "as_declared": true,
+          "newer": "v1.18.0",
+          "older": "v1.17.0",
+          "primary": {
+            "claim": "v1.17.0 drifts further than v1.18.0",
+            "metric": "hold_max_drift_m",
+            "p_one_sided": 1.838945e-06,
+            "supported": true,
+            "u": 1059.0,
+            "z": 4.628801042036
+          },
+          "secondary": {
+            "claim": "v1.17.0 wanders more in altitude than v1.18.0",
+            "metric": "alt_sd_m",
+            "p_one_sided": 0.134860696488,
+            "supported": false,
+            "u": 746.0,
+            "z": 1.103704384719
+          },
+          "valid": true
+        },
+        "description": {
+          "neighbour_rank_correlation": {
+            "v1.17.0": {
+              "alt_sd_m": 0.373389355742,
+              "hold_max_drift_m": 0.066386554622
+            },
+            "v1.18.0": {
+              "alt_sd_m": 0.365266106443,
+              "hold_max_drift_m": 0.411484593838
+            }
+          },
+          "older_drifts_further_in": 30,
+          "older_wanders_more_in": 22,
+          "reading": "Flights of one release at neighbouring start moments resemble each other, so the flights are not independent draws and the test's p-values overstate the certainty. The same-start counts do not rest on that assumption.",
+          "same_start_pairs": 36
+        },
+        "releases": {
+          "v1.17.0": {
+            "alt_sd_m": {
+              "max": 1.136008941115,
+              "median": 0.806196171224,
+              "min": 0.237309500658
+            },
+            "completed": 36,
+            "completion_fraction": 1.0,
+            "flown": 36,
+            "hold_final_drift_m": {
+              "max": 7.808851741386,
+              "median": 4.304247559169,
+              "min": 0.325950760236
+            },
+            "hold_max_drift_m": {
+              "max": 7.808851741386,
+              "median": 4.414610477492,
+              "min": 2.442314849819
+            },
+            "landed": 36,
+            "planned": 36
+          },
+          "v1.18.0": {
+            "alt_sd_m": {
+              "max": 1.11810486292,
+              "median": 0.679116656602,
+              "min": 0.259244271322
+            },
+            "completed": 36,
+            "completion_fraction": 1.0,
+            "flown": 36,
+            "hold_final_drift_m": {
+              "max": 5.691588565386,
+              "median": 2.08967037009,
+              "min": 0.106653011254
+            },
+            "hold_max_drift_m": {
+              "max": 5.691588565386,
+              "median": 3.246664727997,
+              "min": 1.506743994583
+            },
+            "landed": 36,
+            "planned": 36
+          }
+        }
+      },
+      "machine-b": {
+        "comparison": {
+          "alpha": 0.01,
+          "as_declared": true,
+          "newer": "v1.18.0",
+          "older": "v1.17.0",
+          "primary": {
+            "claim": "v1.17.0 drifts further than v1.18.0",
+            "metric": "hold_max_drift_m",
+            "p_one_sided": 0.999999923215,
+            "supported": false,
+            "u": 182.0,
+            "z": -5.248226972236
+          },
+          "secondary": {
+            "claim": "v1.17.0 wanders more in altitude than v1.18.0",
+            "metric": "alt_sd_m",
+            "p_one_sided": 0.016644812851,
+            "supported": false,
+            "u": 837.0,
+            "z": 2.128572741958
+          },
+          "valid": true
+        },
+        "description": {
+          "neighbour_rank_correlation": {
+            "v1.17.0": {
+              "alt_sd_m": 0.561344537815,
+              "hold_max_drift_m": 0.302240896359
+            },
+            "v1.18.0": {
+              "alt_sd_m": 0.360224089636,
+              "hold_max_drift_m": 0.227731092437
+            }
+          },
+          "older_drifts_further_in": 6,
+          "older_wanders_more_in": 23,
+          "reading": "Flights of one release at neighbouring start moments resemble each other, so the flights are not independent draws and the test's p-values overstate the certainty. The same-start counts do not rest on that assumption.",
+          "same_start_pairs": 36
+        },
+        "releases": {
+          "v1.17.0": {
+            "alt_sd_m": {
+              "max": 1.412203185224,
+              "median": 0.669738304166,
+              "min": 0.286290420056
+            },
+            "completed": 36,
+            "completion_fraction": 1.0,
+            "flown": 36,
+            "hold_final_drift_m": {
+              "max": 7.232690472462,
+              "median": 4.925231306608,
+              "min": 1.348372368837
+            },
+            "hold_max_drift_m": {
+              "max": 7.292817192877,
+              "median": 5.578761973146,
+              "min": 2.551790301888
+            },
+            "landed": 36,
+            "planned": 36
+          },
+          "v1.18.0": {
+            "alt_sd_m": {
+              "max": 1.086392941791,
+              "median": 0.555670529461,
+              "min": 0.384503935431
+            },
+            "completed": 36,
+            "completion_fraction": 1.0,
+            "flown": 36,
+            "hold_final_drift_m": {
+              "max": 13.284418174532,
+              "median": 9.256979450051,
+              "min": 0.439429469516
+            },
+            "hold_max_drift_m": {
+              "max": 13.284418174532,
+              "median": 9.435688995154,
+              "min": 1.745910730728
+            },
+            "landed": 36,
+            "planned": 36
+          }
+        }
+      }
+    },
+    "method": "Rerun of retained analytical methods in a separately identified data-only decoder.",
+    "native_full_case_verifier_executed": false,
+    "new_experience_episodes": 0,
+    "new_flights": 0,
+    "numerical_comparison_tolerance": {
+      "relative_and_absolute": 1e-09
+    },
+    "original_flights": 144,
+    "original_source_build_is_reverified": false,
+    "playback_file": "hold/recording.json",
+    "presentation_decimal_places": 12,
+    "release_wide_ranking_established": false,
+    "scope": "Original raw received telemetry is rechecked and analysed. Projected arming, takeoff and landing fields remain original reported metadata. No build, simulator or command stream is reconstructed.",
+    "status": "PASS"
+  },
+  "implementation_scope": "Open-source recorded-data verification, compatible record import, telemetry analysis and portable replay.",
+  "independent_review": false,
+  "schema": "retained-records-public-replay@1",
+  "school": {
+    "changed_trace_error": "hash mismatch at row 1",
+    "changed_trace_rejected": true,
+    "controller_reexecuted": false,
+    "curriculum": {
+      "admission_state": "regression_candidate",
+      "authority": "none",
+      "records": 1,
+      "repeat_import_same_bytes": true,
+      "schema": "danger-school-scenario@1"
+    },
+    "historical_curriculum_record_matches": true,
+    "historical_curriculum_sha256": "ad42c1fb34926d535439d71c7458e408c27ca248020edccacd0a9c0d2ec1c7d9",
+    "implementation": "New public read-only codec derived from the retained AXM methods.",
+    "native_school_modules_executed": false,
+    "new_episodes": 0,
+    "original_agents": 2,
+    "original_recorded_episodes": 1,
+    "original_ticks": 260,
+    "playback_file": "school/recording.json",
+    "record_verification": {
+      "final_chain_hash": "a63f2aaf4eff171e5ee7c9a22881082191d72ac9338f886563b53266d2388712",
+      "run_id": "dr_1eb1847598da674db9d59175",
+      "status": "PASS",
+      "ticks": 260
+    },
+    "scenario_fingerprint": "sc_4c2480fcdbb219c5a76a007d",
+    "scope": "Recorded-transition verification and compatible record import. Native School admission belongs to the separately retained historical execution.",
+    "source_run_id": "dr_1eb1847598da674db9d59175",
+    "source_trace_sha256": "09bc3abfdcf6f550c7acff330b99cf0d4c8325e43b75280f9c748462bf383a1d",
+    "status": "PASS",
+    "training_executed": false,
+    "virtual_seconds": 26.0
+  },
+  "status": "PASS"
+}

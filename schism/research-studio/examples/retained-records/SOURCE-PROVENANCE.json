@@ -1,0 +1,68 @@
+{
+  "native_school_source_identity": "Exact original module hashes, not the observed dirty checkout commit, bind historical source.",
+  "no_new_episodes": true,
+  "original_alignment_table_sha256": "1f8315fcb113e5ecbf5e818ba86ef7bcf30a189f0f1539ec898ff1cf0a531690",
+  "original_circulation_app_bytes": 5380341,
+  "original_circulation_app_files": 649,
+  "original_nominal_archive_sha256": "9a37b10034ac7d5c2304d43511d1201a6ae98bb5d26543ff053b7d8022fa87d5",
+  "original_trace_sha256": "09bc3abfdcf6f550c7acff330b99cf0d4c8325e43b75280f9c748462bf383a1d",
+  "private_state_distributed": false,
+  "public_implementation": "Modified, separately identified data-only verifier and record codec. Historical native admission and the prior 649-file deployment remain separate events.",
+  "schema": "retained-records-source-provenance@1",
+  "sources": [
+    {
+      "artifact": "axm-embodied/src/axm_embodied/danger_room.py",
+      "original_bytes_distributed": false,
+      "relationship": "modified read-only extraction",
+      "sha256": "e61b0de215f6e47a869eacae83d1e3424d26158c6c9caa1be8f92f76cf99e5ed"
+    },
+    {
+      "artifact": "axm-embodied/src/axm_embodied/danger_school.py",
+      "original_bytes_distributed": false,
+      "relationship": "modified scenario-record codec extraction",
+      "sha256": "3807d6d9055ae64698fc30eee5069715fe56799030cdfe8fe9bc0a397e9ae4e7"
+    },
+    {
+      "artifact": "px4-hold-flight/case/verify.py",
+      "original_bytes_distributed": false,
+      "relationship": "modified telemetry-analysis extraction",
+      "sha256": "678ea3d3e12f026f39eba4d966a86fc44629275257b92c18c20fee3a7b81f8d7"
+    },
+    {
+      "artifact": "px4-hold-flight/CAUSE-20261128.md",
+      "original_bytes_distributed": false,
+      "relationship": "separate later in-house diagnostic report",
+      "sha256": "e7df447727d81fd68f1deb549eb5f3c6990be984fc5eae85a1aeb9c90a0cb51e"
+    },
+    {
+      "artifact": "px4-hold-flight/case/SOURCE-MANIFEST.json",
+      "original_bytes_distributed": false,
+      "relationship": "historical full-case source identity; full case is not distributed here",
+      "sha256": "c55f8f9bec58f5097900b815705683ecdfecc28e48df7d3d314101da233c2d19"
+    },
+    {
+      "artifact": "px4-hold-flight/case/evidence/machine-a/MANIFEST.json",
+      "original_bytes_distributed": false,
+      "relationship": "historical evidence identity",
+      "sha256": "a41e5613649ce2b38c831de8f309ab929f8a8de16cf10cb9ad078b4974277ad8"
+    },
+    {
+      "artifact": "px4-hold-flight/case/evidence/machine-a/results.json",
+      "original_bytes_distributed": true,
+      "relationship": "historical evidence identity",
+      "sha256": "5265621a991094b5924447b16fa33470d86ebf0f63933f91c97e56f2fb446ee5"
+    },
+    {
+      "artifact": "px4-hold-flight/case/evidence/machine-b/MANIFEST.json",
+      "original_bytes_distributed": false,
+      "relationship": "historical evidence identity",
+      "sha256": "f7602a25d3a5bb3ac9c780738f948793f1bebe975a11c03889b8529b8f17dd52"
+    },
+    {
+      "artifact": "px4-hold-flight/case/evidence/machine-b/results.json",
+      "original_bytes_distributed": true,
+      "relationship": "historical evidence identity",
+      "sha256": "16161a0e5cf9fd31af502263032f7527baec0f9c23cf11e498ac84e8d0a70223"
+    }
+  ]
+}

@@ -125,6 +125,59 @@ def pointer(obj, address):
     return obj
 
 
+
+def validate_comparison_tables(row, sources):
+    """Keep a displayed table wholly bound to one exact source projection."""
+    if "tables" not in row:
+        return []
+    binding = row.get("derived_from", {}).get("tables")
+    if not isinstance(binding, dict) or not isinstance(binding.get("source_ref"), str):
+        raise ValueError("comparison tables require a source-derived tables binding")
+    tables = row["tables"]
+    if tables is None:
+        # The general derived-field check owns withholding after a failed pin.
+        return []
+    if not isinstance(tables, list) or len(tables) > 20:
+        raise ValueError("comparison tables must be a bounded list")
+    refs, table_ids = [binding["source_ref"]], set()
+    for table in tables:
+        if not isinstance(table, dict):
+            raise ValueError("comparison table must be an object")
+        key = table.get("id")
+        if not isinstance(key, str) or not ID.fullmatch(key) or key in table_ids:
+            raise ValueError("comparison table requires a unique id")
+        table_ids.add(key)
+        for field in ("title", "scope"):
+            if not isinstance(table.get(field), str) or not table[field].strip():
+                raise ValueError("comparison table requires source-derived title and scope")
+        table_refs = table.get("source_refs")
+        if not isinstance(table_refs, list) or binding["source_ref"] not in table_refs:
+            raise ValueError("comparison table requires its projection source in source_refs")
+        refs.extend(table_refs)
+        columns, records = table.get("columns"), table.get("rows")
+        if not isinstance(columns, list) or not 1 <= len(columns) <= 20:
+            raise ValueError("comparison table requires bounded columns")
+        keys = set()
+        for column in columns:
+            if not isinstance(column, dict):
+                raise ValueError("comparison table column must be an object")
+            name = column.get("key")
+            if not isinstance(name, str) or not ID.fullmatch(name) or name in keys:
+                raise ValueError("comparison table column keys must be unique")
+            if not isinstance(column.get("label"), str) or not column["label"].strip():
+                raise ValueError("comparison table column requires a source-derived label")
+            keys.add(name)
+        if not isinstance(records, list) or len(records) > 2000:
+            raise ValueError("comparison table requires bounded rows")
+        for record in records:
+            if not isinstance(record, dict) or set(record) != keys:
+                raise ValueError("comparison table rows must match the declared columns")
+            if any(value is not None and not isinstance(value, (str, int, float, bool))
+                   for value in record.values()):
+                raise ValueError("comparison table cells must be scalar values")
+    return refs
+
+
 def validate_catalog(catalog):
     if not isinstance(catalog, dict):
         raise ValueError("catalog must be an object")
@@ -222,6 +275,7 @@ def validate_catalog(catalog):
                             raise ValueError("derived field differs from its source projection")
                     elif row.get(field) is not None:
                         raise ValueError("unverified source cannot supply a derived value")
+            refs.extend(validate_comparison_tables(row, sources))
             if any(not isinstance(ref, str) or ref not in sources for ref in refs):
                 raise ValueError(f"unresolved source reference in {section}: {key}")
     for row in catalog["campaigns"]:

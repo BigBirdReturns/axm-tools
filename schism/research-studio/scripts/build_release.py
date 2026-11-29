@@ -24,6 +24,8 @@ FILES = (
     "scripts/build_release.py", "scripts/build_public_page.py",
     "data/independent-review.json", "data/px4-license-reading.json",
     "data/retired-distributions.json", "data/release-history/release-0.2.2-acceptance.json",
+    "data/release-history/release-0.2.3-acceptance.json", "data/release-history/review-0.2.3.json",
+    "data/retained-records.json", "data/retained-records-result.json", "data/continuation-experiment.json",
     "data/upstream-implementations.json",
     "examples/public-contact/README.md", "examples/public-contact/run.py",
     "examples/public-contact/simulate.py", "examples/public-contact/verify.py",
@@ -121,6 +123,9 @@ def main():
     px4 = ROOT / "examples/px4-passive"
     names += manifested_files(px4, "SOURCE-MANIFEST.json")
     names += manifested_files(px4 / "evidence", "MANIFEST.json")
+    for example in ("retained-records", "continuation"):
+        names += manifested_files(ROOT / "examples" / example, "SOURCE-MANIFEST.json")
+    names += manifested_files(ROOT / "examples/continuation/evidence", "MANIFEST.json")
     if len(names) != len(set(names)):
         raise ValueError("Duplicate release member")
     files = {}
@@ -134,7 +139,7 @@ def main():
     if any(name not in files for name in VERIFIED_PINS):
         raise ValueError("A pinned source is missing from the archive")
     manifest = {"schema": "research-studio-source@1", "version": version,
-                "scope": "Research reader, documentary ledger and terms, authored public contact experiment, upstream passive execution case, separately attributed independent review and retained evidence",
+                "scope": "Research reader, complete retained-data replay, native inert-physics checkpoint and continuation, documentary ledger and terms, upstream passive execution, in-house reproduction reports and scoped execution evidence",
                 "files": [{"path": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
                           for name, data in sorted(files.items())]}
     files["SOURCE-MANIFEST.json"] = (json.dumps(manifest, indent=2) + "\n").encode()

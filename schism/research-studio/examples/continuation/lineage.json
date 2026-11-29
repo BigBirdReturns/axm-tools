@@ -1,0 +1,20 @@
+{
+  "schema": "schism.inert-continuation-lineage/1",
+  "owner_program": "Cantos world-afterlife v3.3 fine-structure ball test",
+  "included_program": "engine/physics_v33.py",
+  "included_program_sha256": "3116bd212ea0468842b315c82ec22439c79b4d784e4fd1cc44c86740196ecde7",
+  "included_program_bytes": 23412,
+  "source_relationship": "Byte-identical model builder retained by the published Research Studio public-contact example; existing geometric builders and build_model are called unchanged.",
+  "source_license": "Apache-2.0",
+  "dependency_versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "mujoco-core": "4.0.1"
+  },
+  "consumer_interface": [
+    "MuJoCo MjModel.from_xml_path",
+    "MuJoCo mj_resetDataKeyframe",
+    "MuJoCo mj_getState/mj_setState with mjSTATE_INTEGRATION"
+  ],
+  "scope": "Authored inert spheres, native checkpoint, fresh receiving dynamics and uninterrupted numerical reference."
+}

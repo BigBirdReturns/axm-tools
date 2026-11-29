@@ -1,0 +1,22 @@
+{
+  "schema": "schism.application/v1",
+  "id": "inert-continuation",
+  "name": "Inert physics continuation",
+  "version": "0.1.0",
+  "kind": "task",
+  "command": [
+    "{python}",
+    "-B",
+    "task.py"
+  ],
+  "environment": {
+    "WORLD_PHYSICS_PYTHON": "",
+    "WORLD_PHYSICS_DEPS": "",
+    "CONTINUATION_SCENE": "",
+    "CONTINUATION_PLAN": ""
+  },
+  "secret_env": [],
+  "data_schema": "1",
+  "task_timeout": 120,
+  "stop_timeout": 3
+}

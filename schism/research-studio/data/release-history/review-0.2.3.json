@@ -1,0 +1,104 @@
+{
+  "schema": "schism.independent-reproduction-review/1",
+  "id": "independent-review-0.2.2-20261128",
+  "reviewed_on": "2026-11-28",
+  "title": "Independent review reports reproduction on an additional machine",
+  "evidence_class": "independent_reviewer_report",
+  "summary": "A separate reviewer session reports that Research Studio 0.2.2 reproduced from the public download on a Windows recipient and an additional Linux recipient that had not run this experiment before. Both reported 165 of 165 checks and results identical to the published baseline.",
+  "review_source": {
+    "title": "Review of the public Research Studio 0.2.2 release",
+    "bytes": 2084,
+    "sha256": "396079f28595c7ca252516eb5fe25fd2b9f73cf428d71a8961f62913ded128f7",
+    "reviewer_relationship": "The reviewer session produced the original seventeen-vendor ledger; it is separate from the release implementation session.",
+    "source_boundary": "The retained written review was inspected. Its fresh-run output files and process receipts were not supplied by that review or retrieved from its named owner locations."
+  },
+  "release_under_review": {
+    "version": "0.2.2",
+    "source_commit": "69a7522c90eec6c1ca7089cf31d3469e1b514991",
+    "archive_bytes": 389651,
+    "archive_sha256": "8578708e17f83f3516cb6c3d847ba029d076600447d7f5f2d5d4b50d2c653aa2",
+    "identity_basis": "The retained review gives the version, commit prefix, exact archive size and abbreviated checksum; the full identity is the already-published release reference."
+  },
+  "published_result_reference": {
+    "sha256": "3044c204649a825c356517b2c05e71805d01c56fe16523b52e39f133f91cc375",
+    "identity_role": "The published baseline the reviewer reports matching, rather than a recovered copy of either fresh review run.",
+    "url": "https://github.com/BigBirdReturns/axm-tools/blob/69a7522c90eec6c1ca7089cf31d3469e1b514991/schism/research-studio/examples/public-contact/evidence/linux/results.json"
+  },
+  "reported_runs": [
+    {
+      "id": "review-windows-py313",
+      "recipient": "Windows review recipient",
+      "system": "Windows",
+      "python": "3.13.15",
+      "processor_reported": "Intel Core i5-13500T",
+      "package_setup_reported": "Fresh installation of the pinned packages from the public download instructions.",
+      "checks_passed_reported": 165,
+      "checks_total_reported": 165,
+      "result_matches_published_reported": true,
+      "all_four_replays_match_reported": true,
+      "negative_control": {
+        "rejected_reported": true,
+        "failed_checks_reported": 5,
+        "evidence_sources": [
+          "retained_written_review",
+          "user_supplied_review"
+        ]
+      },
+      "raw_execution_receipts": "not_retrieved"
+    },
+    {
+      "id": "review-additional-linux-py314",
+      "recipient": "Additional Linux review recipient",
+      "system": "Linux",
+      "python": "3.14.4",
+      "processor_reported": "Intel Xeon Platinum 8276L",
+      "first_use_for_this_experiment_reported": true,
+      "package_setup_reported": "Fresh installation of the pinned packages from the public download instructions.",
+      "checks_passed_reported": 165,
+      "checks_total_reported": 165,
+      "result_matches_published_reported": true,
+      "negative_control": {
+        "rejected_reported": true,
+        "failed_checks_reported": 5,
+        "rejection_source": "retained_written_review",
+        "failed_check_count_source": "user_supplied_review",
+        "source_boundary": "The retained note states that the changed result was rejected without specifying a count; the supplied review states five checks on both recipients."
+      },
+      "cleanup": {
+        "reported": true,
+        "scope": "The supplied review says the additional Linux recipient staging was removed after the run.",
+        "source": "user_supplied_review"
+      },
+      "raw_execution_receipts": "not_retrieved"
+    }
+  ],
+  "dependencies_reported": {
+    "numpy": "2.3.5",
+    "scipy": "1.18.1",
+    "mujoco-core": "4.0.1"
+  },
+  "documentary_findings_reported": {
+    "licence_sources_reread": [
+      "Anduril Lattice SDK",
+      "Auterion Software and Hosted Services",
+      "Skydio API and ICD terms",
+      "Voyager customer agreement"
+    ],
+    "vendor_records": 17,
+    "current_distinct_citation_urls": 39,
+    "aggregate_counts_changed": false
+  },
+  "correction_reported": {
+    "object": "Superseded Dunedain speaker attribution",
+    "finding": "The original ledger linked the wrong person as the speaker. The current company and participant citations are retained; the superseded personal-profile address should be removed from the public history entry.",
+    "requested_history": "Preserve the correction event and its reason without the misattributed profile address."
+  },
+  "counting": {
+    "reported_reproduction_runs": 2,
+    "additional_machine_reported": 1,
+    "vendor_implementation_executions_added": 0,
+    "new_simulations_run_while_preparing_this_addendum": 0,
+    "relationship": "These reported repetitions exercise the existing nine-initial-record contact case. They do not add a new initial-condition cohort or an executed vendor implementation."
+  },
+  "interpretation": "The reviewer-reported additional recipient strengthens the public-download reproducibility record. The directly inspected 0.2.2 execution receipts and this separately attributed review retain distinct evidence classes."
+}

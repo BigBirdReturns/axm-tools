@@ -1,0 +1,46 @@
+{
+  "acceptance": {
+    "alpha": 0.01,
+    "completion_fraction_min": 0.9,
+    "flight_complete": {
+      "armed_and_offboard_throughout_hold": true,
+      "armed_without_force": true,
+      "hold_position_messages_min": 396,
+      "hold_simulator_seconds": [
+        39.9,
+        40.2
+      ],
+      "takeoff_altitude_reached": true
+    },
+    "limits_of_the_test": "The test treats flights as independent. They are not quite: flights of one release at neighbouring start moments resemble each other, so the p-values overstate the certainty. The verifier therefore also reports, for each start moment, which release drifted further; that count does not rest on independence. It is context, not a pass mark.",
+    "primary": {
+      "claim": "v1.17.0 drifts further than v1.18.0",
+      "metric": "hold_max_drift_m"
+    },
+    "secondary": {
+      "claim": "v1.17.0 wanders more in altitude than v1.18.0",
+      "metric": "alt_sd_m"
+    },
+    "test": "One-sided Mann-Whitney U, normal approximation with tie correction, over completed flights."
+  },
+  "flights_per_release": 36,
+  "metrics": {
+    "alt_sd_m": "Standard deviation of altitude over the position messages of the hold.",
+    "basis": "Every LOCAL_POSITION_NED message PX4 sent during the hold, kept as raw bytes. A zero-velocity command is not a position hold, so some drift is expected; the result is the difference between releases.",
+    "hold_final_drift_m": "Horizontal distance from that point at the last position message of the hold.",
+    "hold_max_drift_m": "Largest horizontal distance from where the vehicle was at the first position message of the hold."
+  },
+  "releases": [
+    {
+      "commit": "d6f12ad1c4f70ad3230afd7d86e971421e02fef4",
+      "role": "previous stable release",
+      "version": "v1.17.0"
+    },
+    {
+      "commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3",
+      "role": "current stable release",
+      "version": "v1.18.0"
+    }
+  ],
+  "scope": "Analysis-only projection of original 2026-11-28 declared measures and completion rules; contains no flight sequence."
+}

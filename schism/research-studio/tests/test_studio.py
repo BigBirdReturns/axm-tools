@@ -95,6 +95,68 @@ class StudioBoundaryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unresolved source reference"):
             studio.validate_catalog(catalog)
 
+
+    def table_fixture(self):
+        document = {"attempted": 7, "completed": 5, "tables": [{
+            "id": "fixture-comparison", "title": "Synthetic grouped observations",
+            "scope": "Two retained fixture groups; no new execution.",
+            "columns": [{"key": "group", "label": "Group"},
+                        {"key": "median", "label": "Median (m)"}],
+            "rows": [{"group": "A", "median": 1.25},
+                     {"group": "B", "median": "Not logged"}],
+            "source_refs": ["record-1"]}]}
+        self.source.write_text(json.dumps(document), encoding="utf-8")
+        self.spec["sources"][0].update(
+            expected_sha256=hashlib.sha256(self.source.read_bytes()).hexdigest())
+        self.spec["sources"][0]["extract"]["tables"] = "/tables"
+        self.spec["catalog"]["campaigns"][0]["derive"]["tables"] = {
+            "source_ref": "record-1", "field": "tables"}
+        return document
+
+    def test_comparison_tables_bind_every_displayed_field(self):
+        document = self.table_fixture()
+        _, catalog = self.collect()
+        self.assertEqual(catalog["campaigns"][0]["tables"], document["tables"])
+        for address, value in (
+            (("title",), "Changed title"), (("scope",), "Changed scope"),
+            (("columns", 1, "label"), "Changed unit"),
+            (("rows", 0, "median"), 99.0),
+            (("source_refs",), ["missing-source"])):
+            changed = copy.deepcopy(catalog)
+            target = changed["campaigns"][0]["tables"][0]
+            for key in address[:-1]:
+                target = target[key]
+            target[address[-1]] = value
+            with self.subTest(address=address), self.assertRaisesRegex(
+                    ValueError, "derived field differs"):
+                studio.validate_catalog(changed)
+        changed = copy.deepcopy(catalog)
+        del changed["campaigns"][0]["derived_from"]["tables"]
+        with self.assertRaisesRegex(ValueError, "source-derived tables binding"):
+            studio.validate_catalog(changed)
+
+    def test_comparison_tables_withhold_changed_and_missing_sources(self):
+        self.table_fixture()
+        self.collect()
+        self.source.write_text('{"changed": true}', encoding="utf-8")
+        result, catalog = self.collect()
+        self.assertEqual(result["unverified"], 1)
+        self.assertIsNone(catalog["campaigns"][0]["tables"])
+        self.assertEqual(catalog["campaigns"][0]["status"], "source-unverified")
+        self.source.unlink()
+        result, catalog = self.collect()
+        self.assertEqual(result["unverified"], 1)
+        self.assertIsNone(catalog["campaigns"][0]["tables"])
+
+    def test_comparison_tables_reject_undeclared_cells_from_a_pinned_source(self):
+        document = self.table_fixture()
+        document["tables"][0]["rows"][0]["undeclared"] = "Hidden interpretation"
+        self.source.write_text(json.dumps(document), encoding="utf-8")
+        self.spec["sources"][0]["expected_sha256"] = hashlib.sha256(
+            self.source.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, "rows must match"):
+            self.collect()
+
     def test_optional_findings_keep_source_bindings_and_withhold_changed_sources(self):
         _, legacy = self.collect()
         self.assertNotIn("findings", legacy)
@@ -445,9 +507,73 @@ class PublicEvidencePresentationTests(unittest.TestCase):
             with self.subTest(url=url), self.assertRaisesRegex(ValueError, "relative files under examples"):
                 public_page.render_implementations(document)
 
-    def test_independent_review_preserves_report_class_and_missing_receipts(self):
+
+    def owned_result(self):
+        return {"schema": "synthetic-owned-result@1", "id": "fixture-continuation",
+                "title": "Fixture <continuation>", "status": "completed",
+                "scope": "Synthetic fixture with explicit native roles.",
+                "metrics": [{"label": "Position error", "value": 0.0, "unit": "m",
+                             "scope": "Fixture receiver versus reference."}],
+                "notes": ["Retained <state>, separate reference."],
+                "commands": {"windows": ["python examples/fixture/run.py --output C:/result"],
+                             "linux": ["python3 examples/fixture/run.py --output /tmp/result"]},
+                "links": [{"label": "Instructions", "path": "examples/fixture/README.md"}],
+                "artifacts": [{"label": "Native state", "path": "examples/fixture/state.json",
+                               "sha256": "a" * 64}],
+                "stages": [{"stage": "Producer", "system": "Linux", "start_s": 0,
+                            "end_s": 0.1, "integration_steps": 100},
+                           {"stage": "Receiver", "system": "Windows", "start_s": 0.1,
+                            "end_s": 3.0, "integration_steps": 2900}],
+                "input_change": {"description": "Changed authored support.",
+                                 "before_m": 0.12, "after_m": 0.18,
+                                 "observed_height_shift_m": 0.06},
+                "tables": [{"title": "Fixture groups", "scope": "Separate historical groups.",
+                            "columns": [{"key": "group", "label": "Group"},
+                                        {"key": "count", "label": "Count"}],
+                            "rows": [{"group": "<A>", "count": 2}]}]}
+
+    def test_owned_workflow_renders_observed_roles_and_escapes_records(self):
+        record = self.owned_result()
+        rendered = public_page.render_owned_record(record, "continuation", "OWNED WORKFLOW",
+                                                    "data/continuation-experiment.json")
+        self.assertIn("Fixture &lt;continuation&gt;", rendered)
+        self.assertIn("&lt;A&gt;", rendered)
+        self.assertIn("Retained &lt;state&gt;", rendered)
+        self.assertIn("2900", rendered)
+        self.assertIn('href="examples/fixture/state.json"', rendered)
+        self.assertIn("a" * 64, rendered)
+        self.assertIn('role="region"', rendered)
+        self.assertIn('scope="row"', rendered)
+        self.assertIn('tabindex="0"', rendered)
+        self.assertEqual(public_page.render_owned_record(None, "continuation", "X", "data/x.json"), "")
+
+    def test_owned_workflow_rejects_unsafe_public_artifact_links(self):
+        for unsafe in ("https://example.invalid/state.json", "//example.invalid/state.json",
+                       "examples/../private.json", "data/%2e%2e/private.json",
+                       "examples/fixture\\state.json", "javascript:alert(1)",
+                       "data/state.json?path=/private"):
+            record = self.owned_result()
+            record["artifacts"][0]["path"] = unsafe
+            with self.subTest(path=unsafe), self.assertRaisesRegex(ValueError, "safe relative"):
+                public_page.render_owned_record(record, "continuation", "X", "data/x.json")
+
+    def test_owned_workflow_rejects_unobserved_or_incomplete_records(self):
+        record = self.owned_result()
+        record["status"] = "running"
+        with self.assertRaisesRegex(ValueError, "terminal observed"):
+            public_page.render_owned_record(record, "continuation", "X", "data/x.json")
+        record = self.owned_result()
+        record["stages"][0]["integration_steps"] = -1
+        with self.assertRaisesRegex(ValueError, "nonnegative"):
+            public_page.render_owned_record(record, "continuation", "X", "data/x.json")
+        record = self.owned_result()
+        record["tables"][0]["rows"][0]["unshown"] = 99
+        with self.assertRaisesRegex(ValueError, "match columns"):
+            public_page.render_owned_record(record, "continuation", "X", "data/x.json")
+
+    def test_in_house_review_preserves_report_class_and_missing_receipts(self):
         self.assertEqual(public_page.render_independent_review(None), "")
-        review = {"schema": "schism.independent-reproduction-review/1", "evidence_class": "independent_reviewer_report",
+        review = {"schema": "schism.reproduction-review/1", "evidence_class": "in_house_reviewer_report",
                   "summary": "Synthetic reviewer report.", "review_source": {"source_boundary": "Fresh-run receipts were not retrieved."},
                   "reported_runs": [{"recipient": "Fixture recipient", "system": "Test OS", "python": "test",
                                      "checks_passed_reported": 2, "checks_total_reported": 2,
@@ -455,7 +581,8 @@ class PublicEvidencePresentationTests(unittest.TestCase):
                                      "negative_control": {"rejected_reported": True, "failed_checks_reported": 1}}]}
         rendered = public_page.render_independent_review(review)
         self.assertIn('id="independent-review"', rendered)
-        self.assertIn("INDEPENDENT REVIEWER REPORT", rendered)
+        self.assertIn("IN-HOUSE REVIEWER REPORT", rendered)
+        self.assertNotIn("INDEPENDENT REVIEWER REPORT", rendered)
         self.assertIn("Fresh-run receipts were not retrieved.", rendered)
         self.assertIn("Reported identical", rendered)
         review["evidence_class"] = "execution_record"

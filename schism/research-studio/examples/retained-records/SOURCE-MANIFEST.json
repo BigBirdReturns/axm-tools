@@ -1,0 +1,826 @@
+{
+  "files": [
+    {
+      "bytes": 10432,
+      "path": "LICENSE",
+      "sha256": "08538eb3354ff9d284c7d98952f6eec8309c8eacad853cfe5c9a9a5cbb9d8c8d"
+    },
+    {
+      "bytes": 1985,
+      "path": "NOTICE.md",
+      "sha256": "6ef37566df5d811451f4cde54390b6d25bf1466f2cbaeabec2281d1a09c81a8b"
+    },
+    {
+      "bytes": 6674,
+      "path": "README.md",
+      "sha256": "61ac085cb489c3606ab5a62cd7c6d715ddfa133ef8ee87cacffecc137f927759"
+    },
+    {
+      "bytes": 3264,
+      "path": "SOURCE-PROVENANCE.json",
+      "sha256": "9354bd88a7d2d1d1b6789ace682843d4f28d9d82eb42fb6c1db25dad38205c80"
+    },
+    {
+      "bytes": 1661,
+      "path": "inputs/alignment/alignment-table.json",
+      "sha256": "1f8315fcb113e5ecbf5e818ba86ef7bcf30a189f0f1539ec898ff1cf0a531690"
+    },
+    {
+      "bytes": 2071,
+      "path": "inputs/hold/analysis-plan.json",
+      "sha256": "54c0dfb92f06eabe66a982e38572d873eaf9c6f5bbc44d66e873de8024fe28ed"
+    },
+    {
+      "bytes": 141641,
+      "path": "inputs/hold/flight-metadata.json",
+      "sha256": "b651816b70f54ff7afe93fc2bde457621854ec56fee3fab1516a228e72a4c948"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/01/hold.mavlink",
+      "sha256": "121440d45536680c5d346d284fd739d45fa3a7ff0875a798a2bf80747fb76025"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/02/hold.mavlink",
+      "sha256": "b5cb50f6f2d13930b1e3b1e4deaeb9a007027da0bb7d0633c4a05805d63ee2ed"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/03/hold.mavlink",
+      "sha256": "9e66a4ddeb29223da6f2025b500526e20a72fd66166b89c57b7220708b315e26"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/04/hold.mavlink",
+      "sha256": "68c8a3e712796bc0f83e469af62f410ce3638184d02c723cdeb961b40569a754"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/05/hold.mavlink",
+      "sha256": "f2e3ce57922dd805cda878edc3cc68fa49909073958d66c6aa3a80b5783295d0"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/06/hold.mavlink",
+      "sha256": "97114c669872be7c361b1bdece9be1be71814cac9e691859619adadfda688967"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/07/hold.mavlink",
+      "sha256": "61efd13a8d3de5c213340b79f980b228ccfd4b5e11c9b2130d416bfa44853d25"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/08/hold.mavlink",
+      "sha256": "541b12320e2df0497c6efc7a0983b45fba17da6aa7e99f9c0e229f05dc527026"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/09/hold.mavlink",
+      "sha256": "2dde329095f6e65068a77ac0f8437a710fb3122626e4e44214184dbcdf944dba"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/10/hold.mavlink",
+      "sha256": "91f3047eec98cf405d36aa08651239b5c04d84b5f9279f0b5d539e8e31bf784f"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/11/hold.mavlink",
+      "sha256": "05e072a22f61ee6e98fae634bc0238ae3a23bb3a79ad78e3590980f84ca52a0d"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/12/hold.mavlink",
+      "sha256": "9c6a1eaea27da092c2e43b8e22a9a1be92a608cba6f30e968131c26eca7ec470"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/13/hold.mavlink",
+      "sha256": "1124162cda97210bd3289f626ea266525fb6205358147121177ffbf348db992f"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/14/hold.mavlink",
+      "sha256": "b990981861eb435f2139abfb066ed709d913a28d560c362a4148c0faf7fbd4fd"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/15/hold.mavlink",
+      "sha256": "da5b8fa17a11a2e4c7ac84bb2b4102d5d573a2e26c41a0999a2624a0c2a579a4"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/16/hold.mavlink",
+      "sha256": "cd82ecf083fbcfe5b7d9b54639accc690b84de36ea736aadeff6923e1694f42c"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/17/hold.mavlink",
+      "sha256": "a82882c153d9611d40a29fef6de1f9393858599a8841bf69737cbd03d6be6014"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/18/hold.mavlink",
+      "sha256": "cac034cb899f13a86bd93796a2e2819493ef091d1391ad030aa8776a8a104f3c"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/19/hold.mavlink",
+      "sha256": "429a55e00178ebed668112ebf4c727c9b918ec4990e600544eefa888f83a5c3b"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/20/hold.mavlink",
+      "sha256": "4a9168372c6e1438199c8a08e34747130e092e5746944a186bd2944cde886a2e"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/21/hold.mavlink",
+      "sha256": "5326d519e0c650c2ac8a14528a938202dd9ff46a701d9cfdf7e33dc017d85410"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/22/hold.mavlink",
+      "sha256": "6766371071f9ba14e74fa8d4dc576f59a4de52a483adf03639b38027550778a2"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/23/hold.mavlink",
+      "sha256": "b5c4e1cbed9dfecdb6db81c2cbdf54db0145b12928f406b28f4014a53c57fd1d"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/24/hold.mavlink",
+      "sha256": "5f61a72c17ec1328a028a13a4f35718a665cc5727bad3ddc2999d3245448fb24"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/25/hold.mavlink",
+      "sha256": "db2dbbdc2eb3c9c36fd747580c33231158215961747975db2bbf4391a799b838"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/26/hold.mavlink",
+      "sha256": "329766806caaacf6bb4cf7c07a469a4297a2a295c019b19e67c73a6a00083e78"
+    },
+    {
+      "bytes": 16901,
+      "path": "inputs/hold/machine-a/v1.17.0/27/hold.mavlink",
+      "sha256": "f1974a391c9c7099f418abc97f53d65a19e1b11303a50d16619ee5a9380950eb"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/28/hold.mavlink",
+      "sha256": "505fb20cee0e4b1c1f3804738b351b506314994daa38e9c27754c5c90715c254"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/29/hold.mavlink",
+      "sha256": "72029349e532898b94000e28be2867a12fc900f2f2d4db0ef95d7ca8a16c47c4"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/30/hold.mavlink",
+      "sha256": "741c3743b19d104ce4684973d258305aa7a7991d7fa47faf2fb46e75a140cc99"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/31/hold.mavlink",
+      "sha256": "dbc0f1e8df36efd2fff60e4d06ce1e907d5c78f01cfa11aa69f6ab44a05ca3e9"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/32/hold.mavlink",
+      "sha256": "156973f5514a2ae6e2c0183c3db523467b6baa2ddafd404dee6bd2f06dfda50e"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/33/hold.mavlink",
+      "sha256": "cfd0b69d9059bfa42c0d40012a14091b869f6b09ddba2d685eed2391a6a07447"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/34/hold.mavlink",
+      "sha256": "8f7d1dff0c864229fedd2f18fbbb7a68c625d3e470fb7a3e67dc5d87201ba8ad"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/35/hold.mavlink",
+      "sha256": "f5625466be5b4ac6e6f745475dc8a766c01a37ba8911bb67f259ec6736b4037c"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.17.0/36/hold.mavlink",
+      "sha256": "443bca2f873161ce4987b961c3aa603fb484834b79fd91849d046fae394d4d61"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/01/hold.mavlink",
+      "sha256": "9a7abb649998a29c9cca8680268c2429bae989c537eb978576e56cd070040f42"
+    },
+    {
+      "bytes": 16920,
+      "path": "inputs/hold/machine-a/v1.18.0/02/hold.mavlink",
+      "sha256": "98ef901280e82b1ba6c66d908bfd063c86fe9a7ea1790b6688d3121384ec990a"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/03/hold.mavlink",
+      "sha256": "de41874d4534f7f7a1d25ea049027690ea16767cf337fefc9c17686f2c9fc58b"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/04/hold.mavlink",
+      "sha256": "d1d06350556a8df96c246fef0a9b2e869bc18fd11b55819bc5ca81c949770cf0"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/05/hold.mavlink",
+      "sha256": "ed5895da6c9cb171f619a02e770843abe1164370035fb12b674ae63a69cadf4a"
+    },
+    {
+      "bytes": 16901,
+      "path": "inputs/hold/machine-a/v1.18.0/06/hold.mavlink",
+      "sha256": "558d9596c3deee7b01f22eea978723246c78de150e5fd7080c2dd63f30dd75b6"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/07/hold.mavlink",
+      "sha256": "59ceff98d4622ea8236f92f854cd003171c84133c9b18a4081a4ed047449336b"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/08/hold.mavlink",
+      "sha256": "a9c0f63eea674c153aa2163a7338bb404a9882c7c12ad43172334659847de873"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/09/hold.mavlink",
+      "sha256": "b241ec2f7fdf5ce03ffd4dd633666d976717f1a78cbf9dd8b6c6ad8ba5f9a555"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/10/hold.mavlink",
+      "sha256": "b500fcf8843137326e964523010b3e47de7121be8299d5cad0a8f8e30f00de72"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/11/hold.mavlink",
+      "sha256": "ab496c05da52a65ef99f6602ebcb4b415902f48c96c6cda35ce3b446a03bac3b"
+    },
+    {
+      "bytes": 16901,
+      "path": "inputs/hold/machine-a/v1.18.0/12/hold.mavlink",
+      "sha256": "561bafb1084e8f68c12631239b6d66a18ead5ecc5dc2624ab9e61aa9750d2df1"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/13/hold.mavlink",
+      "sha256": "d841d139f15354db8b5beef2c34ada00c9303e3306ab5347635784acb233b8f9"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/14/hold.mavlink",
+      "sha256": "3e9fd26674fb2479e12141173bc40138cf85ef5723a1471d8fa688364f4ce00f"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/15/hold.mavlink",
+      "sha256": "d4c812cc617daefd40352373c97ac7764d5911770710e15a3c0d2ecc1eb23e72"
+    },
+    {
+      "bytes": 16901,
+      "path": "inputs/hold/machine-a/v1.18.0/16/hold.mavlink",
+      "sha256": "3a7644f9ade405eafcb14a1f7069e43e723db82c180218fa2efb404ada2534ed"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/17/hold.mavlink",
+      "sha256": "e24b34e69ff602127f3fb4190139ed14f8e684d46b1b8b467828cdc9a37db1c6"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/18/hold.mavlink",
+      "sha256": "e83e05044807f92be9f0aa7e1b19ddf379bd87ce949465f789a3a7c258ca3be7"
+    },
+    {
+      "bytes": 16901,
+      "path": "inputs/hold/machine-a/v1.18.0/19/hold.mavlink",
+      "sha256": "f480fdc87c7132404c9bb23e9b58a15b822c4e006ac155db7ac3a8b3d5061067"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/20/hold.mavlink",
+      "sha256": "f96921f121a13176a96584b438de649ac9abcaf5de3a544c23fed43760b7a6e0"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/21/hold.mavlink",
+      "sha256": "9cb6be76497fa5f0aa6ac80ea019ce3b87e454d1ab4b485edd44854d6be6090b"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/22/hold.mavlink",
+      "sha256": "1570ef776dc68168e49182e5bf56e26d569efb3515e68855caa9eab4b0caab46"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/23/hold.mavlink",
+      "sha256": "528841b7c02c45482d5a24e5a3ffce92a4355e4fd7af32c375585aa65c095df9"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/24/hold.mavlink",
+      "sha256": "cf19c175606d00c190d3c107a721771fa4552eda6160bf5f1832ebcc9b7ba152"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/25/hold.mavlink",
+      "sha256": "cbc97685432b414618f58cafc4f530c27b5876ae76ec46bcd438f6d240444c66"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/26/hold.mavlink",
+      "sha256": "6c4b8e89ab6103c288827d5cc1b73d95d7af122babafe1d3d9d97dcd3e1fa4cb"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/27/hold.mavlink",
+      "sha256": "ab6fd213834792d6dae330df6715b4639abb722725317cb6df0ccbf2fd69af32"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/28/hold.mavlink",
+      "sha256": "452729fc0f04d02821e3620b5f0c25245273d52cf5ae4067c124e03a5eae81e4"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/29/hold.mavlink",
+      "sha256": "71150946bcae22e3c4805e97fad40621f00d8a44dac676f29562c93d54d50ecf"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/30/hold.mavlink",
+      "sha256": "03d06d5f8706e27fec61df4bc200684662764d2c1bf23c2409115ba55e441ad3"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/31/hold.mavlink",
+      "sha256": "eabe6150283485ce12d36e2a4f98321bc6b91283ba9b637ba0e56ec73f87d269"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/32/hold.mavlink",
+      "sha256": "7a2829d4d02bfdf6585f12e474428a52e370f096e04c5fbdae8bed7a0cdd867e"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/33/hold.mavlink",
+      "sha256": "e56a2339ec1dff419901a7735010ac5060bb730b2a7aef3f93b4b61a658f250f"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/34/hold.mavlink",
+      "sha256": "b599d118b3cec01c36ee2ae9c4b37406c41bf1617f2401a14c991aac0535c7e2"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/35/hold.mavlink",
+      "sha256": "ed9cdc1857150e7d833f9704abdd297db86551b0f40f009fb8c8db343f7ddc95"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-a/v1.18.0/36/hold.mavlink",
+      "sha256": "126ac5f996f29bf08423f5cbd35df21163b276fa1b778dae58e79ad92bc72a4d"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/01/hold.mavlink",
+      "sha256": "8111fd274d791ffd04ffb8e83c7fe97dd2b33582fa803dc2ccd9aa79ab8cea93"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/02/hold.mavlink",
+      "sha256": "1a31177890582d86460a3002dabe7ff7e58f907f4617087a0c78ff477dc60399"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/03/hold.mavlink",
+      "sha256": "ad40eb1d761d338553f19cec839dec8f0fd5e999683778869e5bf132259f488d"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/04/hold.mavlink",
+      "sha256": "0f38018bf9fe7922355c6a76933ed0672c5fc67b04f77065db2f4e23b4d995c2"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/05/hold.mavlink",
+      "sha256": "30fa15f172e20ec23a629cd5ee3f859582a39aed942f7d23f2a3c32bbd6861b0"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/06/hold.mavlink",
+      "sha256": "d9f771a132ae9fac010df9214a1c7bb1f624221545119c8ef825bbdb8155ff45"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/07/hold.mavlink",
+      "sha256": "120f2c4ebde81e208d67bbfdaf7951575778a88e774e1bc535eb53ebf20ffe87"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/08/hold.mavlink",
+      "sha256": "fd8ab715c41b2f664e057a93d79a9648c6ed7e20a92eebd382d5a6fe53bad2a9"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/09/hold.mavlink",
+      "sha256": "6482d5757b8838e70470273d9315e137bbc5320767c26c42fb7960e91c6dd4fc"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/10/hold.mavlink",
+      "sha256": "9713737731566496fe676247271e6b5780fe84dbdd7ddabd0b1cf35a6fe7e6ea"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/11/hold.mavlink",
+      "sha256": "b2eddcb76dd93475607d2f88f6133d390cc1015091441a7951dd00766726ade3"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/12/hold.mavlink",
+      "sha256": "6deabda384297ee28a673e26a1afcbbaf7eef690a69a7d7a739ef1ca2523675e"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/13/hold.mavlink",
+      "sha256": "6aa6517ccafad434fd87fe550b563d660ac035a087cf0eec9e1d77a25b659eb4"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/14/hold.mavlink",
+      "sha256": "701084f9d016e7aa75563d86c553d15e4fc68dd122918384582f0317e7c9131b"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/15/hold.mavlink",
+      "sha256": "433dcdd9a006997945695605981ed0b7d9705db7310e0ce88bd95e209d9bbe2a"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/16/hold.mavlink",
+      "sha256": "eaf1b1e7e25360084cd3cd6830050a8fd5afdd5f0d174a7286544a5b4550c324"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/17/hold.mavlink",
+      "sha256": "506715dbcc6263081b47b0534b6d34c939083263da46d0210568416e264bd9a4"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/18/hold.mavlink",
+      "sha256": "9a64a3a7e3a3e4dc502c772fc07fc8bb098b1abfbbdb16745e61dd1363a623a0"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/19/hold.mavlink",
+      "sha256": "3425005cd486b3423c294ab7f998b2388b28df1bc8ac3e252f39ac9c5f74094e"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/20/hold.mavlink",
+      "sha256": "68cc9b99f45a4599557ec9c3e2739a433d0fd78722b656a0e6134e50f153c212"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/21/hold.mavlink",
+      "sha256": "924f9e174bafe5a2e45f50dc7d344e3c23ca7a1fb7eefae37ffcb68e5246537f"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/22/hold.mavlink",
+      "sha256": "58541b1a48848a31d3ded89e320d5da3c8a926b8cfc94852dcc5b2468d8a7b26"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/23/hold.mavlink",
+      "sha256": "c3bc081f26a0209184ff6d589b2201d169f893fd41560f8edbbfa25f446114c7"
+    },
+    {
+      "bytes": 16901,
+      "path": "inputs/hold/machine-b/v1.17.0/24/hold.mavlink",
+      "sha256": "278166188e7484d28ebc78feb7af7a8189488b5f7ad2d7c00cae7e7142da5447"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/25/hold.mavlink",
+      "sha256": "0723b12a7781a24239495be3f04e05f669e954a92c727f75a0c4094641497641"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/26/hold.mavlink",
+      "sha256": "c9d0f3a68e3208cfe001211ee723e835ca28eedc3279acb04ce3ebb8dbc51a46"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/27/hold.mavlink",
+      "sha256": "08aa29e6bba930db05cf4a4c2f58f8064060dc65260f0203d7b743cd02096f81"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/28/hold.mavlink",
+      "sha256": "00c7faf6af76372ad3c112b2a49e1ef8ec4d2c37aeca3e8b3388e4df37a6f9f7"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/29/hold.mavlink",
+      "sha256": "7024cd8057935bf605518545739163ab89bed5c4d344e0c18756311d807aae08"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/30/hold.mavlink",
+      "sha256": "6c7a8c3c4d94f2fdab072cc184849d8c24776caf6d0f2045deef037f8cdbfd13"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/31/hold.mavlink",
+      "sha256": "2dd27a5f51ed953e3e2ce3f97b8168a0e6a25ceec7616e7ebb9a5c67525a0233"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/32/hold.mavlink",
+      "sha256": "bdb9a2f69d9709ded5fc50e6b2c3df4104c27d551d6582b316ee026f3faed9b5"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/33/hold.mavlink",
+      "sha256": "d7490df386425f4c64bcceff19a1671ffd6b9dd31b8d532749fab29caecacb91"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/34/hold.mavlink",
+      "sha256": "26de2b55cb408a6b1e1a94bf5ef6a19dbadfb0172744225274753a272925535e"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/35/hold.mavlink",
+      "sha256": "9513645f112b2bee4496da95716f7737be7e5cbc078c80545a5f8b9678cc9144"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.17.0/36/hold.mavlink",
+      "sha256": "1997d2549c59e60e24969f2895b0e88e28165313150fd590d2e9123f31bead90"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/01/hold.mavlink",
+      "sha256": "c85a1c85e2a140e207b32b191a801e3eb553a41e296df62f5d3d7ecc36f5a3ee"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/02/hold.mavlink",
+      "sha256": "447c00e1e9f9d3cc33869de6d5f6c11b53b5d6764acb33c4ca5db7ba85f341ea"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/03/hold.mavlink",
+      "sha256": "cee1d5e407f94c48e5f621a4fc36000476fd89c812b10b0bcb0ae25e929b60fc"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/04/hold.mavlink",
+      "sha256": "7a327accd8e250e92fa298d009886dc994f0cfe627f42f097ec41b12bbd171f2"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/05/hold.mavlink",
+      "sha256": "7b003c2c0725a80027a80e74209b15cf0baec7dd22f1199407e969c8867d2682"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/06/hold.mavlink",
+      "sha256": "f6f2f5395e0d601a728e2e5621d11ac41edff336e0d72409d26766bee8a2766b"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/07/hold.mavlink",
+      "sha256": "39a088abfc64c059178b0dbf12f28318d7491961ceef5b327e6c17af309b84e8"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/08/hold.mavlink",
+      "sha256": "950e0caa8418aba2a5b5c0286512bbdd8f35e2f3590f3e84aac7270aa0863e12"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/09/hold.mavlink",
+      "sha256": "e1f2efc655baaa36e17eb1dd0f9b9de7976251d893bae8b596e2948e86b35de4"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/10/hold.mavlink",
+      "sha256": "75372baae07a3b8fcf278a73d1d258704918d717e1494a9f6d4ab343fea79382"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/11/hold.mavlink",
+      "sha256": "b68794169cffa35c2fd9fd01d4ca4ff087db5dec0245e324e91f06f56c63cad8"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/12/hold.mavlink",
+      "sha256": "9beed371f5bbc5f440272870494fd6f8e573f074772a92b7ce7018cb5632a72e"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/13/hold.mavlink",
+      "sha256": "2f2af2e112cd4871d7643a5e8f48f5a1df13af703b3e89fd5450a3932a2059d2"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/14/hold.mavlink",
+      "sha256": "4a3cc8ffc4d0ccafaa42b7e83918170245ba62e2b12ccc74d05b47c8a77005e2"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/15/hold.mavlink",
+      "sha256": "68861a951001cd9baab38207678e561252fa6e00a58a7b9dc96ddc61a2087eea"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/16/hold.mavlink",
+      "sha256": "2f780798b27495e80a586dd4a8f07c6806539d359919d028148a939b8d664626"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/17/hold.mavlink",
+      "sha256": "a4a5e3b7ee894d2e0c80ae79b62a5bacf396f41aaf154a4d6ce9d3100a50ed82"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/18/hold.mavlink",
+      "sha256": "59a965522adbc92668a56a03f0a8515aa04b31f140fee2c9d8b1510901110d24"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/19/hold.mavlink",
+      "sha256": "928178e3bde8ba85d1698f31379eac9207edb2871abbffeadabf106486163db4"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/20/hold.mavlink",
+      "sha256": "50375258cee8423dbd61dbfa0e85327083bf75807b6a5bc981becf86f8c93aff"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/21/hold.mavlink",
+      "sha256": "bdbb18713b2117f1f32a86d84387ce3c6650a6e8383bcb755c425c205f15f57d"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/22/hold.mavlink",
+      "sha256": "b8227525bb24637271df32f7e880715120d2c8dc6ce8b0f7dfb2b0888bbab738"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/23/hold.mavlink",
+      "sha256": "4339d0cd392bb3331363b3287111a0d4d95dfa1b2c8722591dc85da7af4c145f"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/24/hold.mavlink",
+      "sha256": "4702a6f2e0143fe19df71d039c07349f18f17137f36cad6a860bcd2b5ef2e9ec"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/25/hold.mavlink",
+      "sha256": "8ce78a9c5a04233d81cf25f75ccd814557e33011d4e04b29af9ad896b2125df8"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/26/hold.mavlink",
+      "sha256": "7cd67b3dbe30b7ae619928c68146e866be22daa47f0c8204cea2fc062ceeba8c"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/27/hold.mavlink",
+      "sha256": "6a072628c4df44ce747718c6b10bdbc8e13a197c598b8817ee6e285025568d57"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/28/hold.mavlink",
+      "sha256": "574aaaa350815c8d87ce5a3c11529f445a2efcd5d43bb1f4eff1c1649296ce9b"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/29/hold.mavlink",
+      "sha256": "3b39b65dd5d71fbcaf1f89f15f70cff2f6c90037d446c1a728f2e197531dc667"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/30/hold.mavlink",
+      "sha256": "8da9a922e434df6f586f51059e444beb12f0a2b1a9fb083a17f26e1f07852c85"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/31/hold.mavlink",
+      "sha256": "e0f33963824de441e7322fcc415f2d152367bc11680bd243e13f603f1c88e988"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/32/hold.mavlink",
+      "sha256": "c2459ff20ce370974b86ec2b55907373b0ecb64d2c3d9c84c1a5c874c261c8b1"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/33/hold.mavlink",
+      "sha256": "1095c4d8805692079d2efb15209def462f6a1e78a723bcd29b08b0e9dd424f4a"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/34/hold.mavlink",
+      "sha256": "035bc4d2a398874979171726464b3db2addd66b77301de9423670e96ae45c314"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/35/hold.mavlink",
+      "sha256": "1ff01abf10714841407eddf90015fb44bbcd6ea99e9d164751bcb210e1f6ea38"
+    },
+    {
+      "bytes": 16880,
+      "path": "inputs/hold/machine-b/v1.18.0/36/hold.mavlink",
+      "sha256": "4e2ff1df58d182921cb11a8022e6526e056c874ac86c7771b879c51acfebac3d"
+    },
+    {
+      "bytes": 29085,
+      "path": "inputs/hold/reference-machine-a.json",
+      "sha256": "5265621a991094b5924447b16fa33470d86ebf0f63933f91c97e56f2fb446ee5"
+    },
+    {
+      "bytes": 29062,
+      "path": "inputs/hold/reference-machine-b.json",
+      "sha256": "16161a0e5cf9fd31af502263032f7527baec0f9c23cf11e498ac84e8d0a70223"
+    },
+    {
+      "bytes": 572,
+      "path": "inputs/school/historical-curriculum.json",
+      "sha256": "ad42c1fb34926d535439d71c7458e408c27ca248020edccacd0a9c0d2ec1c7d9"
+    },
+    {
+      "bytes": 1416,
+      "path": "inputs/school/provenance.json",
+      "sha256": "c7b104386cad8434423850c965abacfa9483246c1d1175d619f868e1a85b5cab"
+    },
+    {
+      "bytes": 172,
+      "path": "inputs/school/scenario.json",
+      "sha256": "a9cc53a9cbfc98ae5a458760a85a9d821c8c169f5a59826c39b8ad5be1d686b1"
+    },
+    {
+      "bytes": 715,
+      "path": "inputs/school/summary.json",
+      "sha256": "c8e72d78c3876a01b588a66ff4dfc9663726d54936af9187a16c5166173de1a6"
+    },
+    {
+      "bytes": 841647,
+      "path": "inputs/school/timeline.jsonl",
+      "sha256": "09bc3abfdcf6f550c7acff330b99cf0d4c8325e43b75280f9c748462bf383a1d"
+    },
+    {
+      "bytes": 1527,
+      "path": "licenses/PX4-v1.17.0-BSD-3-Clause.txt",
+      "sha256": "4f486239f62804b2190ff52b3005f087cf1033342012152e6383bdad6b891cc4"
+    },
+    {
+      "bytes": 1527,
+      "path": "licenses/PX4-v1.18.0-BSD-3-Clause.txt",
+      "sha256": "0e31cba0e521c572e59a350286c6d1272abff7a7b6ebecb0e7d9eee6547a2106"
+    },
+    {
+      "bytes": 938,
+      "path": "manifest.py",
+      "sha256": "e938fb417a067d3db959988e36d15ae23d52bef1453ca0df6c79af5176e2e796"
+    },
+    {
+      "bytes": 16615,
+      "path": "run.py",
+      "sha256": "2de9a1b58cb6727f6d97ff9d742ef7a3e4727b507e4105930c9a759563d3b311"
+    },
+    {
+      "bytes": 10603,
+      "path": "school_codec.py",
+      "sha256": "d32bf0f3c22bc9179a813a83f11378129df27798848f1f2783f1fd31746fdb56"
+    },
+    {
+      "bytes": 9435,
+      "path": "telemetry.py",
+      "sha256": "17aaa26e1767fdde82de2b570137d6ccc672db51a7c82b509595e8f9393f0c46"
+    }
+  ],
+  "schema": "retained-records-distribution-manifest@1",
+  "scope": "Complete source and input inventory for this public recorded-data replay implementation."
+}

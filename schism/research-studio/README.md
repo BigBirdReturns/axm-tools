@@ -1,20 +1,54 @@
 # Research Studio
 
-Research Studio is a local, read-only projection of retained research. It binds file identities and selected JSON values to their exact source bytes, preserves original owners and evidence classes, and exposes a browser for history, recorded campaigns, research dependencies and implementation access. It can play already recorded object positions. It does not launch simulations or imported software.
+Run experiments locally, keep their inputs and results, and carry usable simulation state to another operator. Research Studio 0.3.0 ships complete runnable examples, source-bound result inspection and the existing SCHISM application handover interface.
 
-The application uses Python 3.11 or newer and the standard library. Its static browser files use no external dependencies. `research-index@1` describes this review projection; existing project ledgers remain authoritative. The optional public contact experiment has a separately declared scientific runtime and executes only through its explicit command. The optional upstream PX4 case uses a public container build recipe and a finite passive observation invocation; each example owns its prerequisites and execution evidence.
+The included physics example exports a native MuJoCo model and complete integration state while inert objects are moving. A receiving process loads that artifact and computes subsequent motion through contact. The recorded-data example ships every required source and input for rechecking one nominal episode and 144 original PX4 telemetry captures. The browser remains a local, read-only view of retained records; each computational action requires its explicit command.
 
-## Run the public release
+## Run the complete recorded-data example
 
-The source archive includes a complete documentary sample with seventeen vendor records, four scoped terms readings and their public sources:
+Python 3.11 or newer and the standard library suffice. From the extracted archive:
+
+```sh
+python examples/retained-records/run.py --output retained-replay
+```
+
+The program verifies its complete source/input manifest, the original nominal trace and all 144 received telemetry captures. It writes analytical results, recorded trajectories and a compatible historical curriculum record into a fresh directory. Its modified public codec has its own identity; historical native School admission retains its separate scope. The included GPS alignment table describes a later 92-flight diagnostic study and remains separate from the original 144 captures. See [the complete example](examples/retained-records/README.md) and [its source manifest](examples/retained-records/SOURCE-MANIFEST.json).
+
+## Compute and continue a new experiment
+
+Python 3.12 or newer and the pinned scientific runtime are required. On Linux:
+
+```sh
+python3 -m venv physics-env
+physics-env/bin/python -m pip install --only-binary=:all: -r examples/continuation/requirements.txt
+physics-env/bin/python examples/continuation/run.py --output continuation-run
+```
+
+On Windows:
+
+```powershell
+python -m venv physics-env
+physics-env\Scripts\python -m pip install --only-binary=:all: -r examples/continuation/requirements.txt
+physics-env\Scripts\python examples/continuation/run.py --output continuation-run
+```
+
+The runner computes a moving checkpoint, starts a separate receiving process from that state, computes an uninterrupted reference and compares the observations. Its output includes a native MJCF model, the complete supported integration vector, exact configuration bytes, trajectories and verification.
+
+Copy `examples/continuation/scene.json` to `my-scene.json`, edit a support height or an inert sphere's declared size or starting position, and pass `--scene my-scene.json`. Inputs receive their own identities without changing the published program. The [continuation README](examples/continuation/README.md) gives the separate produce/consume commands and the supported scene domain.
+
+The same example contains a SCHISM task manifest. Its first explicit invocation writes the moving checkpoint. A stopped-application backup carries its code and data to a recipient, which configures its local scientific interpreter and authorizes execution. The next explicit invocation computes the remaining dynamics. Completed data is terminal: another invocation verifies its output manifest and reports the existing result. The [SCHISM runtime and operator guide](https://bigbirdreturns.github.io/axm-tools/schism/) provide the separately installed application controller.
+
+## Inspect the public records
 
 ```sh
 python examples/documentary/run.py
 ```
 
-The loopback reader opens at `http://127.0.0.1:8374/`. Select **Vendor access** to inspect the finding, the named records and the terms. Use `--check-only` to validate the included bytes without starting a server.
+The loopback reader opens at `http://127.0.0.1:8374/`. Select **Vendor access** for the documentary findings and scoped terms. Use `--check-only` to validate the included documentary bytes without starting a server. The public release page also shows the fresh continuation, complete replay and five-row GPS alignment table, each with its own source and scope.
 
-`examples/public-contact/` contains a separately runnable experiment: nine inert-sphere releases, two authored support geometries and two timesteps. It reuses the byte-identical retained Cantos model builder, includes every input and an independent analytic verifier, and records both accepted outcomes and a deliberate changed-output rejection. Its README supplies Windows and Linux environment setup and exact commands. The public page plays retained positions from that case; running the example computes new dynamics locally. The original reconstructed-room case remains separately identified in `examples/room-reproduction/`.
+The reader requires Python 3.11 or newer and the standard library. Its static browser files use no external dependencies. `research-index@1` describes its review projection; original project ledgers remain authoritative. Optional comparison tables bind their title, scope, columns and rows to declared source bytes and withhold values when those bindings fail.
+
+The earlier [public contact experiment](examples/public-contact/README.md), original room-reproduction adapter and passive upstream PX4 example retain their own identities and prerequisites. The continuation example reuses the same unchanged Cantos model builder and isolated scientific-runtime family. No supplied example represents a vendor-product execution.
 
 ## Collect and verify
 
@@ -36,7 +70,7 @@ File identity checks establish which source was inspected. Historical claims and
 
 The optional `implementations` catalog collection presents each observed execution separately from the vendor cohort. An executed record requires a verified `execution_record` source with matching implementation, version, source commit, binary digest and invocation identity, a matching accepted verifier disposition, and source-derived scope and observations. The reader displays the recorded result and source links; it never invokes the software. A source-only record retains its own state. These fields establish the particular observed execution, with capability claims bounded by the actual case.
 
-`data/independent-review.json` retains the separately attributed written review of the 0.2.2 contact experiment, including the reported repetition on an additional recipient. Directly inspected execution receipts and the independent reviewer report retain distinct evidence classes. `data/px4-license-reading.json` identifies the exact upstream BSD-3-Clause licence and its component boundary.
+`data/independent-review.json` identifies the additional same-estate repetitions as an in-house reviewer report, including their reported scope and evidence boundary. The prior published attribution is preserved in release history. Directly inspected execution receipts and an attributed written report retain distinct evidence classes. `data/px4-license-reading.json` identifies the exact upstream BSD-3-Clause licence and its component boundary.
 
 ## Existing SCHISM lifecycle
 

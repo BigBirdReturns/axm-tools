@@ -1,0 +1,18 @@
+{
+  "schema": "schism.inert-continuation-plan/1",
+  "id": "moving-checkpoint-contact-v1",
+  "timestep_s": 0.001,
+  "checkpoint_s": 0.1,
+  "duration_s": 3,
+  "fps": 50,
+  "gravity_m_s2": 9.81,
+  "rest_window_s": 0.5,
+  "acceptance": {
+    "continuation_state_abs": 1e-10,
+    "continuation_position_m": 1e-10,
+    "rest_height_m": 0.001,
+    "settled_speed_m_s": 0.0001,
+    "rest_window_m": 0.0001
+  },
+  "scope": "One authored inert configuration. Producer and receiver segments jointly form one trajectory; the uninterrupted reference is a separate numerical computation."
+}

@@ -1,357 +1,1047 @@
 {
-  "schema": "schism.research-studio-release-acceptance/1",
-  "version": "0.2.3",
-  "recorded_utc": "2026-11-28T20:09:17.387529+00:00",
+  "schema": "schism.research-studio-release-acceptance/2",
+  "version": "0.3.0",
+  "recorded_utc": "2026-11-29T05:46:36.982049+00:00",
+  "qualification_state": "passed",
   "archive": {
-    "name": "research-studio-0.2.3-source.zip",
-    "sha256": "c7f3985ed5f232d775309cd7e65bbd0d70f963958730ea6edaa1628f49139572",
-    "bytes": 451230
+    "name": "research-studio-0.3.0-source.zip",
+    "bytes": 2818194,
+    "sha256": "16e6a27a8801cc0ae25a06db04f39beb07f3fa028458b486d9584088b38cd9ab",
+    "source_files": 358,
+    "members_including_manifest": 359
   },
-  "scope": "Current distribution correction, retained contact experiment, separately identified upstream passive execution, attributed reviewer report and installed reader projection keep their distinct evidence classes.",
+  "scope": "Complete source release for retained-record replay and inert native-state continuation, with in-house execution on Linux and Windows. Fresh continuation, historical replay, source review and vendor documentary findings retain distinct evidence classes.",
   "archive_qualification": {
-    "schema": "schism.research-studio-archive-qualification/1",
-    "passed": true,
-    "qualified_utc": "2026-11-28T20:01:24.203523+00:00",
-    "archive": {
-      "name": "research-studio-0.2.3-source.zip",
-      "sha256": "c7f3985ed5f232d775309cd7e65bbd0d70f963958730ea6edaa1628f49139572",
-      "bytes": 451230
+    "linux": {
+      "passed": true,
+      "system": "Linux",
+      "test_runner_python": "3.14.4",
+      "source_manifest": {
+        "sha256": "051fe26548f2435ce45c4c8fea9fdf41275b9385c97372b87a6a39780ada5e16",
+        "verified_files": 358,
+        "verified_again_after_execution": true
+      },
+      "source_tests": {
+        "run": 38,
+        "skipped": 0,
+        "passed": true
+      },
+      "retained_records": {
+        "result_sha256": "408aa9957b22a66e4cac981a49ecbb6e1db2e41727071babca072deef13fa724",
+        "identical_to_published_result": true,
+        "counts": {
+          "new_episodes": 0,
+          "new_flights": 0,
+          "original_hold_flights": 144,
+          "original_nominal_episodes": 1,
+          "separate_alignment_report_flights": 92
+        },
+        "source_files_verified": 164
+      },
+      "continuation": {
+        "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+        "scene_sha256": "ed814b6772e6a87f2cd7102feb5dfd18f94057c81ff9887ebf5acf2af21fb5e2",
+        "verification": {
+          "schema": "schism.inert-continuation-verification/1",
+          "passed": true,
+          "verified_utc": "2026-11-29T05:34:36.615608+00:00",
+          "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+          "bundle_sha256": "0a47448393543874ad1ef3ba93fbb504d5095b0a385bdb2e7a60f03ee414ea0e",
+          "producer_result": {
+            "sha256": "20e0082e143fbc436998648d7da2240523f9e678e22f3f35a765345434745dad",
+            "bytes": 17572
+          },
+          "receiver_result": {
+            "sha256": "b00d482f16b485854a2649127cba161af18f69efa68e0c90f44151d2386bca41",
+            "bytes": 255770
+          },
+          "reference_result": {
+            "sha256": "f827f18412bcb6edf79d47101df29a7d5803caab27a70e2e088e78a915ae1cef",
+            "bytes": 263245
+          },
+          "checks": [
+            {
+              "name": "source-closure",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-completed",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-same-bundle",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-model-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-state-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-final-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-replay-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-native-keyframe",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-replay-actual-samples",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-completed",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-same-bundle",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-model-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-state-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-final-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-replay-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-native-keyframe",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-replay-actual-samples",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "separate-invocations",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "same-producer",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "consumer-starts-from-complete-native-state",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-starts-from-initial-state",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "checkpoint-moving",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "checkpoint-before-first-contact",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-computes-contact",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-computes-contact",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "retained-sphere-identities",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "sample-counts",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "integration-accounting",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "sample-time-continuity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "continued-positions-match-reference",
+              "passed": true,
+              "detail": {
+                "max_error_m": 0.0
+              }
+            },
+            {
+              "name": "continued-velocities-match-reference",
+              "passed": true,
+              "detail": {
+                "max_error_m_s": 0.0
+              }
+            },
+            {
+              "name": "complete-native-state-matches-reference",
+              "passed": true,
+              "detail": {
+                "max_absolute_error": 0.0
+              }
+            },
+            {
+              "name": "analytic-support-height",
+              "passed": true,
+              "detail": {
+                "max_error_m": 0.00016882863634247978
+              }
+            },
+            {
+              "name": "settled-speed",
+              "passed": true,
+              "detail": {
+                "max_speed_m_s": 2.1774471115065808e-11
+              }
+            },
+            {
+              "name": "settled-window",
+              "passed": true,
+              "detail": {
+                "max_motion_m": 6.210865155509282e-13
+              }
+            },
+            {
+              "name": "checkpoint-free-fall",
+              "passed": true,
+              "detail": {
+                "max_error_m": 0.0004904999999998383
+              }
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Spheres",
+              "value": 9,
+              "unit": "objects",
+              "scope": "One authored configuration."
+            },
+            {
+              "label": "Producer steps",
+              "value": 100,
+              "unit": "steps",
+              "scope": "Fresh dynamics before transfer."
+            },
+            {
+              "label": "Receiver steps",
+              "value": 2900,
+              "unit": "steps",
+              "scope": "Fresh dynamics from the carried moving state, through contact."
+            },
+            {
+              "label": "Uninterrupted reference steps",
+              "value": 3000,
+              "unit": "steps",
+              "scope": "Separate direct numerical reference, not another input configuration."
+            },
+            {
+              "label": "Maximum continuation position difference",
+              "value": 0.0,
+              "unit": "m",
+              "scope": "Receiver samples against the corresponding uninterrupted reference samples."
+            },
+            {
+              "label": "Maximum full native state difference",
+              "value": 0.0,
+              "unit": "absolute",
+              "scope": "Complete final mjSTATE_INTEGRATION vectors; components retain their native units."
+            },
+            {
+              "label": "Maximum support-height error",
+              "value": 0.00016882863634247978,
+              "unit": "m",
+              "scope": "Analytic flat support plus sphere radius."
+            }
+          ],
+          "scope": "New CPU dynamics of authored inert spheres and static supports; one configuration and one carried simulation state. Numerical continuation, without physical-material calibration.",
+          "method": "Standard-library verification of saved states, trajectories, carried identity and analytic flat-support expectations. Dynamics were computed by separate producer, receiver and reference processes."
+        },
+        "negative_controls": {
+          "schema": "schism.inert-continuation-negative-controls/1",
+          "passed": true,
+          "cases": [
+            {
+              "case": "changed_state",
+              "rejected": true,
+              "exit_code": 1,
+              "reason": "Artifact identity mismatch: state.json",
+              "simulation_started": false,
+              "original_bundle_sha256": "0a47448393543874ad1ef3ba93fbb504d5095b0a385bdb2e7a60f03ee414ea0e",
+              "unchanged_declared_bundle_sha256": "0a47448393543874ad1ef3ba93fbb504d5095b0a385bdb2e7a60f03ee414ea0e"
+            },
+            {
+              "case": "changed_model",
+              "rejected": true,
+              "exit_code": 1,
+              "reason": "Artifact identity mismatch: checkpoint.xml",
+              "simulation_started": false,
+              "original_bundle_sha256": "0a47448393543874ad1ef3ba93fbb504d5095b0a385bdb2e7a60f03ee414ea0e",
+              "unchanged_declared_bundle_sha256": "0a47448393543874ad1ef3ba93fbb504d5095b0a385bdb2e7a60f03ee414ea0e"
+            },
+            {
+              "case": "rehashed_malformed_recording",
+              "rejected": true,
+              "exit_code": 1,
+              "reason": "receiver traj must contain exactly three finite coordinates per sample",
+              "simulation_started": false,
+              "replay_identity_rebound": true,
+              "changed_result_sha256": "a78075b04b0f904ab2398a01ba3f69bb1e716979deb043c129b02d4b34503375"
+            }
+          ],
+          "scope": "Changed carried identities are rejected before dynamics. A malformed sampled vector with a rebound replay digest is rejected by the standard-library verifier. Integrity and numerical shape evidence, not origin authentication."
+        },
+        "new_inert_dynamics": true
+      },
+      "scope": "Exact source archive executed in-house on a fresh path. Complete retained-data replay, fresh inert-state continuation, source tests and static-page/documentary checks. Existing scientific runtime reused."
     },
-    "source_manifest": {
-      "sha256": "f4bd3a49fc0ccaaa33dfef0657e59d451d2359299a641170721ae5a20c5d035b",
-      "version": "0.2.3",
-      "verified_files": 114,
-      "verified_again_after_execution": true
-    },
-    "runtime": {
-      "python": "3.13.15",
+    "windows": {
+      "passed": true,
       "system": "Windows",
-      "machine": "AMD64",
-      "packages": {
-        "numpy": "2.3.5",
-        "scipy": "1.18.1",
-        "mujoco-core": "4.0.1"
-      }
-    },
-    "environment": "Existing isolated physics virtual environment from the preceding qualified release; this archive qualification performs no package reinstall or installed-service mutation",
-    "documentary": {
-      "verified": true,
-      "vendor_records": 17,
-      "upstream_implementation_records": 1,
-      "new_simulations": 0
-    },
-    "upstream_retained_evidence": {
-      "verified_files": 11,
-      "manifest_sha256": "dce22926e8d560ace780c4439a8596acf1e444b2706249c47d15d83e08638853",
-      "scope": "Retained public source/build/run file identities checked; upstream execution belongs to its separate Linux invocation."
-    },
-    "source_tests": {
-      "total": 32,
-      "passed": 32,
-      "skipped": 0,
-      "failures": 0,
-      "errors": 0
-    },
-    "included_evidence": {
-      "verified_files": 30,
-      "manifest_sha256": "bc6cff88bab3306177ec303e8dce03b9af2f96c443a1c3ddaae2adcfa78bc393",
-      "comparison_recomputed_byte_identically": true,
-      "comparison_sha256": "9d15e8112581010309c05cdca549d987aabfedf496cdc3ba5c87f7a0d2af1b5a"
-    },
-    "new_experiment": {
-      "new_simulation": true,
-      "source_manifest_sha256": "48608a0549e01e223f7ff5a4aa22b157d22772e03139589c2fe91da7b45f910e",
-      "results_sha256": "3044c204649a825c356517b2c05e71805d01c56fe16523b52e39f133f91cc375",
-      "results_identical_to_retained_linux": true,
-      "results_identical_to_retained_windows": true,
-      "checks_passed": 165,
-      "checks_total": 165,
-      "negative_control_rejected": true,
-      "negative_control_failed_checks": [
-        "bench-dt-0.0010:replay-preserves-trajectories",
-        "bench-dt-0.0010:rest-height",
-        "bench-dt-0.0010:rest-window",
-        "bench:half-step-rest-agreement",
-        "geometry-effect-dt-0.001"
-      ],
-      "simulation_elapsed_s": 0.803561799984891,
-      "counting": {
-        "distinct_initial_records": 9,
-        "world_variants": 2,
-        "timesteps": 2,
-        "simulation_cases": 4,
-        "object_trajectories": 36,
-        "definition": "Each case advances nine independent sphere contact probes for three simulated seconds. The same nine initial records repeat across two world variants and two timesteps. These are not unique lives or vendor executions."
+      "test_runner_python": "3.13.15",
+      "source_manifest": {
+        "sha256": "051fe26548f2435ce45c4c8fea9fdf41275b9385c97372b87a6a39780ada5e16",
+        "verified_files": 358,
+        "verified_again_after_execution": true
       },
-      "metrics": [
-        {
-          "case_id": "bench-dt-0.0005",
-          "free_fall_error_m": 0.0002452500000000857,
-          "rest_height_error_m": 0.00016882862654965525,
-          "final_speed_max_m_s": 5.5425390839414224e-14,
-          "horizontal_drift_max_m": 0.0,
-          "rest_window_displacement_max_m": 0.0
+      "source_tests": {
+        "run": 38,
+        "skipped": 0,
+        "passed": true
+      },
+      "retained_records": {
+        "result_sha256": "408aa9957b22a66e4cac981a49ecbb6e1db2e41727071babca072deef13fa724",
+        "identical_to_published_result": true,
+        "counts": {
+          "new_episodes": 0,
+          "new_flights": 0,
+          "original_hold_flights": 144,
+          "original_nominal_episodes": 1,
+          "separate_alignment_report_flights": 92
         },
-        {
-          "case_id": "bench-dt-0.0010",
-          "free_fall_error_m": 0.0004904999999998383,
-          "rest_height_error_m": 0.00016882863638884027,
-          "final_speed_max_m_s": 2.1728880630553233e-11,
-          "horizontal_drift_max_m": 0.0,
-          "rest_window_displacement_max_m": 6.427081089555031e-13
+        "source_files_verified": 164
+      },
+      "continuation": {
+        "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+        "scene_sha256": "ed814b6772e6a87f2cd7102feb5dfd18f94057c81ff9887ebf5acf2af21fb5e2",
+        "verification": {
+          "schema": "schism.inert-continuation-verification/1",
+          "passed": true,
+          "verified_utc": "2026-11-29T05:38:10.243587+00:00",
+          "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+          "bundle_sha256": "0ad6113cdecfd15eb5a72c790fc6ac239ec81e71c27190f264151608d8831dd0",
+          "producer_result": {
+            "sha256": "8d3171908bbc4882d4a921397a202af16ed30ab331269d0e1f9fd524cd33c9f0",
+            "bytes": 17574
+          },
+          "receiver_result": {
+            "sha256": "38df4e22dd7aa907e57827368d0a050973248aed1e73ee15bca1162f47cb967f",
+            "bytes": 255772
+          },
+          "reference_result": {
+            "sha256": "9ad5b571bc800a3fb72487d32c28e7c3283b3f7e8a5dbba4e8d65561e177c0f5",
+            "bytes": 263247
+          },
+          "checks": [
+            {
+              "name": "source-closure",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-completed",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-same-bundle",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-model-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-state-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-final-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-replay-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-native-keyframe",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-replay-actual-samples",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-completed",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-same-bundle",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-model-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-state-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-final-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-replay-identity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-native-keyframe",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-replay-actual-samples",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "separate-invocations",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "same-producer",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "consumer-starts-from-complete-native-state",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-starts-from-initial-state",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "checkpoint-moving",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "checkpoint-before-first-contact",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "receiver-computes-contact",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "reference-computes-contact",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "retained-sphere-identities",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "sample-counts",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "integration-accounting",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "sample-time-continuity",
+              "passed": true,
+              "detail": null
+            },
+            {
+              "name": "continued-positions-match-reference",
+              "passed": true,
+              "detail": {
+                "max_error_m": 0.0
+              }
+            },
+            {
+              "name": "continued-velocities-match-reference",
+              "passed": true,
+              "detail": {
+                "max_error_m_s": 0.0
+              }
+            },
+            {
+              "name": "complete-native-state-matches-reference",
+              "passed": true,
+              "detail": {
+                "max_absolute_error": 0.0
+              }
+            },
+            {
+              "name": "analytic-support-height",
+              "passed": true,
+              "detail": {
+                "max_error_m": 0.00016882863634247978
+              }
+            },
+            {
+              "name": "settled-speed",
+              "passed": true,
+              "detail": {
+                "max_speed_m_s": 2.1774471115065808e-11
+              }
+            },
+            {
+              "name": "settled-window",
+              "passed": true,
+              "detail": {
+                "max_motion_m": 6.210865155509282e-13
+              }
+            },
+            {
+              "name": "checkpoint-free-fall",
+              "passed": true,
+              "detail": {
+                "max_error_m": 0.0004904999999998383
+              }
+            }
+          ],
+          "metrics": [
+            {
+              "label": "Spheres",
+              "value": 9,
+              "unit": "objects",
+              "scope": "One authored configuration."
+            },
+            {
+              "label": "Producer steps",
+              "value": 100,
+              "unit": "steps",
+              "scope": "Fresh dynamics before transfer."
+            },
+            {
+              "label": "Receiver steps",
+              "value": 2900,
+              "unit": "steps",
+              "scope": "Fresh dynamics from the carried moving state, through contact."
+            },
+            {
+              "label": "Uninterrupted reference steps",
+              "value": 3000,
+              "unit": "steps",
+              "scope": "Separate direct numerical reference, not another input configuration."
+            },
+            {
+              "label": "Maximum continuation position difference",
+              "value": 0.0,
+              "unit": "m",
+              "scope": "Receiver samples against the corresponding uninterrupted reference samples."
+            },
+            {
+              "label": "Maximum full native state difference",
+              "value": 0.0,
+              "unit": "absolute",
+              "scope": "Complete final mjSTATE_INTEGRATION vectors; components retain their native units."
+            },
+            {
+              "label": "Maximum support-height error",
+              "value": 0.00016882863634247978,
+              "unit": "m",
+              "scope": "Analytic flat support plus sphere radius."
+            }
+          ],
+          "scope": "New CPU dynamics of authored inert spheres and static supports; one configuration and one carried simulation state. Numerical continuation, without physical-material calibration.",
+          "method": "Standard-library verification of saved states, trajectories, carried identity and analytic flat-support expectations. Dynamics were computed by separate producer, receiver and reference processes."
         },
-        {
-          "case_id": "floor-dt-0.0005",
-          "free_fall_error_m": 0.0002452500000000857,
-          "rest_height_error_m": 0.00016882862617768196,
-          "final_speed_max_m_s": 6.856928219667324e-15,
-          "horizontal_drift_max_m": 0.0,
-          "rest_window_displacement_max_m": 0.0
+        "negative_controls": {
+          "schema": "schism.inert-continuation-negative-controls/1",
+          "passed": true,
+          "cases": [
+            {
+              "case": "changed_state",
+              "rejected": true,
+              "exit_code": 1,
+              "reason": "Artifact identity mismatch: state.json",
+              "simulation_started": false,
+              "original_bundle_sha256": "0ad6113cdecfd15eb5a72c790fc6ac239ec81e71c27190f264151608d8831dd0",
+              "unchanged_declared_bundle_sha256": "0ad6113cdecfd15eb5a72c790fc6ac239ec81e71c27190f264151608d8831dd0"
+            },
+            {
+              "case": "changed_model",
+              "rejected": true,
+              "exit_code": 1,
+              "reason": "Artifact identity mismatch: checkpoint.xml",
+              "simulation_started": false,
+              "original_bundle_sha256": "0ad6113cdecfd15eb5a72c790fc6ac239ec81e71c27190f264151608d8831dd0",
+              "unchanged_declared_bundle_sha256": "0ad6113cdecfd15eb5a72c790fc6ac239ec81e71c27190f264151608d8831dd0"
+            },
+            {
+              "case": "rehashed_malformed_recording",
+              "rejected": true,
+              "exit_code": 1,
+              "reason": "receiver traj must contain exactly three finite coordinates per sample",
+              "simulation_started": false,
+              "replay_identity_rebound": true,
+              "changed_result_sha256": "6b6741f6500405f281f61821006e45b12e96e1bdb0f94dcd5411151780776ef9"
+            }
+          ],
+          "scope": "Changed carried identities are rejected before dynamics. A malformed sampled vector with a rebound replay digest is rejected by the standard-library verifier. Integrity and numerical shape evidence, not origin authentication."
         },
-        {
-          "case_id": "floor-dt-0.0010",
-          "free_fall_error_m": 0.0004904999999998383,
-          "rest_height_error_m": 0.00016882863603621262,
-          "final_speed_max_m_s": 4.228091401298202e-12,
-          "horizontal_drift_max_m": 0.0,
-          "rest_window_displacement_max_m": 5.45778700011823e-13
-        }
-      ]
-    },
-    "commands": [
-      {
-        "name": "documentary",
-        "argv": [
-          "python",
-          "examples/documentary/run.py",
-          "--check-only",
-          "--output",
-          "../documentary"
-        ],
-        "exit_code": 0,
-        "elapsed_s": 0.18146699998760596
+        "new_inert_dynamics": true
       },
-      {
-        "name": "source-tests",
-        "argv": [
-          "python",
-          "-m",
-          "unittest",
-          "discover",
-          "-s",
-          "tests",
-          "-v"
-        ],
-        "exit_code": 0,
-        "elapsed_s": 2.0371047999942675
-      },
-      {
-        "name": "cross-host-comparison",
-        "argv": [
-          "python",
-          "examples/public-contact/evidence/compare_hosts.py",
-          "--output",
-          "../cross-host-recomputed.json"
-        ],
-        "exit_code": 0,
-        "elapsed_s": 0.10482879998744465
-      },
-      {
-        "name": "public-contact",
-        "argv": [
-          "python",
-          "examples/public-contact/run.py",
-          "--output",
-          "../physics"
-        ],
-        "exit_code": 0,
-        "elapsed_s": 1.425942000001669
-      }
-    ],
-    "total_elapsed_s": 5.321410400007153,
-    "scope": "Qualification of this exact integrated release archive on Windows. Documentary validation, source tests, included evidence identity and a newly executed inert-sphere contact experiment; no installed reader or service changed."
-  },
-  "public_browser": {
-    "public_software": "IDENTIFIED UPSTREAM SOFTWARE\nSoftware execution\n\nEach record names its implementation, source revision and observation scope. Execution evidence belongs to that upstream software; the seventeen-vendor documentary cohort retains its own findings.\n\nPASSIVE EXECUTION RECORDED\nUpstream software\nPX4 Autopilot v1.18.0\n\nNative source-bound PX4 startup and receive-only disarmed heartbeat observation in an isolated Linux container; no flight, controller, hardware or vendor-swap qualification.\n\nPinned upstream PX4 v1.18.0 native executable started the built-in SIH simulator.\n18 CRC-valid PX4 heartbeat frames were retained; every observed armed flag was clear.\nHeartbeat system_status values observed: 0.\nReceive-only observer window: 20.0 seconds; transmitted MAVLink frames: 0.\nOwned PX4 process exited with code 0; forced termination: false.\nResolved build packages and recursive upstream submodule identities accompany the executable digest.\n\n49 / 49 verifier checks passed\n\nExact upstream source · Upstream BSD-3-Clause licence · Run the passive case · Execution receipt · Independent checks · Altered-receipt controls · Build and dependency record\n\nBuild, runtime and limits\n\nRead the implementation records ↓",
-    "public_review": "INDEPENDENT REVIEWER REPORT · 2026-11-28\nIndependent review reports reproduction on an additional machine\n\nA separate reviewer session reports that Research Studio 0.2.2 reproduced from the public download on a Windows recipient and an additional Linux recipient that had not run this experiment before. Both reported 165 of 165 checks and results identical to the published baseline.\n\nRECIPIENT\tREPORTED RUNTIME\tCHECKS REPORTED\tRESULT REPORTED\tALTERED-RESULT CONTROL\nWindows review recipient\tWindows · Python 3.13.15\t165 / 165\tReported identical\tReported rejected · 5 checks\nAdditional Linux review recipient\nFirst use for this experiment reported\n\tLinux · Python 3.14.4\t165 / 165\tReported identical\tReported rejected · 5 checks\n\nThe retained written review was inspected. Its fresh-run output files and process receipts were not supplied by that review or retrieved from its named owner locations.\n\nReview attribution and release identity\n\nRead the attributed review addendum ↓ · Published result reference ↗",
-    "contact_inspector": "left-small · r 0.010 m · X -0.500000 · Y -0.250000 · Z 0.129831 m",
-    "public_width_390": {
-      "width": 390,
-      "scroll": 390
-    },
-    "public_width_320": {
-      "width": 320,
-      "scroll": 320
-    },
-    "reader_software": "UPSTREAM SOFTWARE\nPX4 Autopilot v1.18.0\nPassive execution recorded\n\nNative source-bound PX4 startup and receive-only disarmed heartbeat observation in an isolated Linux container; no flight, controller, hardware or vendor-swap qualification.\n\nPinned upstream PX4 v1.18.0 native executable started the built-in SIH simulator.\n18 CRC-valid PX4 heartbeat frames were retained; every observed armed flag was clear.\nHeartbeat system_status values observed: 0.\nReceive-only observer window: 20.0 seconds; transmitted MAVLink frames: 0.\nOwned PX4 process exited with code 0; forced termination: false.\nResolved build packages and recursive upstream submodule identities accompany the executable digest.\n\n49 / 49 checks · Source identity and verifier disposition bound to the execution receipt.\n\nIdentity and recorded scope\nPX4 Autopilot v1.18.0: retained passive execution",
-    "reader_vendor_records": 17,
-    "reader_mobile": {
-      "width": 390,
-      "scroll": 390
-    },
-    "status": "passed",
-    "console_errors": [],
-    "failed_requests": [],
-    "source_files": {
-      "index.html": "3c44c7412f40613f8cd38c4cdcdeae1a1a905f5e7c63c904c6ba1a149e018023",
-      "public.css": "161e2ee3656403f0694e26aeb86f455b618c2a2e349dbf89ab9e43b81d745c29",
-      "scripts/build_public_page.py": "95c60417d053cd71e227be6078bbfbe39d8019df8f38d444a56286c07d85ddfd",
-      "app/studio.py": "3bf00a8f35a920680f67bf1e5338c9f133092e156df23592db6a14cea75afa0a",
-      "app/web/app.js": "d6b716311589c0706698cc61625d3e3be6bd3c176413959795d6b3374b874dfe",
-      "app/web/index.html": "5375c78d869d1ee092ce490ed7808400f81e2a0782b0e08f05de80f7caca0c6c",
-      "app/web/style.css": "5b1ab66d4b00451c98b6abf26151656ec20c216623214380cfe2aefdb428bc4b"
+      "scope": "Exact source archive executed in-house on a fresh path. Complete retained-data replay, fresh inert-state continuation, source tests and static-page/documentary checks. Existing scientific runtime reused."
     }
   },
   "native_reader": {
-    "version": "0.2.3",
-    "catalog_revision": "r06",
-    "catalog_sha256": "1e2037362e108b51927d44656e8087369cbfbfe8b86be4776c7bcec3d191ae27",
-    "catalog_bytes": 8625811,
+    "version": "0.3.0",
+    "catalog_revision": "r08",
+    "catalog_sha256": "eb8011049b312542b8da53a046fc5ef2f3e75b0ae302f729725e26198d8eea83",
+    "catalog_bytes": 9764308,
     "counts": {
+      "sources": 200,
       "components": 9,
-      "sources": 152,
-      "campaigns": 13,
+      "campaigns": 18,
       "lineage": 27,
       "gaps": 12,
       "vendors": 17,
       "findings": 1,
       "implementations": 1
     },
-    "terms_readings": 4,
-    "sources_verified": 152,
-    "original_source_declarations_preserved": 110,
-    "campaign_counts_unchanged": true,
-    "review_evidence_class": "independent_reviewer_report",
+    "sources_verified": 200,
+    "historical_source_file_identities_preserved": 179,
+    "applications": {
+      "linux": {
+        "version": "0.3.0",
+        "generation": 6,
+        "release_id": "9527d3d90967da9ce1500d150ffc28acb1fcb064ed9301efb49e94221159def9",
+        "previous_release_id": "71518d8377b0e25d49ab49ed97c5beea58915cdd830f12a00d773f6aa16c9c6d",
+        "status": "running",
+        "trusted": true
+      },
+      "windows": {
+        "version": "0.3.0",
+        "generation": 6,
+        "release_id": "05c532bcf25ad9129fd16faa298de37176afec4a995b228a1bbd9f973966040c",
+        "previous_release_id": "23017377d4910e1b525676e79d263b9a30707c661da558b9b3c05220686da399",
+        "status": "running",
+        "trusted": true
+      }
+    },
     "unit_unchanged": true,
-    "runtime_unchanged": true,
-    "signing_authority_unchanged": true,
     "new_simulations_during_reader_update": 0,
     "host_reboot_executed": false,
-    "crash_recovery_requalified": false,
-    "platforms": [
-      "Linux",
-      "Windows"
+    "windows_reboot_startup_qualified": false
+  },
+  "continuation": {
+    "record": "data/continuation-experiment.json",
+    "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+    "observed_handover": "examples/continuation/evidence/handover.json",
+    "verification": "examples/continuation/evidence/verification.json",
+    "native_model": "examples/continuation/evidence/producer/checkpoint.xml",
+    "native_state": "examples/continuation/evidence/producer/state.json",
+    "producer_steps": 100,
+    "recipient_new_steps": 2900,
+    "reference_steps": 3000,
+    "same_operator_estate": true,
+    "outside_operator_reproduction": "not_established"
+  },
+  "recorded_data": {
+    "record": "data/retained-records.json",
+    "complete_result": "data/retained-records-result.json",
+    "source_manifest_sha256": "2b14ba8da1455038dc7efd7ffa3d83ff61c6747fd39f959cf3a559bba8cf04bb",
+    "original_nominal_episodes": 1,
+    "original_hold_captures": 144,
+    "separate_reported_alignment_flights": 92,
+    "new_flights": 0,
+    "new_training": 0
+  },
+  "review_attribution": {
+    "record": "data/independent-review.json",
+    "evidence_class": "in_house_reviewer_report",
+    "historical_record": "data/release-history/review-0.2.3.json",
+    "same_operator_estate": true
+  },
+  "public_browser": {
+    "status": "passed",
+    "scope": "In-house actual-render qualification; isolated temporary Edge profile, desktop and 390px contexts, final local source page and activated native reader.",
+    "browser_version": "158.0.4370.45",
+    "viewports_px": [
+      1440,
+      390
     ],
-    "tests_per_host": [
+    "checks_passed": 66,
+    "checks_total": 66,
+    "checks": [
       {
-        "run": 32,
-        "passed": 32,
-        "skipped": 0,
-        "exit_code": 0
+        "name": "desktop:public-title",
+        "passed": true
       },
       {
-        "run": 32,
-        "passed": 32,
-        "skipped": 0,
-        "exit_code": 0
+        "name": "desktop:public-primary-download",
+        "passed": true
+      },
+      {
+        "name": "desktop:continuation-visible",
+        "passed": true
+      },
+      {
+        "name": "desktop:continuation-links",
+        "passed": true
+      },
+      {
+        "name": "desktop:public-native-execution-stages",
+        "passed": true
+      },
+      {
+        "name": "desktop:public-windows-linux-commands",
+        "passed": true
+      },
+      {
+        "name": "desktop:retained-records-visible",
+        "passed": true
+      },
+      {
+        "name": "desktop:retained-records-links",
+        "passed": true
+      },
+      {
+        "name": "desktop:public-five-gps-rows",
+        "passed": true
+      },
+      {
+        "name": "desktop:public-in-house-92-scope",
+        "passed": true
+      },
+      {
+        "name": "desktop:public-old-recorded-canvas-present",
+        "passed": true
+      },
+      {
+        "name": "desktop:public-script-errors",
+        "passed": true
+      },
+      {
+        "name": "desktop:public-qualification",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-loaded",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-r08-catalog",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-five-gps-rows",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-alignment-scope",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-research-circulation-hold-20261128-card",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-research-circulation-hold-20261128-recorded-playback",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-research-circulation-school-20261128-card",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-research-circulation-school-20261128-recorded-playback",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-execution-stages",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-public-native-continuation-030-card",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-public-native-continuation-030-recorded-playback",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-public-retained-original-comparisons",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-public-retained-five-gps-rows",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-public-retained-records-030-card",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-recorded-playback-count",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-attribution-independent_review_022_original",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-attribution-independent_review_022_normalized",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-attribution-in-house-review-current-030",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-script-errors",
+        "passed": true
+      },
+      {
+        "name": "desktop:native-qualification",
+        "passed": true
+      },
+      {
+        "name": "mobile390:public-title",
+        "passed": true
+      },
+      {
+        "name": "mobile390:public-primary-download",
+        "passed": true
+      },
+      {
+        "name": "mobile390:continuation-visible",
+        "passed": true
+      },
+      {
+        "name": "mobile390:continuation-links",
+        "passed": true
+      },
+      {
+        "name": "mobile390:public-native-execution-stages",
+        "passed": true
+      },
+      {
+        "name": "mobile390:public-windows-linux-commands",
+        "passed": true
+      },
+      {
+        "name": "mobile390:retained-records-visible",
+        "passed": true
+      },
+      {
+        "name": "mobile390:retained-records-links",
+        "passed": true
+      },
+      {
+        "name": "mobile390:public-five-gps-rows",
+        "passed": true
+      },
+      {
+        "name": "mobile390:public-in-house-92-scope",
+        "passed": true
+      },
+      {
+        "name": "mobile390:public-old-recorded-canvas-present",
+        "passed": true
+      },
+      {
+        "name": "mobile390:public-script-errors",
+        "passed": true
+      },
+      {
+        "name": "mobile390:public-qualification",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-loaded",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-r08-catalog",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-five-gps-rows",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-alignment-scope",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-research-circulation-hold-20261128-card",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-research-circulation-hold-20261128-recorded-playback",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-research-circulation-school-20261128-card",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-research-circulation-school-20261128-recorded-playback",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-execution-stages",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-public-native-continuation-030-card",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-public-native-continuation-030-recorded-playback",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-public-retained-original-comparisons",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-public-retained-five-gps-rows",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-public-retained-records-030-card",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-recorded-playback-count",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-attribution-independent_review_022_original",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-attribution-independent_review_022_normalized",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-attribution-in-house-review-current-030",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-script-errors",
+        "passed": true
+      },
+      {
+        "name": "mobile390:native-qualification",
+        "passed": true
       }
     ],
-    "live_browser": {
-      "schema": "research-studio-live-browser-check@1",
-      "catalog_sha256": "1e2037362e108b51927d44656e8087369cbfbfe8b86be4776c7bcec3d191ae27",
-      "catalog_bytes": 8625811,
-      "upstream_implementation_records": 1,
-      "execution_identity_fields_rendered": 5,
-      "execution_source_refs": 22,
-      "execution_source_dialog": "opened",
-      "vendor_records": 17,
-      "terms_readings": 4,
-      "source_rows": 152,
-      "mobile": {
-        "width": 390,
-        "scroll": 390
-      },
-      "console_errors": [],
-      "status": "passed",
-      "passed": true
-    },
-    "px4_offline_verification": {
+    "script_errors": [],
+    "public_index_sha256": "d7dc8d9cfc1f9e7d60e1ff2a4defd91aa5723cfc5a381ec657de5180cc3848b1",
+    "native_catalog_sha256": "eb8011049b312542b8da53a046fc5ef2f3e75b0ae302f729725e26198d8eea83",
+    "full_native_receipt_sha256": "f749eb5e1bf4ec042dbee07b332a904702c8d12f26441cfb17fe166cccd6ec68",
+    "visual_review": {
       "passed": true,
-      "checks_passed": 49,
-      "checks_total": 49
+      "method": "Root inspected the rendered desktop continuation, mobile retained tables and mobile native playback screenshots.",
+      "screenshots": [
+        {
+          "file": "public-desktop-continuation.png",
+          "bytes": 137651,
+          "sha256": "5dba06d92f4ddd05c07f0758f8405cb0c189c214f874d8cf2aba5c39ea586b3c"
+        },
+        {
+          "file": "public-mobile390-retained-records.png",
+          "bytes": 100500,
+          "sha256": "dec3aac7470cc5ffbde7edd1f5888f8fe79febeebc309320c07af308d11c5b14"
+        },
+        {
+          "file": "native-mobile390-public-native-continuation-030-playback.png",
+          "bytes": 25506,
+          "sha256": "225308ec54bc1e1b7872af8c26397b215538e7872342519b1c0d1e0de144ea90"
+        }
+      ]
     }
   },
-  "upstream_execution": {
-    "implementation_identity": {
-      "artifact_sha256": "e07bb1571b5e95adec343c9690e8825a199ee00b358ed6a3b27f17ba312fdb6c",
-      "implementation": "PX4-Autopilot",
-      "invocation_id": "px4-passive-fd8c7d7d34784d12b1b25c0b9de5760e",
-      "source_commit": "935addf1d6bec6e955b155494a52e7eb4b750eb3",
-      "version": "v1.18.0"
-    },
-    "scope": "Native source-bound PX4 startup and receive-only disarmed heartbeat observation in an isolated Linux container; no flight, controller, hardware or vendor-swap qualification.",
-    "source_manifest_sha256": "571b010096a9f43d8f4842f7c87dfe5f5f98db6ad4f41ffa461a87a8186ce099",
-    "evidence_manifest_sha256": "dce22926e8d560ace780c4439a8596acf1e444b2706249c47d15d83e08638853",
-    "verifier_disposition": {
-      "checks_passed": 49,
-      "checks_total": 49,
-      "method": "Offline source and artifact digests, independent raw MAVLink heartbeat CRC/field decoding, startup and termination evidence",
-      "passed": true
-    },
-    "negative_controls": {
-      "controls": [
-        {
-          "failed_checks": [
-            "execution_identity_matches_raw",
-            "reported_disposition_matches_recomputation"
-          ],
-          "id": "source-identity-change",
-          "rejected": true
-        },
-        {
-          "failed_checks": [
-            "receipt_read_or_decode",
-            "reported_disposition_matches_recomputation"
-          ],
-          "id": "raw-heartbeat-change",
-          "rejected": true
-        },
-        {
-          "failed_checks": [
-            "reported_disposition_matches_recomputation"
-          ],
-          "id": "disposition-change",
-          "rejected": true
-        }
-      ],
-      "method": "Evidence digests were refreshed after each change; verifier must reject identity mismatch, invalid raw telemetry or a false verification summary.",
-      "passed": true,
-      "schema": "px4-passive-negative-controls@1"
-    },
-    "receipt": "examples/px4-passive/evidence/execution.json",
-    "new_native_invocations_recorded": 1,
-    "independent_operator_reproduction": "not_established_for_this_upstream_case",
-    "reviewed_vendor_executions_added": 0,
-    "flight_episodes_added": 0
-  },
-  "independent_review": {
-    "record": "data/independent-review.json",
-    "evidence_class": "independent_reviewer_report",
-    "written_source_sha256": "396079f28595c7ca252516eb5fe25fd2b9f73cf428d71a8961f62913ded128f7",
-    "reported_repetitions": 2,
-    "additional_machine_reported": 1,
-    "source_boundary": "The retained written review was inspected. Its fresh-run output files and process receipts were not supplied by that review or retrieved from its named owner locations."
-  },
-  "distribution_correction": {
-    "schema": "research-studio-replacement-distribution-check@1",
-    "passed": true,
-    "version": "0.2.3",
-    "current_text_and_binary_files_inspected": 117,
-    "active_archive_members_inspected": 115,
-    "misattributed_profile_reference_present": false,
-    "vendor_records": 17,
-    "vendor_classifications_unchanged": true,
-    "current_citation_urls_unchanged": 39,
-    "prior_contact_case_files_preserved_exactly": 42,
-    "contact_player_and_public_samples_preserved_exactly": true,
-    "prior_acceptance_preserved_exactly": true,
-    "archive": {
-      "name": "research-studio-0.2.3-source.zip",
-      "bytes": 451230,
-      "sha256": "c7f3985ed5f232d775309cd7e65bbd0d70f963958730ea6edaa1628f49139572"
-    },
-    "scope": "Current staged distribution and every archive member; publication deployment and historical external copies require separate observation."
-  },
-  "historical_qualification": "data/release-history/release-0.2.2-acceptance.json",
-  "retired_distribution_identities": "data/retired-distributions.json"
+  "historical_acceptance": [
+    "data/release-history/release-0.2.2-acceptance.json",
+    "data/release-history/release-0.2.3-acceptance.json"
+  ]
 }

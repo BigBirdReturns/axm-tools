@@ -1,0 +1,34 @@
+{
+  "schema": "schism.inert-continuation-negative-controls/1",
+  "passed": true,
+  "cases": [
+    {
+      "case": "changed_state",
+      "rejected": true,
+      "exit_code": 1,
+      "reason": "Artifact identity mismatch: state.json",
+      "simulation_started": false,
+      "original_bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940",
+      "unchanged_declared_bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940"
+    },
+    {
+      "case": "changed_model",
+      "rejected": true,
+      "exit_code": 1,
+      "reason": "Artifact identity mismatch: checkpoint.xml",
+      "simulation_started": false,
+      "original_bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940",
+      "unchanged_declared_bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940"
+    },
+    {
+      "case": "rehashed_malformed_recording",
+      "rejected": true,
+      "exit_code": 1,
+      "reason": "receiver traj must contain exactly three finite coordinates per sample",
+      "simulation_started": false,
+      "replay_identity_rebound": true,
+      "changed_result_sha256": "60de8c8b8c03cc9b1e696fe9098f04fd97072f2f8d08ba504c7efd310cb6f657"
+    }
+  ],
+  "scope": "Changed carried identities are rejected before dynamics. A malformed sampled vector with a rebound replay digest is rejected by the standard-library verifier. Integrity and numerical shape evidence, not origin authentication."
+}

@@ -1,0 +1,60 @@
+{
+  "schema": "schism.inert-continuation-run/1",
+  "state": "completed",
+  "passed": true,
+  "completed_utc": "2026-11-29T05:21:02.689969+00:00",
+  "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+  "bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940",
+  "producer": "producer/bundle.json",
+  "receiver": "receiver/result.json",
+  "reference": "reference/result.json",
+  "verification": "verification.json",
+  "negative_controls": "negative-controls.json",
+  "native_artifact": "producer/checkpoint.xml",
+  "native_state": "producer/state.json",
+  "metrics": [
+    {
+      "label": "Spheres",
+      "value": 9,
+      "unit": "objects",
+      "scope": "One authored configuration."
+    },
+    {
+      "label": "Producer steps",
+      "value": 100,
+      "unit": "steps",
+      "scope": "Fresh dynamics before transfer."
+    },
+    {
+      "label": "Receiver steps",
+      "value": 2900,
+      "unit": "steps",
+      "scope": "Fresh dynamics from the carried moving state, through contact."
+    },
+    {
+      "label": "Uninterrupted reference steps",
+      "value": 3000,
+      "unit": "steps",
+      "scope": "Separate direct numerical reference, not another input configuration."
+    },
+    {
+      "label": "Maximum continuation position difference",
+      "value": 0.0,
+      "unit": "m",
+      "scope": "Receiver samples against the corresponding uninterrupted reference samples."
+    },
+    {
+      "label": "Maximum full native state difference",
+      "value": 0.0,
+      "unit": "absolute",
+      "scope": "Complete final mjSTATE_INTEGRATION vectors; components retain their native units."
+    },
+    {
+      "label": "Maximum support-height error",
+      "value": 0.00016882863634247978,
+      "unit": "m",
+      "scope": "Analytic flat support plus sphere radius."
+    }
+  ],
+  "scope": "New CPU dynamics of authored inert spheres and static supports; one configuration and one carried simulation state. Numerical continuation, without physical-material calibration."
+}

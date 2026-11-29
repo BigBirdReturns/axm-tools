@@ -1,0 +1,140 @@
+{
+  "schema": "research-studio-native-continuation-public-record@1",
+  "status": "completed",
+  "release_id": "bffeb829a6b1003cb660f151cb8b24eead19fb787a2253f0cab23d68c546ec70",
+  "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+  "producer_identity": {
+    "created_at": "2026-11-29T05:19:02.802Z",
+    "key_id": "7d971aa52efe7471f6a3d408e3960486b5e177c9bceac38aeb31edfba5472106",
+    "name": "Open research physics producer",
+    "public_key": "9sugg3rtJlE5h8ENCzxrLnslPMcRPMalwalk6aTUYnE=",
+    "schema": "schism.identity/v1"
+  },
+  "recipient_identity": {
+    "created_at": "2026-11-29T05:20:55.520Z",
+    "key_id": "db57ff47629112c4a08dd99daf1116dea71dc5b6ab00359f3379eec8a12af98e",
+    "name": "Open research physics recipient",
+    "public_key": "+TgiaHtyVJZp0m/UETjEG1fn3HVRIjq7EVKXfjF0UvI=",
+    "schema": "schism.identity/v1"
+  },
+  "producer_platform": "Linux",
+  "recipient_platform": "Windows",
+  "restored_stopped": true,
+  "restored_untrusted": true,
+  "explicit_app_scoped_trust": true,
+  "producer_lifecycle_preserved": true,
+  "producer_bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940",
+  "receiving_source_uses_carried_inputs": true,
+  "origin_scene_path_needed_on_recipient": false,
+  "verification_checks": 36,
+  "verification_passed": true,
+  "metrics": [
+    {
+      "label": "Spheres",
+      "value": 9,
+      "unit": "objects",
+      "scope": "One authored configuration."
+    },
+    {
+      "label": "Producer steps",
+      "value": 100,
+      "unit": "steps",
+      "scope": "Fresh dynamics before transfer."
+    },
+    {
+      "label": "Receiver steps",
+      "value": 2900,
+      "unit": "steps",
+      "scope": "Fresh dynamics from the carried moving state, through contact."
+    },
+    {
+      "label": "Uninterrupted reference steps",
+      "value": 3000,
+      "unit": "steps",
+      "scope": "Separate direct numerical reference, not another input configuration."
+    },
+    {
+      "label": "Maximum continuation position difference",
+      "value": 0.0,
+      "unit": "m",
+      "scope": "Receiver samples against the corresponding uninterrupted reference samples."
+    },
+    {
+      "label": "Maximum full native state difference",
+      "value": 0.0,
+      "unit": "absolute",
+      "scope": "Complete final mjSTATE_INTEGRATION vectors; components retain their native units."
+    },
+    {
+      "label": "Maximum support-height error",
+      "value": 0.00016882863634247978,
+      "unit": "m",
+      "scope": "Analytic flat support plus sphere radius."
+    }
+  ],
+  "negative_controls": {
+    "schema": "schism.inert-continuation-negative-controls/1",
+    "passed": true,
+    "cases": [
+      {
+        "case": "changed_state",
+        "rejected": true,
+        "exit_code": 1,
+        "reason": "Artifact identity mismatch: state.json",
+        "simulation_started": false,
+        "original_bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940",
+        "unchanged_declared_bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940"
+      },
+      {
+        "case": "changed_model",
+        "rejected": true,
+        "exit_code": 1,
+        "reason": "Artifact identity mismatch: checkpoint.xml",
+        "simulation_started": false,
+        "original_bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940",
+        "unchanged_declared_bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940"
+      },
+      {
+        "case": "rehashed_malformed_recording",
+        "rejected": true,
+        "exit_code": 1,
+        "reason": "receiver traj must contain exactly three finite coordinates per sample",
+        "simulation_started": false,
+        "replay_identity_rebound": true,
+        "changed_result_sha256": "60de8c8b8c03cc9b1e696fe9098f04fd97072f2f8d08ba504c7efd310cb6f657"
+      }
+    ],
+    "scope": "Changed carried identities are rejected before dynamics. A malformed sampled vector with a rebound replay digest is rejected by the standard-library verifier. Integrity and numerical shape evidence, not origin authentication."
+  },
+  "terminal_repeat_preserved_all_data": true,
+  "completed_files_checked": 48,
+  "continuation_cli_elapsed_s": 4.3552997999941,
+  "producer_lifecycle": {
+    "schema": "schism.inert-continuation-lifecycle/1",
+    "state": "checkpoint_ready",
+    "started_utc": "2026-11-29T05:19:05.626327+00:00",
+    "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+    "scope": "New CPU dynamics of authored inert spheres and static supports; one configuration and one carried simulation state. Numerical continuation, without physical-material calibration.",
+    "checkpoint_ready_utc": "2026-11-29T05:19:05.931816+00:00",
+    "bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940",
+    "next_action": "Stop and transfer application data, then explicitly invoke the task to compute continuation."
+  },
+  "recipient_lifecycle": {
+    "schema": "schism.inert-continuation-lifecycle/1",
+    "state": "completed",
+    "started_utc": "2026-11-29T05:19:05.626327+00:00",
+    "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+    "scope": "New CPU dynamics of authored inert spheres and static supports; one configuration and one carried simulation state. Numerical continuation, without physical-material calibration.",
+    "checkpoint_ready_utc": "2026-11-29T05:19:05.931816+00:00",
+    "bundle_sha256": "a3a592b47e97dd282e3a77bc12b1029813283eb2610845c91ab0965297ee3940",
+    "next_action": null,
+    "receiver_started_utc": "2026-11-29T05:21:00.468705+00:00",
+    "completed_utc": "2026-11-29T05:21:02.868946+00:00",
+    "run_summary_sha256": "41ebf7a39302344a47f590139e5fc00f38f8be118ebbc030b2fd316289cf1784",
+    "result_manifest_sha256": "03efbd95f11e73c2811a61ff25402bac3bc42ffbaa9ad751c35bc54af5fd4fbf",
+    "passed": true
+  },
+  "scope": "Same-estate Linux producer and Windows recipient. The receiver computes new inert dynamics from the carried native integration state, with a separate uninterrupted numerical reference.",
+  "native_report_sha256": "10c7fcd2da64b14b3062802e31d479d4e247291142da87b6a897f2028c4fe39c",
+  "evidence_boundary": "Projection of the same-estate native handover record; scientific inputs, native state and actual producer/receiver/reference observations are included byte-for-byte."
+}
