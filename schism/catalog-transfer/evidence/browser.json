@@ -1,0 +1,304 @@
+{
+  "schema": "schism.research-data-exit-browser/1",
+  "started_at": "2026-11-29T18:10:36.993Z",
+  "completed_at": "2026-11-29T18:10:42.087Z",
+  "browser": "Chrome/155.0.8059.84",
+  "node": "v22.22.1",
+  "passed": true,
+  "default_browser_sandbox_preserved": true,
+  "owned_browser_stopped": true,
+  "pages": [
+    {
+      "viewport": "desktop",
+      "view": "overview",
+      "heading": "Overview",
+      "width": 1440,
+      "scroll": 1425,
+      "cards": 0,
+      "vendorRows": 0
+    },
+    {
+      "viewport": "desktop",
+      "view": "sources",
+      "heading": "Sources & history",
+      "width": 1440,
+      "scroll": 1425,
+      "cards": 0,
+      "vendorRows": 0
+    },
+    {
+      "viewport": "desktop",
+      "view": "campaigns",
+      "heading": "Recorded campaigns",
+      "width": 1440,
+      "scroll": 1425,
+      "cards": 2,
+      "vendorRows": 0
+    },
+    {
+      "viewport": "desktop",
+      "view": "vendors",
+      "heading": "Vendor access",
+      "width": 1440,
+      "scroll": 1425,
+      "cards": 0,
+      "vendorRows": 17
+    },
+    {
+      "viewport": "mobile",
+      "view": "overview",
+      "heading": "Overview",
+      "width": 390,
+      "scroll": 390,
+      "cards": 0,
+      "vendorRows": 0
+    },
+    {
+      "viewport": "mobile",
+      "view": "sources",
+      "heading": "Sources & history",
+      "width": 390,
+      "scroll": 390,
+      "cards": 0,
+      "vendorRows": 0
+    },
+    {
+      "viewport": "mobile",
+      "view": "campaigns",
+      "heading": "Recorded campaigns",
+      "width": 390,
+      "scroll": 390,
+      "cards": 2,
+      "vendorRows": 0
+    },
+    {
+      "viewport": "mobile",
+      "view": "vendors",
+      "heading": "Vendor access",
+      "width": 390,
+      "scroll": 390,
+      "cards": 0,
+      "vendorRows": 17
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "desktop-campaigns.png",
+      "bytes": 184859,
+      "sha256": "75126afaf9c7d69bec0164b875fb92a6aea82581a5bab1a290a5ff9955c847e6"
+    },
+    {
+      "file": "desktop-receiver-analysis.png",
+      "bytes": 165655,
+      "sha256": "203b82b3018f4d005b54a8236d55f857862c81b1f218508581d9e9492640091e"
+    },
+    {
+      "file": "desktop-vendors.png",
+      "bytes": 177704,
+      "sha256": "7e1f86364204c5639ca3d668432f4710697b76341b4f10ac2e28d41f8f71f5de"
+    },
+    {
+      "file": "mobile-campaigns.png",
+      "bytes": 67333,
+      "sha256": "d14d1ae46a0b5b6c342eb07f2f34b8f3e75f3aa379c87982f358d6a134815fdb"
+    },
+    {
+      "file": "mobile-receiver-analysis.png",
+      "bytes": 66784,
+      "sha256": "4db886ae105b208426081883db29858269076bd8e77b7bdd3a82f8d4551bd1ae"
+    },
+    {
+      "file": "mobile-vendors.png",
+      "bytes": 71053,
+      "sha256": "5166227ddad747c516d6a47af4f8ddc541186c89693f2838fbf0e47ebdc4726c"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Reader HTTP source is PostgreSQL",
+      "passed": true
+    },
+    {
+      "name": "Receiving catalogue contains the new rescoring record",
+      "passed": true
+    },
+    {
+      "name": "desktop: original reader title",
+      "passed": true
+    },
+    {
+      "name": "desktop: receiving source count",
+      "passed": true
+    },
+    {
+      "name": "desktop: overview renders records",
+      "passed": true
+    },
+    {
+      "name": "desktop: overview fits viewport",
+      "passed": true
+    },
+    {
+      "name": "desktop: sources renders records",
+      "passed": true
+    },
+    {
+      "name": "desktop: sources fits viewport",
+      "passed": true
+    },
+    {
+      "name": "desktop: campaigns renders records",
+      "passed": true
+    },
+    {
+      "name": "desktop: campaigns fits viewport",
+      "passed": true
+    },
+    {
+      "name": "desktop: newly written analysis is visible",
+      "passed": true
+    },
+    {
+      "name": "desktop: exact retained replay reaches final frame",
+      "passed": true
+    },
+    {
+      "name": "desktop: recorded playback advances",
+      "passed": true
+    },
+    {
+      "name": "desktop: successor analysis remains searchable",
+      "passed": true
+    },
+    {
+      "name": "desktop: vendors renders records",
+      "passed": true
+    },
+    {
+      "name": "desktop: vendors fits viewport",
+      "passed": true
+    },
+    {
+      "name": "desktop: all original documentary vendors remain visible",
+      "passed": true
+    },
+    {
+      "name": "desktop: terms scope and exceptions remain visible",
+      "passed": true
+    },
+    {
+      "name": "desktop: original provenance dialog retains source hash",
+      "passed": true
+    },
+    {
+      "name": "desktop: provenance dialog closes",
+      "passed": true
+    },
+    {
+      "name": "desktop: refresh reads the receiving store",
+      "passed": true
+    },
+    {
+      "name": "desktop: no runtime errors",
+      "passed": true
+    },
+    {
+      "name": "desktop: no failed reader resources",
+      "passed": true
+    },
+    {
+      "name": "desktop: reader makes no external requests",
+      "passed": true
+    },
+    {
+      "name": "mobile: original reader title",
+      "passed": true
+    },
+    {
+      "name": "mobile: receiving source count",
+      "passed": true
+    },
+    {
+      "name": "mobile: overview renders records",
+      "passed": true
+    },
+    {
+      "name": "mobile: overview fits viewport",
+      "passed": true
+    },
+    {
+      "name": "mobile: sources renders records",
+      "passed": true
+    },
+    {
+      "name": "mobile: sources fits viewport",
+      "passed": true
+    },
+    {
+      "name": "mobile: campaigns renders records",
+      "passed": true
+    },
+    {
+      "name": "mobile: campaigns fits viewport",
+      "passed": true
+    },
+    {
+      "name": "mobile: newly written analysis is visible",
+      "passed": true
+    },
+    {
+      "name": "mobile: exact retained replay reaches final frame",
+      "passed": true
+    },
+    {
+      "name": "mobile: recorded playback advances",
+      "passed": true
+    },
+    {
+      "name": "mobile: successor analysis remains searchable",
+      "passed": true
+    },
+    {
+      "name": "mobile: vendors renders records",
+      "passed": true
+    },
+    {
+      "name": "mobile: vendors fits viewport",
+      "passed": true
+    },
+    {
+      "name": "mobile: all original documentary vendors remain visible",
+      "passed": true
+    },
+    {
+      "name": "mobile: terms scope and exceptions remain visible",
+      "passed": true
+    },
+    {
+      "name": "mobile: original provenance dialog retains source hash",
+      "passed": true
+    },
+    {
+      "name": "mobile: provenance dialog closes",
+      "passed": true
+    },
+    {
+      "name": "mobile: refresh reads the receiving store",
+      "passed": true
+    },
+    {
+      "name": "mobile: no runtime errors",
+      "passed": true
+    },
+    {
+      "name": "mobile: no failed reader resources",
+      "passed": true
+    },
+    {
+      "name": "mobile: reader makes no external requests",
+      "passed": true
+    }
+  ],
+  "runtime_error_count": 0,
+  "resource_failure_count": 0
+}

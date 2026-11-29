@@ -1,0 +1,157 @@
+{
+  "schema": "research-studio-continuation-experiment@1",
+  "id": "public-native-continuation-030",
+  "title": "Carry a moving experiment and compute what happens next",
+  "status": "completed",
+  "scope": "A Linux producer saves nine falling inert spheres at 0.1 seconds. A separately initialized Windows recipient loads the native model and complete integration state and computes new motion through contact to 3 seconds. Both hosts belong to the same operator estate.",
+  "source_manifest_sha256": "9a9ce34a33e8ad1795748c6785645ecac7099aa508509874deab4068126f994a",
+  "metrics": [
+    {
+      "label": "Spheres",
+      "value": 9,
+      "unit": "objects",
+      "scope": "One authored configuration."
+    },
+    {
+      "label": "Producer steps",
+      "value": 100,
+      "unit": "steps",
+      "scope": "Fresh dynamics before transfer."
+    },
+    {
+      "label": "Receiver steps",
+      "value": 2900,
+      "unit": "steps",
+      "scope": "Fresh dynamics from the carried moving state, through contact."
+    },
+    {
+      "label": "Uninterrupted reference steps",
+      "value": 3000,
+      "unit": "steps",
+      "scope": "Separate direct numerical reference, not another input configuration."
+    },
+    {
+      "label": "Maximum continuation position difference",
+      "value": 0.0,
+      "unit": "m",
+      "scope": "Receiver samples against the corresponding uninterrupted reference samples."
+    },
+    {
+      "label": "Maximum full native state difference",
+      "value": 0.0,
+      "unit": "absolute",
+      "scope": "Complete final mjSTATE_INTEGRATION vectors; components retain their native units."
+    },
+    {
+      "label": "Maximum support-height error",
+      "value": 0.00016882863634247978,
+      "unit": "m",
+      "scope": "Analytic flat support plus sphere radius."
+    }
+  ],
+  "stages": [
+    {
+      "stage": "Produce moving checkpoint",
+      "system": "Linux",
+      "start_s": 0.0,
+      "end_s": 0.1,
+      "integration_steps": 100
+    },
+    {
+      "stage": "Continue carried state",
+      "system": "Windows",
+      "start_s": 0.1,
+      "end_s": 3.0,
+      "integration_steps": 2900
+    },
+    {
+      "stage": "Uninterrupted numerical reference",
+      "system": "Windows",
+      "start_s": 0.0,
+      "end_s": 3.0,
+      "integration_steps": 3000
+    }
+  ],
+  "input_change": {
+    "description": "Raise one authored support from 0.12 to 0.18 m before producing the checkpoint. The three spheres above it finish 0.06 m higher than in the retained default-scene run.",
+    "before_m": 0.12,
+    "after_m": 0.18,
+    "observed_height_shift_m": 0.06000000000000424,
+    "individual_measured_shifts_m": {
+      "left-small": 0.05999999999999189,
+      "left-medium": 0.05999999999981248,
+      "left-large": 0.06000000000020833
+    },
+    "baseline_source_manifest_sha256": "da4f45b0ee35815d3e55837d812b21f07cf8196c86db84561805821591e11ffe",
+    "baseline_scope": "Earlier bounded numerical baseline with the same unchanged model builder and default scene; its source and observations are retained in the evidence directory."
+  },
+  "artifacts": [
+    {
+      "label": "Native model with handoff keyframe",
+      "path": "examples/continuation/evidence/producer/checkpoint.xml",
+      "sha256": "a452c1533996704b885950b095494a5158005db979e8581e8d02f953eb86cf58"
+    },
+    {
+      "label": "Complete native integration state",
+      "path": "examples/continuation/evidence/producer/state.json",
+      "sha256": "9094917c08cb6a80de4eb04b275706f5d288339dd22aeca1cae8c9fb0dc6e19c"
+    },
+    {
+      "label": "Input scene used by both hosts",
+      "path": "examples/continuation/evidence/producer/scene.json",
+      "sha256": "ed814b6772e6a87f2cd7102feb5dfd18f94057c81ff9887ebf5acf2af21fb5e2"
+    },
+    {
+      "label": "Actual receiving trajectories",
+      "path": "examples/continuation/evidence/receiver/replay.json",
+      "sha256": "a5ba96cc676b599cb434de30e78925b2f35e489279c54ee2fa29cdbabb1e952b"
+    },
+    {
+      "label": "Continuation verification",
+      "path": "examples/continuation/evidence/verification.json",
+      "sha256": "157c3c684fcc5ee600f27d4bd6e648a402fc781a20ac66e43ed4f8b051928f41"
+    },
+    {
+      "label": "Observed handover record",
+      "path": "examples/continuation/evidence/handover.json",
+      "sha256": "db1defabce81dec7e9bcb9866eb8f7aa6554b3d6d7ced342345364f1ced46b71"
+    }
+  ],
+  "notes": [
+    "The receiver restores actual native state and integrates 2,900 new steps. Recorded playback remains a separate inspection of those computed samples.",
+    "All 36 saved-state and numerical checks passed. The continued trajectories and full final integration state matched the uninterrupted reference exactly for this bounded case.",
+    "Changed native state, changed model and a rehashed malformed recorded output were rejected. Repeating the completed SCHISM task preserved every data artifact and computed no additional dynamics.",
+    "The scientific runtime is pinned and installed locally. The public source includes every authored input and program; upstream packages retain their original licences.",
+    "This case measures numerical continuation of inert objects, with no physical-material calibration or general cross-version checkpoint guarantee."
+  ],
+  "commands": {
+    "windows": [
+      "python -m venv physics-env",
+      "physics-env\\Scripts\\python -m pip install --only-binary=:all: -r examples/continuation/requirements.txt",
+      "physics-env\\Scripts\\python examples/continuation/run.py --output continuation-run"
+    ],
+    "linux": [
+      "python3 -m venv physics-env",
+      "physics-env/bin/python -m pip install --only-binary=:all: -r examples/continuation/requirements.txt",
+      "physics-env/bin/python examples/continuation/run.py --output continuation-run"
+    ]
+  },
+  "links": [
+    {
+      "label": "Run and hand over the experiment",
+      "path": "examples/continuation/README.md"
+    },
+    {
+      "label": "Complete source manifest",
+      "path": "examples/continuation/SOURCE-MANIFEST.json"
+    },
+    {
+      "label": "SCHISM task manifest",
+      "path": "examples/continuation/schism.json"
+    },
+    {
+      "label": "Measured result and verification",
+      "path": "examples/continuation/evidence/verification.json"
+    }
+  ]
+}

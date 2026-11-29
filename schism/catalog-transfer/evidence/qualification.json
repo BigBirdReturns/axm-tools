@@ -1,0 +1,983 @@
+{
+  "schema": "schism.research-data-exit-qualification/1",
+  "started_at": "2026-11-29T18:09:39.398646+00:00",
+  "completed_at": "2026-11-29T18:10:48.056093+00:00",
+  "fixture_sha256": "00fe520f2b01cec75f5d28991391075831234f01c3cc45224bd8904e858900e2",
+  "evidence_tier": "in-house execution",
+  "boundary": "Existing public research metadata and retained inert-object trajectory samples; SQLite to PostgreSQL on one Linux host.",
+  "limitations": [
+    "One organisation controls every role on one host.",
+    "No vendor product, military data interface, physical device or fresh dynamics is exercised.",
+    "Original source reports remain reports; local import does not verify their outside claims.",
+    "This fixture declares a bounded source inventory, not full native catalogue or experimental dependency closure.",
+    "Local database roles do not establish preserved cross-provider ACLs or protection from the database owner.",
+    "Finite data and failure cases do not establish production scale, concurrent migration or economic impact."
+  ],
+  "engines": {
+    "sqlite": "3.46.1",
+    "postgresql": "postgres (PostgreSQL) 18.6 (Ubuntu 18.6-0ubuntu0.26.04.1)",
+    "python": "3.14.4"
+  },
+  "runtime_source": [
+    {
+      "path": "build_fixture.py",
+      "bytes": 18010,
+      "sha256": "a7467913a4f5899ac111a8dc1da1b2c4926019c0dee828a8d4c9775cc8612d43"
+    },
+    {
+      "path": "check_browser.cjs",
+      "bytes": 11274,
+      "sha256": "d1baa0c54157f92d56c8f9bb88345f13c27a871a2a350b4dbbd356b0144456a9"
+    },
+    {
+      "path": "qualify_controls.py",
+      "bytes": 21394,
+      "sha256": "c246c9bbc61ad03ea08fdcdc38e0b7fc35a3c4b1f7c19792892d48f17a769323"
+    },
+    {
+      "path": "reader/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "reader/OWNER.json",
+      "bytes": 1907,
+      "sha256": "d895908f015263de2a82963d88ec5e402bb8486ee37dc5dfeb3ab2aba666f319"
+    },
+    {
+      "path": "reader/studio.py",
+      "bytes": 31763,
+      "sha256": "09108f7babe7a799b9bb75a86c30c74512bbb973f728e3e083006bd81e9f00ea"
+    },
+    {
+      "path": "reader/web/README.md",
+      "bytes": 4378,
+      "sha256": "f026ce7cd0b1dccb444ea2264764bf2860b0c4daf96ade69384b4fb6f66e1b6d"
+    },
+    {
+      "path": "reader/web/app.js",
+      "bytes": 37939,
+      "sha256": "d58142e297f0087b72b5fb77554cfa4524da21c2ac0237bbfd8f0b7b2dbba789"
+    },
+    {
+      "path": "reader/web/index.html",
+      "bytes": 4113,
+      "sha256": "5375c78d869d1ee092ce490ed7808400f81e2a0782b0e08f05de80f7caca0c6c"
+    },
+    {
+      "path": "reader/web/style.css",
+      "bytes": 24391,
+      "sha256": "0e8b78194096d7fa52704196833c6fc32f4fb40f00aaee0c8faccbf79a2ec802"
+    },
+    {
+      "path": "reader_server.py",
+      "bytes": 5480,
+      "sha256": "8aa1b85eca1b0a718171e07297cc3de8d3685f97678cac2540d81891352c1ac0"
+    },
+    {
+      "path": "run_case.py",
+      "bytes": 24749,
+      "sha256": "a1806ba73f0a44daf9708314cebc87684ee44bb9aeb03e4247b4d906b5da79db"
+    },
+    {
+      "path": "transfer.py",
+      "bytes": 54284,
+      "sha256": "35ef32966995f3c7918682badd8f17bdda304d1faea8c8b0804d1731c4433cbd"
+    }
+  ],
+  "runtime_source_unchanged": true,
+  "browser_execution": "separate execution group",
+  "exchange": {
+    "manifest_sha256": "75c71a46fb625b3d328be5a805209124db86c573613264925e936f068889c045",
+    "files": 2
+  },
+  "source_build": {
+    "engine": "SQLite",
+    "sqlite_version": "3.46.1",
+    "fixture_id": "research-documentary-inert-continuation-20261129",
+    "table_counts": {
+      "ct_meta": 3,
+      "ct_sources": 25,
+      "ct_documents": 25,
+      "ct_entities": 48,
+      "ct_references": 272,
+      "ct_bindings": 201,
+      "ct_claims": 17,
+      "ct_citations": 40,
+      "ct_terms": 4,
+      "ct_experiments": 1,
+      "ct_scene_objects": 9,
+      "ct_supports": 2,
+      "ct_samples": 1314,
+      "ct_rescoring": 0,
+      "ct_rescoring_sources": 0
+    },
+    "source_bytes_checked": 25,
+    "passed": true
+  },
+  "import": {
+    "engine": "PostgreSQL",
+    "fixture_id": "research-documentary-inert-continuation-20261129",
+    "table_counts": {
+      "ct_bindings": 201,
+      "ct_citations": 40,
+      "ct_claims": 17,
+      "ct_documents": 25,
+      "ct_entities": 48,
+      "ct_experiments": 1,
+      "ct_meta": 3,
+      "ct_references": 272,
+      "ct_rescoring": 0,
+      "ct_rescoring_sources": 0,
+      "ct_samples": 1314,
+      "ct_scene_objects": 9,
+      "ct_sources": 25,
+      "ct_supports": 2,
+      "ct_terms": 4
+    },
+    "source_bytes_checked": 25,
+    "manifest_pin_checked": true,
+    "passed": true
+  },
+  "receiving_analysis": {
+    "schema": "schism.archived-trajectory-rescoring/1",
+    "id": "receiver-trajectory-rescoring-1",
+    "created_at": "2026-11-29T18:10:30.203901+00:00",
+    "actor": "catalog_writer",
+    "scope": "Native PostgreSQL analysis of archived inert-sphere samples and executed scene geometry; no new dynamics, physical calibration or vendor execution.",
+    "origin_observation": {
+      "host": "loopback",
+      "port": 40577,
+      "observation": "connection_refused",
+      "observed_at": "2026-11-29T18:10:30.149519+00:00"
+    },
+    "inputs": [
+      {
+        "source_id": "public-continuation-experiment",
+        "sha256": "4da1a175dc8129a2d5bc59fd9c601dd4df76fd2195207417659a9925cbf77c2c"
+      },
+      {
+        "source_id": "public-continuation-replay",
+        "sha256": "a5ba96cc676b599cb434de30e78925b2f35e489279c54ee2fa29cdbabb1e952b"
+      },
+      {
+        "source_id": "public-continuation-scene",
+        "sha256": "ed814b6772e6a87f2cd7102feb5dfd18f94057c81ff9887ebf5acf2af21fb5e2"
+      }
+    ],
+    "new_dynamics_steps": 0,
+    "position_unit": "m",
+    "time_unit": "s",
+    "method": "Per-object SQL count/min/max/final sample, joined to the exact scene radius and maximum support containing final X/Y; floor fallback.",
+    "query_sha256": "40f575c1315ae8844d51b0bcc482086520355399404c3aa26b0b952f3cd0ad7d",
+    "results": [
+      {
+        "object_id": "floor-large",
+        "sample_count": 146,
+        "first_time_s": 0.10000000000000007,
+        "last_time_s": 2.9999999999997806,
+        "min_height_m": 0.016480395627371094,
+        "max_height_m": 0.7404595000000002,
+        "final_height_m": 0.03983117136398881,
+        "radius_m": 0.04,
+        "support_height_m": 0.0,
+        "final_residual_m": -0.00016882863601119097
+      },
+      {
+        "object_id": "floor-medium",
+        "sample_count": 146,
+        "first_time_s": 0.10000000000000007,
+        "last_time_s": 2.9999999999997806,
+        "min_height_m": -0.003519604372628925,
+        "max_height_m": 0.7204595000000001,
+        "final_height_m": 0.01983117136374504,
+        "radius_m": 0.02,
+        "support_height_m": 0.0,
+        "final_residual_m": -0.00016882863625496125
+      },
+      {
+        "object_id": "floor-small",
+        "sample_count": 146,
+        "first_time_s": 0.10000000000000007,
+        "last_time_s": 2.9999999999997806,
+        "min_height_m": -0.013519604372628875,
+        "max_height_m": 0.7104595000000001,
+        "final_height_m": 0.009831171363989371,
+        "radius_m": 0.01,
+        "support_height_m": 0.0,
+        "final_residual_m": -0.00016882863601062892
+      },
+      {
+        "object_id": "left-large",
+        "sample_count": 146,
+        "first_time_s": 0.10000000000000007,
+        "last_time_s": 2.9999999999997806,
+        "min_height_m": 0.19676662983595694,
+        "max_height_m": 0.7404595000000002,
+        "final_height_m": 0.21983117136387506,
+        "radius_m": 0.04,
+        "support_height_m": 0.18,
+        "final_residual_m": -0.00016882863612494026
+      },
+      {
+        "object_id": "left-medium",
+        "sample_count": 146,
+        "first_time_s": 0.10000000000000007,
+        "last_time_s": 2.9999999999997806,
+        "min_height_m": 0.1767666298359569,
+        "max_height_m": 0.7204595000000001,
+        "final_height_m": 0.19983117136387207,
+        "radius_m": 0.02,
+        "support_height_m": 0.18,
+        "final_residual_m": -0.0001688286361279101
+      },
+      {
+        "object_id": "left-small",
+        "sample_count": 146,
+        "first_time_s": 0.10000000000000007,
+        "last_time_s": 2.9999999999997806,
+        "min_height_m": 0.16676662983595691,
+        "max_height_m": 0.7104595000000001,
+        "final_height_m": 0.1898311713636575,
+        "radius_m": 0.01,
+        "support_height_m": 0.18,
+        "final_residual_m": -0.00016882863634248846
+      },
+      {
+        "object_id": "right-large",
+        "sample_count": 146,
+        "first_time_s": 0.10000000000000007,
+        "last_time_s": 2.9999999999997806,
+        "min_height_m": 0.25932954111296935,
+        "max_height_m": 0.7404595000000002,
+        "final_height_m": 0.2798311713638672,
+        "radius_m": 0.04,
+        "support_height_m": 0.24,
+        "final_residual_m": -0.00016882863613276733
+      },
+      {
+        "object_id": "right-medium",
+        "sample_count": 146,
+        "first_time_s": 0.10000000000000007,
+        "last_time_s": 2.9999999999997806,
+        "min_height_m": 0.2393295411129694,
+        "max_height_m": 0.7204595000000001,
+        "final_height_m": 0.2598311713639334,
+        "radius_m": 0.02,
+        "support_height_m": 0.24,
+        "final_residual_m": -0.00016882863606659804
+      },
+      {
+        "object_id": "right-small",
+        "sample_count": 146,
+        "first_time_s": 0.10000000000000007,
+        "last_time_s": 2.9999999999997806,
+        "min_height_m": 0.2293295411129693,
+        "max_height_m": 0.7104595000000001,
+        "final_height_m": 0.24983117136378555,
+        "radius_m": 0.01,
+        "support_height_m": 0.24,
+        "final_residual_m": -0.000168828636214452
+      }
+    ]
+  },
+  "new_campaign_id": "receiver-trajectory-rescoring-1",
+  "backup": {
+    "format": "PostgreSQL native custom-format dump",
+    "sha256": "7fd0d35a152c6717119a792e09036f33e3979034a5a1ae2fab5a90dff18975f9",
+    "restored_to": "fresh database in the isolated receiving cluster",
+    "authority": "Receiver deliberately regrants reader/writer roles after restoring data; original ACLs are not transplanted."
+  },
+  "source_inventory": [
+    {
+      "id": "public-vendor-findings",
+      "path": "sources/documentary/findings.json",
+      "sha256": "7751df96f38f4c805eaeb1d383106dbbc5c99b4f1bfbfa6dc6210eaa1405d7be",
+      "bytes": 47803,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-anduril",
+      "path": "sources/documentary/records/anduril.json",
+      "sha256": "13859f9918269263bfca4211f3e50cc959ded30fb933497b7c2a41d1d7c575da",
+      "bytes": 4285,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-applied-intuition",
+      "path": "sources/documentary/records/applied-intuition.json",
+      "sha256": "91841045b696338f0fecb3ed2545a78e51a825a2589610f6d6d276b93ec4b24b",
+      "bytes": 2928,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-auterion",
+      "path": "sources/documentary/records/auterion.json",
+      "sha256": "229e622b2cd4de76bb7fa95c2cdd87c6c2852b268115255eb1dca76454a9b68a",
+      "bytes": 3996,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-castelion",
+      "path": "sources/documentary/records/castelion.json",
+      "sha256": "1945a9bb2ab424c9e6456e109ce0513aaaf7e40392361fed34f0bcdb375fac1d",
+      "bytes": 1235,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-darkhive",
+      "path": "sources/documentary/records/darkhive.json",
+      "sha256": "ed2963c59d62e0bfd4113f8c9c42e5b5b1108d2d60a94c5a8bcb141d5282cff7",
+      "bytes": 1521,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-dunedain",
+      "path": "sources/documentary/records/dunedain.json",
+      "sha256": "b6135d7e9666af30b5dce44d59fa65f5289004f048df41d05df964749c3abf42",
+      "bytes": 2324,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-epirus",
+      "path": "sources/documentary/records/epirus.json",
+      "sha256": "f25b5477bc5a3f0e6b83c7288651fa2dd998fd36e039951ac59a4671bc0da420",
+      "bytes": 1494,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-firestorm",
+      "path": "sources/documentary/records/firestorm.json",
+      "sha256": "1854e16d5ee11a8326949b9f7d7f9d085bf43882700954f9624a27d6c13fad4b",
+      "bytes": 1628,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-helsing",
+      "path": "sources/documentary/records/helsing.json",
+      "sha256": "c17d6d9e4b31ba05fb72c8968e8766776e5e8f397e6265adce25f8a0103779ea",
+      "bytes": 1527,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-neros",
+      "path": "sources/documentary/records/neros.json",
+      "sha256": "76051cb9d663e9340a6bf0e0149f328ed4345617a3d1b239bac351890f7041d4",
+      "bytes": 1269,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-palantir",
+      "path": "sources/documentary/records/palantir.json",
+      "sha256": "810e6c8299ce07806706739ebb28fa8e82ee49bdb06213e48274e7fe09d827df",
+      "bytes": 3063,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-quantum-systems",
+      "path": "sources/documentary/records/quantum-systems.json",
+      "sha256": "a93a68cbea1f08b110bfb701363c3f751e0a48c0d4c4bbb7f834c4fdd7768653",
+      "bytes": 1586,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-red-cat",
+      "path": "sources/documentary/records/red-cat.json",
+      "sha256": "ba37e9ef317b346fbbd8f7e74b18ab852d67d16f09382b87175f39eab3e55bd9",
+      "bytes": 1766,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-rune",
+      "path": "sources/documentary/records/rune.json",
+      "sha256": "22075c3a3ebf3f481115bb3023870f738b34500baa9c6181ad29c870684fac57",
+      "bytes": 1398,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-saronic",
+      "path": "sources/documentary/records/saronic.json",
+      "sha256": "4aee5ce52c74327800d005322feb52abc1c9c4f42da4e20156aadd50e227084f",
+      "bytes": 1835,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-shield-ai",
+      "path": "sources/documentary/records/shield-ai.json",
+      "sha256": "fbc8b8f9b915ed3a687e7be103586457b874a6e6df75703d0e0f803b58ffc666",
+      "bytes": 2792,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-vendor-skydio",
+      "path": "sources/documentary/records/skydio.json",
+      "sha256": "72a516800d3fdf9bbe22daea15905d23fae3d5fd703219cb7bff524ef22ba179",
+      "bytes": 2663,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-continuation-experiment",
+      "path": "sources/continuation/experiment.json",
+      "sha256": "4da1a175dc8129a2d5bc59fd9c601dd4df76fd2195207417659a9925cbf77c2c",
+      "bytes": 6264,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-continuation-replay",
+      "path": "sources/continuation/replay.json",
+      "sha256": "a5ba96cc676b599cb434de30e78925b2f35e489279c54ee2fa29cdbabb1e952b",
+      "bytes": 112904,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-continuation-scene",
+      "path": "sources/continuation/scene.json",
+      "sha256": "ed814b6772e6a87f2cd7102feb5dfd18f94057c81ff9887ebf5acf2af21fb5e2",
+      "bytes": 1849,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-continuation-verification",
+      "path": "sources/continuation/verification.json",
+      "sha256": "157c3c684fcc5ee600f27d4bd6e648a402fc781a20ac66e43ed4f8b051928f41",
+      "bytes": 6205,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-continuation-handover",
+      "path": "sources/continuation/handover.json",
+      "sha256": "db1defabce81dec7e9bcb9866eb8f7aa6554b3d6d7ced342345364f1ced46b71",
+      "bytes": 6485,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-continuation-lineage",
+      "path": "sources/continuation/lineage.json",
+      "sha256": "f3f24c14d86715a6207a1a5d09aac251abb28988a10bc57efd8c4c232aa0e10e",
+      "bytes": 920,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    },
+    {
+      "id": "public-continuation-plan",
+      "path": "sources/continuation/plan.json",
+      "sha256": "4fa4698fc7b978b080a771006fde9bb74a3c323c3ef88b4a56a457be115b4867",
+      "bytes": 577,
+      "license": "Apache-2.0; third-party quotations and linked documents retain their original rights"
+    }
+  ],
+  "passed": true,
+  "state": "completed",
+  "owned_cluster_stopped": true,
+  "owned_reader_processes_stopped": true,
+  "checks": [
+    {
+      "name": "SQLite reconstructs complete typed catalogue",
+      "passed": true
+    },
+    {
+      "name": "SQLite native trajectory query agrees with independent original-file oracle",
+      "passed": true,
+      "detail": {
+        "objects": 9,
+        "samples": 1314
+      }
+    },
+    {
+      "name": "Original reader consumes the SQLite source",
+      "passed": true
+    },
+    {
+      "name": "Independent PostgreSQL native queries preserve the source results",
+      "passed": true
+    },
+    {
+      "name": "PostgreSQL reconstructs complete typed catalogue",
+      "passed": true
+    },
+    {
+      "name": "PostgreSQL trajectory join agrees with independent original-file oracle",
+      "passed": true
+    },
+    {
+      "name": "Wrong database credential is refused",
+      "passed": true
+    },
+    {
+      "name": "Reader role cannot create a persistent table in the public schema",
+      "passed": true
+    },
+    {
+      "name": "Reader role cannot assume owner authority",
+      "passed": true
+    },
+    {
+      "name": "Unmodified pinned exchange imports into a fresh sibling schema",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": true,
+        "probe_schema_removed": true,
+        "independent_import_state_equal": true
+      }
+    },
+    {
+      "name": "Changed manifest fails the separately retained identity pin",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "0bb547fe2ec8f8905d68f7cf6a79300056f63c58f931ce62b3b770bfb9757455",
+        "outer_snapshot_identity_resealed": false
+      }
+    },
+    {
+      "name": "Changed snapshot bytes fail the declared snapshot identity",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "5c58d2eff79493e96b9e8b420dbc07a60f058c22a60c79f4ce1cdb8a2439a04f",
+        "outer_snapshot_identity_resealed": false
+      }
+    },
+    {
+      "name": "Missing retained source bytes are refused",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "e955af1b1ca98ac8fa4b4e8ed62aa2f8e402597ac476bc114748f61627e58a88",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Changed retained source bytes are refused",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "e955af1b1ca98ac8fa4b4e8ed62aa2f8e402597ac476bc114748f61627e58a88",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Duplicate source identity is refused",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "b6bd8f2f94bbfd74776d30f13d2076a02a333c72358b5f41a386a315ddda3885",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Duplicate catalogue entity identity is refused",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "a29d1570c98098de2f76dbb931b34f1a2a54c5cdb032e1627a3318b3a2e60e48",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Unresolved source relationship is refused",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "0c8ffbcdc582a2b20d45fa7b671c911b33ee993c4ad2a46fce3d9f2f5ed9557d",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Altered source-derived documentary projection is refused",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "5153b787558e0639f4704b6caaf5303720ccccf39e9f2ee34b622ee797880349",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Boolean true cannot replace integer ordinal one",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "012d15b2ead4dfcc7f7dac30c0b012fa9d51f376dd57daa02b81e5e9c77a8e5f",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Null cannot replace an absent source-document key",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "8f482ff05a45e351b9e22f4b6f611cab825225f440be762f68bdbe1984fc532c",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Reordered retained source-document array is refused",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "8f482ff05a45e351b9e22f4b6f611cab825225f440be762f68bdbe1984fc532c",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Changed measurement unit projection is refused",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true,
+        "probe_schema_committed": false,
+        "probe_schema_removed": true,
+        "exception": "TransferError",
+        "refusal_sha256": "46e8f23e3a5a3dfd76ff1e29b4f7506e3b74110c2df67e0e0ab15e6418f181e6",
+        "outer_snapshot_identity_resealed": true
+      }
+    },
+    {
+      "name": "Reader role cannot insert receiving analysis",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "42501",
+        "observed_sqlstate": "42501",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "Reader role cannot update a retained source",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "42501",
+        "observed_sqlstate": "42501",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "Writer role cannot insert retained base sources",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "42501",
+        "observed_sqlstate": "42501",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "Writer role cannot update a retained source",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "42501",
+        "observed_sqlstate": "42501",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "Writer role cannot delete a retained source",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "42501",
+        "observed_sqlstate": "42501",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "Writer role may append receiving SQL records and source links",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": null,
+        "observed_sqlstate": null,
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "Writer role cannot rewrite its appended analysis",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "42501",
+        "observed_sqlstate": "42501",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "Writer role cannot delete its appended analysis",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "42501",
+        "observed_sqlstate": "42501",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "PostgreSQL rejects duplicate source identity",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "23505",
+        "observed_sqlstate": "23505",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "PostgreSQL rejects duplicate entity identity",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "23505",
+        "observed_sqlstate": "23505",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "PostgreSQL rejects duplicate receiving analysis identity",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "23505",
+        "observed_sqlstate": "23505",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "PostgreSQL rejects an unresolved receiving source link",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "transaction": "rolled back explicitly or on session error",
+        "expected_sqlstate": "23503",
+        "observed_sqlstate": "23503",
+        "snapshot_before_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "snapshot_after_sha256": "dd6e7846f5c51dc0d51ae427bbdf231b97382f2529f627112c96909892efd777",
+        "accepted_state_unchanged": true
+      }
+    },
+    {
+      "name": "Original reader endpoint refuses connection after shutdown",
+      "passed": true
+    },
+    {
+      "name": "Original SQLite working path is unavailable",
+      "passed": true
+    },
+    {
+      "name": "Receiving analysis identity cannot be reused",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "attempted_analysis_id": "receiver-trajectory-rescoring-1",
+        "snapshot_before_sha256": "6c8a8431e65d782c3055940109c0a15440cf95a39fef41f44a734ef43b7b169e",
+        "snapshot_after_sha256": "6c8a8431e65d782c3055940109c0a15440cf95a39fef41f44a734ef43b7b169e",
+        "accepted_state_unchanged": true,
+        "exception": "TransferError",
+        "refusal_sha256": "3b9692708c1be30e45b14ff8f3b1eea151ef6449c0feca2b65befe62095d04d0"
+      }
+    },
+    {
+      "name": "Receiving analysis cannot reuse a predecessor campaign identity",
+      "passed": true,
+      "detail": {
+        "test_data": true,
+        "attempted_analysis_id": "public-native-continuation-030",
+        "snapshot_before_sha256": "6c8a8431e65d782c3055940109c0a15440cf95a39fef41f44a734ef43b7b169e",
+        "snapshot_after_sha256": "6c8a8431e65d782c3055940109c0a15440cf95a39fef41f44a734ef43b7b169e",
+        "accepted_state_unchanged": true,
+        "exception": "TransferError",
+        "refusal_sha256": "4d616ba793a12ecf43fd3699db7730b6076e3c3d59f15bb1d383b83b5443d5b8"
+      }
+    },
+    {
+      "name": "Receiving-side analysis preserves the original trajectory answers",
+      "passed": true
+    },
+    {
+      "name": "Receiving catalogue retains every predecessor entity",
+      "passed": true
+    },
+    {
+      "name": "Receiver stores one new archived-data rescoring campaign",
+      "passed": true
+    },
+    {
+      "name": "Fresh receiving reader serves the continued PostgreSQL catalogue",
+      "passed": true
+    },
+    {
+      "name": "Original endpoint remains unavailable during receiving work",
+      "passed": true
+    },
+    {
+      "name": "Receiving HTTP query endpoint reads the new database state",
+      "passed": true
+    },
+    {
+      "name": "Receiving browser surface remains read-only",
+      "passed": true
+    },
+    {
+      "name": "Existing reader user path works with the receiving store",
+      "passed": true
+    },
+    {
+      "name": "Native PostgreSQL backup restores original and new typed catalogue",
+      "passed": true
+    },
+    {
+      "name": "Native PostgreSQL backup restores queryable receiving analysis",
+      "passed": true
+    },
+    {
+      "name": "Runtime source bytes remain unchanged throughout qualification",
+      "passed": true
+    }
+  ],
+  "transitions": [
+    {
+      "state": "source_query_and_reader_accepted",
+      "observed_at": "2026-11-29T18:09:40.090318+00:00"
+    },
+    {
+      "state": "exchange_exported",
+      "observed_at": "2026-11-29T18:09:40.180723+00:00"
+    },
+    {
+      "state": "receiver_import_and_semantics_accepted",
+      "observed_at": "2026-11-29T18:09:44.627672+00:00"
+    },
+    {
+      "state": "failure_controls_accepted",
+      "observed_at": "2026-11-29T18:10:29.935555+00:00"
+    },
+    {
+      "state": "source_stopped_and_working_store_withdrawn",
+      "observed_at": "2026-11-29T18:10:29.941578+00:00"
+    },
+    {
+      "state": "new_analysis_stored_and_displayable_after_source_withdrawal",
+      "observed_at": "2026-11-29T18:10:36.691962+00:00"
+    },
+    {
+      "state": "browser_handoff_ready",
+      "observed_at": "2026-11-29T18:10:36.693317+00:00"
+    },
+    {
+      "state": "receiving_backup_restored",
+      "observed_at": "2026-11-29T18:10:43.803863+00:00"
+    }
+  ],
+  "private_receipt_sha256": "d66c5f8748d6d0a87df609383562b551b42578499b7f5f545146bd3f2f789563",
+  "projection_scope": "Complete check dispositions and accepted results; private runtime locations, credentials, rejected-input copies and process logs excluded.",
+  "browser": {
+    "passed": true,
+    "browser": "Chrome/155.0.8059.84",
+    "checks": 46,
+    "receipt": "browser.json"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "schism.catalog-transfer-reader-owner/1",
+  "source_repository": "https://github.com/BigBirdReturns/axm-tools",
+  "source_commit": "db642c86dcfa4c9e2e0fedf1a493230938b6c45e",
+  "source_release": "Research Studio 0.3.0",
+  "licence": "Apache-2.0",
+  "copy_rule": "Exact copied bytes. No runtime import from another tool. A changed reader requires a new identity and qualification.",
+  "scope": "Frozen catalogue validator and read-only browser assets. The catalogue-transfer server supplies its /api/catalog response from the selected database; this copy grants no source availability beyond the bundle.",
+  "files": [
+    {
+      "path": "studio.py",
+      "original_path": "schism/research-studio/app/studio.py",
+      "sha256": "09108f7babe7a799b9bb75a86c30c74512bbb973f728e3e083006bd81e9f00ea",
+      "bytes": 31763
+    },
+    {
+      "path": "LICENSE",
+      "original_path": "schism/research-studio/app/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "web/index.html",
+      "original_path": "schism/research-studio/app/web/index.html",
+      "sha256": "5375c78d869d1ee092ce490ed7808400f81e2a0782b0e08f05de80f7caca0c6c",
+      "bytes": 4113
+    },
+    {
+      "path": "web/app.js",
+      "original_path": "schism/research-studio/app/web/app.js",
+      "sha256": "d58142e297f0087b72b5fb77554cfa4524da21c2ac0237bbfd8f0b7b2dbba789",
+      "bytes": 37939
+    },
+    {
+      "path": "web/style.css",
+      "original_path": "schism/research-studio/app/web/style.css",
+      "sha256": "0e8b78194096d7fa52704196833c6fc32f4fb40f00aaee0c8faccbf79a2ec802",
+      "bytes": 24391
+    },
+    {
+      "path": "web/README.md",
+      "original_path": "schism/research-studio/app/web/README.md",
+      "sha256": "f026ce7cd0b1dccb444ea2264764bf2860b0c4daf96ade69384b4fb6f66e1b6d",
+      "bytes": 4378
+    }
+  ]
+}
