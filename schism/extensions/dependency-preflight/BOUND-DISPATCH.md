@@ -126,9 +126,12 @@ Apache-2.0 licence; that licence does not relicense the replay materials.
 
 ## Scope and continuation
 
-Qualification currently targets the source Stack on Linux x86_64. Windows and
-the frozen controller launcher require their own receiving checks. The native
-task timeout and cancellation apply to the adapter and its child process.
+The source Stack receiving path passed all 16 checks on Linux x86_64 with
+Python 3.14.4 and independently on Windows AMD64 with Python 3.13.15. Both runs
+used the existing qualified Stack runtime and separately initialized recipient
+state. Frozen controller binaries retain their separate receiving requirement.
+The native task timeout and cancellation apply to the adapter and its child
+process.
 
 The adapter binds the executable file and declared inputs. A complete runtime
 kit still needs the interpreter's standard library, extension modules, external

@@ -85,16 +85,34 @@
   "cases_passed": 16,
   "cases_total": 16,
   "controller_authored_bytes_changed": false,
-  "independence": "Separate synthetic publisher and receiver identities on one host; in-house qualification",
+  "independence": "Two operating-system hosts in one estate, with separately initialized native publisher/receiver identities per run; in-house qualification.",
   "limitations": [
     "Selected executable and signed input identities are bound; complete interpreter libraries/driver/ABI closure remains separate.",
     "Same-account hostile concurrent mutation is not contained.",
     "Passive replay exercise remains private because project-level licensing is unresolved.",
-    "Windows and frozen-controller receiving qualification remain separate."
+    "Frozen-controller binaries retain a separate receiving requirement."
   ],
+  "metadata_correction": "The qualifier now says one receiving host per invocation instead of hardcoding Linux. Executed adapter, verifier, staging and controller bytes retain their accepted identities; only qualification wording and documentation changed.",
   "original_controller_files": 43,
   "qualification_sha256": "660f8921acd837bbbb551a62cf2ddfcab5d20f28b8b2c25b7ea130f5eddb9e8c",
-  "qualified_platform": "Linux x86_64, source Stack 0.1.1, Python 3.14.4",
+  "qualified_platforms": [
+    {
+      "architecture": "x86_64",
+      "passed": 16,
+      "python": "3.14.4",
+      "qualification_sha256": "660f8921acd837bbbb551a62cf2ddfcab5d20f28b8b2c25b7ea130f5eddb9e8c",
+      "system": "Linux",
+      "total": 16
+    },
+    {
+      "architecture": "AMD64",
+      "passed": 16,
+      "python": "3.13.15",
+      "qualification_sha256": "d25a594172e7cea6f6963115ce6d7acf39eec62ee327983d49104cb31cd76056",
+      "system": "Windows",
+      "total": 16
+    }
+  ],
   "schema": "schism.bound-dispatch-source-qualification/v1",
   "scope": "Actual native signed-task receiver execution of original CSV summary and passive recorded-simulation replay, plus selected failure boundaries",
   "status": "passed"

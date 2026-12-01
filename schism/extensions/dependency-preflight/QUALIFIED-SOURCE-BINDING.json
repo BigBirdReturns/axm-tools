@@ -1,0 +1,38 @@
+{
+  "behavioral_rerun_needed": false,
+  "controller_source_changed": false,
+  "execution_sources": [
+    {
+      "exactly_matches_qualified_commit": true,
+      "path": "schism/extensions/dependency-preflight/bound_task.py",
+      "sha256": "22b71621030dac40ad62d1e81ec00e3669ad79c3de1e805fae33f61d10c877e7"
+    },
+    {
+      "exactly_matches_qualified_commit": true,
+      "path": "schism/extensions/dependency-preflight/preflight.py",
+      "sha256": "a6a259c010feddcc837bc7826806344169c6900b596e1121981060d55b8639a4"
+    },
+    {
+      "exactly_matches_qualified_commit": true,
+      "path": "schism/extensions/dependency-preflight/BASE_SOURCE.json",
+      "sha256": "2ff356149fcdd3128d405040345a174cde554f4f350206465e28574d9bbd1e25"
+    },
+    {
+      "exactly_matches_qualified_commit": true,
+      "path": "schism/extensions/dependency-preflight/stage_bound_examples.py",
+      "sha256": "89bf7866d0b4f83f5e41126f94c69a6da5436e56aca9dd51bd5326d17fb649fa"
+    }
+  ],
+  "qualified_execution_commit": "ccc8d156f3cffea6630cc845582837c183bbb9ae",
+  "qualified_hosts": [
+    "Linux x86_64",
+    "Windows AMD64"
+  ],
+  "qualified_source_archive_sha256": "9eca016ff95efc6bb2cf8aaed0cdf68619065c889aee0f4c59522f481935e77c",
+  "qualifier_metadata_only_change": {
+    "after_sha256": "0e995d66e4f47a6500fa3b4f0aeb72680f58155bc6e8d29d18d0304a79a8db24",
+    "before_sha256": "24eefa8e453fb9a28686d30e2e78268d76f93b7e5db5e7e73f0096a858a79276",
+    "exact_change": "Replace one-host Linux wording with one receiving host per invocation"
+  },
+  "schema": "schism.qualified-source-binding/v1"
+}

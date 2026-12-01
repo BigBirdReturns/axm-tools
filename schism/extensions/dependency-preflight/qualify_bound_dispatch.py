@@ -193,7 +193,7 @@ def run(schism_root, replay_source, out):
               "recipient_state": str(recipient), "python": sys.version, "platform": platform.platform(),
               "applications_executed": 2, "training_runs": 0, "networked_application_commands": 0,
               "source_withdrawal": "Staging application source directories renamed after import; receiver used its signed retained copies",
-              "limitations": ["One Linux host; separate publisher/receiver identities are not separate organisations",
+              "limitations": ["One receiving host per invocation; separate publisher/receiver identities are not separate organisations",
                               "Selected executable is bound; interpreter libraries and drivers are not a complete runtime closure",
                               "The OS account remains the boundary; hostile same-account concurrent mutation is not contained",
                               "Passive replay has no project licence; private recipient exercise only"]}
