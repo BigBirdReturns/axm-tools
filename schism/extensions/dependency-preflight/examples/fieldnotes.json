@@ -1,0 +1,51 @@
+{
+  "schema": "schism.dependency-support/v1",
+  "application": {
+    "id": "fieldnotes",
+    "version": "1.1.0",
+    "data_schema": "fieldnotes/1"
+  },
+  "platform": {
+    "systems": [
+      "Linux",
+      "Windows"
+    ],
+    "architectures": [
+      "x86_64"
+    ]
+  },
+  "executables": [
+    {
+      "id": "python",
+      "kind": "python",
+      "implementation": "CPython",
+      "minimum_version": [
+        3,
+        11,
+        0
+      ],
+      "sha256": null
+    }
+  ],
+  "inputs": [],
+  "rights": [
+    {
+      "component": "application-source",
+      "status": "license_text_supplied",
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "component": "python-runtime",
+      "status": "recipient_supplied",
+      "path": null,
+      "sha256": null
+    }
+  ],
+  "support": {
+    "status": "not_committed",
+    "provider": null,
+    "terms_path": null,
+    "terms_sha256": null
+  }
+}

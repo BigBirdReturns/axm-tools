@@ -1,0 +1,101 @@
+{
+  "attempts": [
+    {
+      "id": "r01",
+      "reason": "Trust was explicitly granted to both applications before the second expected refusal; corrected scope sequencing.",
+      "state": "failed_harness"
+    },
+    {
+      "id": "r02",
+      "reason": "14 behavior cases passed; inventory comparison counted generated runner bytecode. Original 43 source files independently matched the published manifest. Before inventory remained in process memory and was lost.",
+      "state": "failed_harness_inventory"
+    },
+    {
+      "id": "r03",
+      "reason": "Full retained before/after inventories including existing caches match; child launches inherit no-bytecode setting; original source verifier and added native launcher-tamper case pass.",
+      "state": "passed"
+    }
+  ],
+  "cases": [
+    {
+      "name": "csv-summary-bound:native-trust-required",
+      "passed": true
+    },
+    {
+      "name": "passive-replay-check:native-trust-required",
+      "passed": true
+    },
+    {
+      "name": "actual-csv-result-from-withdrawn-source",
+      "passed": true
+    },
+    {
+      "name": "actual-passive-replay-677-records",
+      "passed": true
+    },
+    {
+      "name": "all-replay-inputs-consumed-as-snapshots",
+      "passed": true
+    },
+    {
+      "name": "changed-runtime-identity-refused",
+      "passed": true
+    },
+    {
+      "name": "wrong-release-selection-refused",
+      "passed": true
+    },
+    {
+      "name": "wrong-publisher-selection-refused",
+      "passed": true
+    },
+    {
+      "name": "missing-input-binding-refused",
+      "passed": true
+    },
+    {
+      "name": "changed-input-refused-before-command",
+      "passed": true
+    },
+    {
+      "name": "native-signed-dispatch-tamper-refused",
+      "passed": true
+    },
+    {
+      "name": "native-launcher-tamper-refused-before-spawn",
+      "passed": true
+    },
+    {
+      "name": "native-revoked-publisher-refused",
+      "passed": true
+    },
+    {
+      "name": "snapshot-path-escape-refused",
+      "passed": true
+    },
+    {
+      "name": "unsigned-command-form-refused",
+      "passed": true
+    },
+    {
+      "name": "original-controller-source-unchanged",
+      "passed": true
+    }
+  ],
+  "cases_passed": 16,
+  "cases_total": 16,
+  "controller_authored_bytes_changed": false,
+  "independence": "Separate synthetic publisher and receiver identities on one host; in-house qualification",
+  "limitations": [
+    "Selected executable and signed input identities are bound; complete interpreter libraries/driver/ABI closure remains separate.",
+    "Same-account hostile concurrent mutation is not contained.",
+    "Passive replay exercise remains private because project-level licensing is unresolved.",
+    "Windows and frozen-controller receiving qualification remain separate."
+  ],
+  "original_controller_files": 43,
+  "qualification_sha256": "660f8921acd837bbbb551a62cf2ddfcab5d20f28b8b2c25b7ea130f5eddb9e8c",
+  "qualified_platform": "Linux x86_64, source Stack 0.1.1, Python 3.14.4",
+  "schema": "schism.bound-dispatch-source-qualification/v1",
+  "scope": "Actual native signed-task receiver execution of original CSV summary and passive recorded-simulation replay, plus selected failure boundaries",
+  "status": "passed"
+}
