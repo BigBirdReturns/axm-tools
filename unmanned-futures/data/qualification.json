@@ -1,0 +1,73 @@
+{
+  "schema": "ufi.ground-lab.qualification.v1",
+  "date": "2026-12-03",
+  "source_commit": "f01192d861008b471b91e517d0f9acb06dc1a417",
+  "source_directory_tree": "78144164edbc1080c302b863f64b5197ed921f00",
+  "status": "passed",
+  "source_hashes": {
+    "index.html": "df3cb3221023ec2a5ac8e0d5b630f1e582fe86ef6e270dd7f7e0ca3731926d5c",
+    "style.css": "512619245054726243f364069629fce67fb70ac89f61bfac47622fe3feb614ee",
+    "app.js": "3fa7ae4a2dba37f1c36646844ea93c621767d5fbf1ecc3fa7f99986dbf86d012",
+    "browser-compat.js": "a6226ca2bf2300b1b5ce147f35aaedb6c09eaac90381d17ce5113080ded1d002",
+    "lab-core.js": "1e0beaba0b49888743096d9c2acf3f69a13c94d2ced47c70582e18627bceebd6",
+    "investigation-model.js": "9dcd935cf7823297c863e153c619b836e097ada120d029100202e27a5ccd9edc",
+    "assets/fonts.css": "6f4b39dc950708701cba76662492eac50aabdecc5ef0fb2e7b6bc281322afeda",
+    "data/provenance.json": "b33e86f25dea3a6b32405377823100249736fd30aff25bd01f4393817e644785",
+    "Ground_Robotics_Classroom_Copy.zip": "bddc4198e0f7c3a2400b05ac33c2954d431f9622fff83af58601e28376692c40"
+  },
+  "core": {
+    "groups_passed": 11,
+    "command": "node unmanned-futures/scripts/check-core.js",
+    "scope": [
+      "exact original model",
+      "same symptom different fault",
+      "matched repair comparisons",
+      "pathway and case isolation",
+      "changed-course transfer",
+      "retained history",
+      "reproducible export and import",
+      "tampered record refusal",
+      "storage failure visibility",
+      "browser-global execution"
+    ]
+  },
+  "browser": {
+    "steps_passed": 20,
+    "execution": "GitHub Actions Chromium browser; actual HTTP navigation, controls, downloads and file input",
+    "workflow_run": "https://github.com/BigBirdReturns/axm-tools/actions/runs/47182684448",
+    "source_branch_run": "https://github.com/BigBirdReturns/axm-tools/actions/runs/47182371567",
+    "scope": [
+      "both faults and unsuccessful/successful repairs",
+      "elementary one/three reading comparison",
+      "school reference measurements and unfamiliar course",
+      "case and pathway reasoning preservation",
+      "reset retains history",
+      "reload recovery",
+      "readable report download and independent open",
+      "malformed and unsupported imports preserve current work",
+      "fresh learner clearing",
+      "downloaded notebook restore",
+      "separate fresh browser profile restore",
+      "keyboard Home/End/arrow navigation",
+      "390px and 320px layouts including menu and populated notebook",
+      "no external runtime requests",
+      "no missing static resources",
+      "no uncaught JavaScript errors"
+    ]
+  },
+  "visual_review": {
+    "engine": "Slicer 5.12.4 / QtWebEngine 5.15.2 / Chromium 83",
+    "actual_screens_reviewed": [
+      "desktop entry",
+      "desktop rover",
+      "repair comparison",
+      "learner notebook",
+      "educator guide",
+      "390px entry and lab",
+      "390px educator guide",
+      "320px lab"
+    ],
+    "result": "passed after correcting animation timestamp clamping and final-position wording"
+  },
+  "evidence_boundary": "Automated software checks and producer visual review. Simulation readings are not physical robot measurements. UFI adoption, classroom delivery and measured learner outcomes are not asserted."
+}
