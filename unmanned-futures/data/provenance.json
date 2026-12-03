@@ -1,0 +1,468 @@
+{
+  "schema": "ufi.ground-lab.provenance.v1",
+  "checked_at": "2026-12-03",
+  "relationship": "Independent working demonstration prepared by Jonathan Sandhu for Unmanned Futures Institute. UFI adoption and classroom outcomes are not asserted.",
+  "official_site": "https://www.unmannedfuturesinstitute.com/",
+  "identity": {
+    "palette": {
+      "navy": "#060f1e",
+      "deep": "#02070f",
+      "gold": "#d4a54a",
+      "paper": "#f7f5ef",
+      "cream": "#f5eedd"
+    },
+    "fonts": [
+      "Chakra Petch",
+      "IBM Plex Sans",
+      "IBM Plex Mono"
+    ],
+    "rights": "UFI owns its name, mark and aircraft artwork. They identify the intended organization in this independently attributed demonstration; no new asset license or endorsement is asserted. Font licenses accompany the fonts.",
+    "assets": [
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/assets/ufi-delta-poster.jpg",
+        "resolved_url": "https://www.unmannedfuturesinstitute.com/assets/ufi-delta-poster.jpg",
+        "source_kind": "original HTTP response body",
+        "http_status": 200,
+        "content_type": "image/jpeg",
+        "last_modified": "Mon, 30 Nov 2026 20:44:19 GMT",
+        "retrieved_at": "2026-12-03T18:57:49.542953+00:00",
+        "bytes": 35850,
+        "sha256": "4530a348cc9c3974c9766a9938cde0b5b7a4fd4dd148dfb46267c23f3c141e77",
+        "path": "assets/ufi-delta-poster.jpg"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/assets/ufi-delta.webm",
+        "resolved_url": "https://www.unmannedfuturesinstitute.com/assets/ufi-delta.webm",
+        "source_kind": "original HTTP response body",
+        "http_status": 200,
+        "content_type": "video/webm",
+        "last_modified": "Mon, 30 Nov 2026 20:44:28 GMT",
+        "retrieved_at": "2026-12-03T18:57:49.552512+00:00",
+        "bytes": 414466,
+        "sha256": "bcf113656067f9111aeb4219f949634aecf485ad51740b14ae5d691ac2aaffc8",
+        "path": "assets/ufi-delta.webm"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/assets/ufi-delta.mp4",
+        "resolved_url": "https://www.unmannedfuturesinstitute.com/assets/ufi-delta.mp4",
+        "source_kind": "original HTTP response body",
+        "http_status": 200,
+        "content_type": "video/mp4",
+        "last_modified": "Mon, 30 Nov 2026 20:44:23 GMT",
+        "retrieved_at": "2026-12-03T18:57:49.541102+00:00",
+        "bytes": 368513,
+        "sha256": "a22547971966b3647f102277cf3663b2025e3c55820a11289412c5f0565836fb",
+        "path": "assets/ufi-delta.mp4"
+      },
+      {
+        "source_url": "https://raw.githubusercontent.com/cadsondemak/Chakra-Petch/master/OFL.txt",
+        "resolved_url": "https://raw.githubusercontent.com/cadsondemak/Chakra-Petch/master/OFL.txt",
+        "source_kind": "original HTTP response body",
+        "http_status": 200,
+        "content_type": "text/plain; charset=utf-8",
+        "last_modified": null,
+        "retrieved_at": "2026-12-03T18:57:54.339228+00:00",
+        "bytes": 4396,
+        "sha256": "13831d02389d917d22fcfa6c79f98f8acbf61d230add0e73a4d4dc5f3bfb9e56",
+        "path": "assets/licenses/ChakraPetch-OFL.txt"
+      },
+      {
+        "source_url": "https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/LICENSE.txt",
+        "resolved_url": "https://raw.githubusercontent.com/IBM/plex/master/packages/plex-sans/LICENSE.txt",
+        "source_kind": "original HTTP response body",
+        "http_status": 200,
+        "content_type": "text/plain; charset=utf-8",
+        "last_modified": null,
+        "retrieved_at": "2026-12-03T18:57:54.279088+00:00",
+        "bytes": 4456,
+        "sha256": "7e6b2818edbd8f6a01ae80641cc8f16a51080d08fb4e532be3a0b6f74adb07da",
+        "path": "assets/licenses/IBMPlex-OFL.txt"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/",
+        "source_kind": "exact inline SVG substring",
+        "retrieved_at": "2026-12-03T18:58:35.411379+00:00",
+        "bytes": 522,
+        "sha256": "c3212d98c46cd57b3d02fd151f21591805e6c3fecef107f7d3998a5cdca01d82",
+        "source_selector": "svg.brand-logo",
+        "rights": "UFI brand mark; no standalone reuse license supplied in homepage",
+        "path": "assets/ufi-mark.svg"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/",
+        "source_kind": "byte-exact decoded embedded WOFF2",
+        "retrieved_at": "2026-12-03T18:58:35.411379+00:00",
+        "bytes": 9968,
+        "sha256": "a5888696e9eb1b4bbbecc8eb3922b8369f49d4bddb72263e033cbd17f399be76",
+        "family": "Chakra Petch",
+        "weight": "600",
+        "font_name_table": {
+          "0": [
+            "Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)"
+          ],
+          "1": [
+            "Chakra Petch SemiBold"
+          ],
+          "2": [
+            "Regular"
+          ],
+          "5": [
+            "Version 1.000; ttfautohint (v1.6)"
+          ],
+          "14": [
+            "http://scripts.sil.org/OFL"
+          ]
+        },
+        "license_file": "licenses/ChakraPetch-OFL.txt",
+        "path": "assets/fonts/ChakraPetch-600.woff2"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/",
+        "source_kind": "byte-exact decoded embedded WOFF2",
+        "retrieved_at": "2026-12-03T18:58:35.411379+00:00",
+        "bytes": 9900,
+        "sha256": "ce5095dc1cb200aaa939e38067a0677018d10e9f26ec38cdcf1557ac524fc775",
+        "family": "Chakra Petch",
+        "weight": "700",
+        "font_name_table": {
+          "0": [
+            "Copyright 2018 The Chakra Petch Project Authors (https://github.com/m4rc1e/Chakra-Petch.git)"
+          ],
+          "1": [
+            "Chakra Petch"
+          ],
+          "2": [
+            "Bold"
+          ],
+          "5": [
+            "Version 1.000; ttfautohint (v1.6)"
+          ],
+          "14": [
+            "http://scripts.sil.org/OFL"
+          ]
+        },
+        "license_file": "licenses/ChakraPetch-OFL.txt",
+        "path": "assets/fonts/ChakraPetch-700.woff2"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/",
+        "source_kind": "byte-exact decoded embedded WOFF2",
+        "retrieved_at": "2026-12-03T18:58:35.411379+00:00",
+        "bytes": 22588,
+        "sha256": "3b646991d30055a93a4ecc499713d4347953a74a947ecab435ab72070cbdab0e",
+        "family": "IBM Plex Sans",
+        "weight": "400",
+        "font_name_table": {
+          "0": [
+            "Copyright 2019 IBM Corp. All rights reserved."
+          ],
+          "1": [
+            "IBM Plex Sans"
+          ],
+          "2": [
+            "Regular"
+          ],
+          "5": [
+            "Version 3.201"
+          ],
+          "14": [
+            "http://scripts.sil.org/OFL"
+          ]
+        },
+        "license_file": "licenses/IBMPlex-OFL.txt",
+        "path": "assets/fonts/IBMPlexSans-400.woff2"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/",
+        "source_kind": "byte-exact decoded embedded WOFF2",
+        "retrieved_at": "2026-12-03T18:58:35.411379+00:00",
+        "bytes": 24184,
+        "sha256": "0717336fb31fcdcde4b8deb3675bb4a0f7f6d484864afcd6751ac29975962203",
+        "family": "IBM Plex Sans",
+        "weight": "500",
+        "font_name_table": {
+          "0": [
+            "Copyright 2019 IBM Corp. All rights reserved."
+          ],
+          "1": [
+            "IBM Plex Sans Medium"
+          ],
+          "2": [
+            "Regular"
+          ],
+          "5": [
+            "Version 3.201"
+          ],
+          "14": [
+            "http://scripts.sil.org/OFL"
+          ],
+          "16": [
+            "IBM Plex Sans"
+          ],
+          "17": [
+            "Medium"
+          ]
+        },
+        "license_file": "licenses/IBMPlex-OFL.txt",
+        "path": "assets/fonts/IBMPlexSans-500.woff2"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/",
+        "source_kind": "byte-exact decoded embedded WOFF2",
+        "retrieved_at": "2026-12-03T18:58:35.411379+00:00",
+        "bytes": 24252,
+        "sha256": "8960851d691c054ed38e259bdcf1a6190d157b4203ed5bb32c632a863fb8ec2f",
+        "family": "IBM Plex Sans",
+        "weight": "600",
+        "font_name_table": {
+          "0": [
+            "Copyright 2019 IBM Corp. All rights reserved."
+          ],
+          "1": [
+            "IBM Plex Sans SemiBold"
+          ],
+          "2": [
+            "Regular"
+          ],
+          "5": [
+            "Version 3.201"
+          ],
+          "14": [
+            "http://scripts.sil.org/OFL"
+          ],
+          "16": [
+            "IBM Plex Sans"
+          ],
+          "17": [
+            "SemiBold"
+          ]
+        },
+        "license_file": "licenses/IBMPlex-OFL.txt",
+        "path": "assets/fonts/IBMPlexSans-600.woff2"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/",
+        "source_kind": "byte-exact decoded embedded WOFF2",
+        "retrieved_at": "2026-12-03T18:58:35.411379+00:00",
+        "bytes": 14708,
+        "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+        "family": "IBM Plex Mono",
+        "weight": "400",
+        "font_name_table": {
+          "0": [
+            "Copyright 2017 IBM Corp. All rights reserved."
+          ],
+          "1": [
+            "IBM Plex Mono"
+          ],
+          "2": [
+            "Regular"
+          ],
+          "5": [
+            "Version 2.3"
+          ],
+          "14": [
+            "http://scripts.sil.org/OFL"
+          ]
+        },
+        "license_file": "licenses/IBMPlex-OFL.txt",
+        "path": "assets/fonts/IBMPlexMono-400.woff2"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/",
+        "source_kind": "byte-exact decoded embedded WOFF2",
+        "retrieved_at": "2026-12-03T18:58:35.411379+00:00",
+        "bytes": 14888,
+        "sha256": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
+        "family": "IBM Plex Mono",
+        "weight": "500",
+        "font_name_table": {
+          "0": [
+            "Copyright 2017 IBM Corp. All rights reserved."
+          ],
+          "1": [
+            "IBM Plex Mono Medium"
+          ],
+          "2": [
+            "Regular"
+          ],
+          "5": [
+            "Version 2.3"
+          ],
+          "14": [
+            "http://scripts.sil.org/OFL"
+          ]
+        },
+        "license_file": "licenses/IBMPlex-OFL.txt",
+        "path": "assets/fonts/IBMPlexMono-500.woff2"
+      },
+      {
+        "source_url": "https://www.unmannedfuturesinstitute.com/",
+        "source_kind": "derived reference extraction; font CSS changes only URLs to byte-exact local font files",
+        "bytes": 1041,
+        "sha256": "6f4b39dc950708701cba76662492eac50aabdecc5ef0fb2e7b6bc281322afeda",
+        "path": "assets/fonts.css"
+      }
+    ]
+  },
+  "content": {
+    "schema": "axm.education-page-provenance.v1",
+    "title": "Ground robotics investigation prepared for Unmanned Futures Institute",
+    "review_date": "2026-12-03",
+    "status": "Independent demonstration prepared for UFI review",
+    "page_copy": {
+      "description": "Original explanatory and teaching prose informed by the listed official sources and the Fieldwork model.",
+      "program_boundary": "UFI's published school program serves middle and high school. Elementary and career-preparation pathways on this page are proposed extensions of this demonstration.",
+      "evidence_boundary": "Simulation behavior and educator guidance; no measured classroom learning outcome is asserted."
+    },
+    "official_sources": [
+      {
+        "id": "ufi-home",
+        "title": "Unmanned Futures Institute",
+        "url": "https://www.unmannedfuturesinstitute.com/",
+        "observed_on": "2026-12-03",
+        "supports": [
+          "Mission covering elementary education through careers and aerial, ground and maritime systems.",
+          "Founding-support status and funding-dependent program launches.",
+          "Instructor, equipment and curriculum delivery model; school-host responsibilities.",
+          "Published program names and their audiences."
+        ],
+        "exact_program_names": [
+          "In-School Robotics & Drone Course",
+          "FAA Part 107 Certification Track",
+          "Mission-Ready UxS Challenge"
+        ]
+      },
+      {
+        "id": "ufi-terms",
+        "title": "UxS Explained",
+        "url": "https://www.unmannedfuturesinstitute.com/uxs-explained.html",
+        "observed_on": "2026-12-03",
+        "supports": [
+          "UGV terminology.",
+          "The system includes the vehicle, control equipment, sensors, software, communications and people.",
+          "Human responsibility for operating and maintaining the system."
+        ]
+      },
+      {
+        "id": "ufi-interest",
+        "title": "UFI interest list",
+        "url": "https://www.unmannedfuturesinstitute.com/interest.html",
+        "observed_on": "2026-12-03",
+        "supports": [
+          "Interest collection by program and location.",
+          "Notification when a nearby program receives funding.",
+          "Parent or guardian submission for children under 13."
+        ]
+      },
+      {
+        "id": "ufi-sponsors",
+        "title": "Corporate sponsorship",
+        "url": "https://www.unmannedfuturesinstitute.com/sponsors.html",
+        "observed_on": "2026-12-03",
+        "supports": [
+          "Support directed to a program, region or cohort.",
+          "Equipment, expertise and facilities as contribution routes.",
+          "Scope established with a partner before payment instructions."
+        ]
+      },
+      {
+        "id": "ufi-practice",
+        "title": "Part 107 practice test",
+        "url": "https://www.unmannedfuturesinstitute.com/part-107-practice-test.html",
+        "observed_on": "2026-12-03",
+        "supports": [
+          "Existing interaction pattern: practice without registration, explanatory feedback, then an optional program-interest route."
+        ]
+      },
+      {
+        "id": "ufi-privacy",
+        "title": "Privacy policy",
+        "url": "https://www.unmannedfuturesinstitute.com/privacy.html",
+        "observed_on": "2026-12-03",
+        "supports": [
+          "Official UFI enrollment-interest handling and parental route."
+        ],
+        "boundary": "This policy covers UFI's website; it is not represented as the policy for this independently hosted demonstration."
+      }
+    ],
+    "official_routes": {
+      "programs": "https://www.unmannedfuturesinstitute.com/#programs",
+      "hosting": "https://www.unmannedfuturesinstitute.com/#contact",
+      "partnerships": "https://www.unmannedfuturesinstitute.com/#partner",
+      "support": "https://www.unmannedfuturesinstitute.com/#support",
+      "public_safety": "https://www.unmannedfuturesinstitute.com/#publicsafety",
+      "sponsorship": "https://www.unmannedfuturesinstitute.com/sponsors.html",
+      "interest": "https://www.unmannedfuturesinstitute.com/interest.html",
+      "verification": "Homepage fragment destinations were checked in the official HTML on the review date."
+    },
+    "teaching_model": {
+      "name": "Fieldwork 2.2 rover investigation",
+      "version": "fieldwork.rover-investigation.v1",
+      "source_file": "Fieldwork 2.2/app/investigation-model.js",
+      "source_sha256": "9dcd935cf7823297c863e153c619b836e097ada120d029100202e27a5ccd9edc",
+      "teaching_references": [
+        "Fieldwork 2.2/docs/INVESTIGATIONS.md",
+        "Fieldwork 2.2/docs/EDUCATOR.md"
+      ],
+      "default_controller": {
+        "speed_cm_per_second": 12,
+        "dark_threshold_percent": 50,
+        "consecutive_readings": 3,
+        "remember_stop": true,
+        "sampling_interval_seconds": 0.2
+      },
+      "standard_drive_test": {
+        "requested_speed_cm_per_second": 12,
+        "healthy": {
+          "settled_speed_cm_per_second": 12,
+          "loaded_supply_volts": 6,
+          "current_amps": 0.3,
+          "free_wheel_travel_cm": 15
+        },
+        "supply_fault": {
+          "settled_speed_cm_per_second": 4.8,
+          "loaded_supply_volts": 2.4,
+          "current_amps": 0.3,
+          "free_wheel_travel_cm": 15
+        },
+        "wheel_drag": {
+          "settled_speed_cm_per_second": 4.8,
+          "loaded_supply_volts": 6,
+          "current_amps": 0.9,
+          "free_wheel_travel_cm": 6
+        }
+      },
+      "controller_comparison": {
+        "case": "healthy practice course",
+        "bay_cm": [
+          112,
+          128
+        ],
+        "single_reading_final_position_cm": 51.12,
+        "three_readings_final_position_cm": 120.72,
+        "held_constant": [
+          "12 cm/s drive request",
+          "50 percent threshold",
+          "remembered stop",
+          "course",
+          "healthy vehicle"
+        ]
+      },
+      "scope": "Fixed steering guide with simulated forward motion, reflection, electrical readings and free-wheel travel. Numerical conditions are authored teaching parameters, not physical-robot service limits.",
+      "timing_estimates_minutes": {
+        "elementary": 22,
+        "school": 32,
+        "technical": 42
+      }
+    }
+  },
+  "simulation": {
+    "source_release": "Fieldwork Rover Investigations 2.2",
+    "source_zip_sha256": "5efb862fe9ec79ce3f37b27b6171b93c1377dcb39cf5b6a12204c9f0d3b110fe",
+    "path": "investigation-model.js",
+    "sha256": "9dcd935cf7823297c863e153c619b836e097ada120d029100202e27a5ccd9edc",
+    "evidence_class": "Deterministic educational simulation, not physical robot or classroom outcome measurements"
+  },
+  "storage": "Anonymous notebook in browser localStorage with explicit local JSON/HTML download and JSON restore; no upload endpoint."
+}

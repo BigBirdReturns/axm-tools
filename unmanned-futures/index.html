@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#060f1e">
+  <meta name="description" content="A working ground-robotics learning lab prepared for Unmanned Futures Institute. Investigate a slow rover, test a repair and keep the evidence of your learning.">
+  <title>Ground Robotics Lab · Prepared for UFI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/ufi-mark.svg">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="browser-compat.js"></script>
+  <script defer src="investigation-model.js"></script>
+  <script defer src="lab-core.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#lab">Skip to the investigation</a>
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="brand" href="https://www.unmannedfuturesinstitute.com/" aria-label="Unmanned Futures Institute official website">
+        <img src="assets/ufi-mark.svg" width="89" height="28" alt="UFI">
+        <span>Unmanned Futures<br>Institute</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button>
+      <nav id="site-nav" aria-label="Primary navigation">
+        <a href="#lab">The lab</a><a href="#pathways">Learning pathways</a><a href="#educator-guide">For educators</a><a href="#mission">UFI's mission</a>
+        <a class="nav-cta" href="https://www.unmannedfuturesinstitute.com/#programs">Explore UFI programs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Ground Robotics Lab <span class="eyebrow-divider">/</span> Prepared for UFI</p>
+          <h1 id="hero-title">The robot is slow.<br><span>Find out why.</span></h1>
+          <p class="hero-intro">A rover requests 12 cm/s and moves at 4.8 cm/s. Is it the power supply or a dragging wheel? Choose a measurement, test a repair, and prove what changed.</p>
+          <div class="hero-actions"><a class="btn btn-gold" href="#workbench">Start the investigation</a><a class="btn btn-outline-light" href="#educator-guide">Prepare a lesson</a></div>
+          <p class="hero-footnote">Free to explore. No account needed. Your notebook stays with you.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <video id="ufi-art" muted loop playsinline preload="none" poster="assets/ufi-delta-poster.jpg" width="500" height="500"><source src="assets/ufi-delta.webm" type="video/webm"><source src="assets/ufi-delta.mp4" type="video/mp4"><img src="assets/ufi-delta-poster.jpg" alt="" width="500" height="500"></video>
+          <div class="art-caption"><span>Air</span><span class="active-domain">Ground</span><span>Maritime</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="path-band"><div class="container path-band-inner"><span class="domain-label">Learning through unmanned systems</span><span>Power <i aria-hidden="true">/</i> Sensing <i aria-hidden="true">/</i> Movement <i aria-hidden="true">/</i> Decisions</span></div></div>
+
+    <section class="section lab-section" id="lab" aria-labelledby="lab-title">
+      <div class="container">
+        <div class="section-heading lab-heading">
+          <div><p class="eyebrow">Try it yourself</p><h2 id="lab-title">One rover. Three ways to learn.</h2></div>
+          <button class="btn btn-outline" type="button" id="open-notebook">Open your notebook <span class="count" id="notebook-count">0</span></button>
+        </div>
+        <div class="level-tabs" role="tablist" aria-label="Learning pathway">
+          <button role="tab" type="button" id="tab-elementary" data-level="elementary" aria-selected="false" aria-controls="workbench"><span class="tab-number">01</span><span><b>Explore movement</b><small>Elementary learners</small></span></button>
+          <button role="tab" type="button" id="tab-school" data-level="school" aria-selected="false" aria-controls="workbench"><span class="tab-number">02</span><span><b>Build a stopping rule</b><small>Middle &amp; high school</small></span></button>
+          <button role="tab" type="button" id="tab-technical" data-level="technical" aria-selected="true" aria-controls="workbench"><span class="tab-number">03</span><span><b>Diagnose a fault</b><small>Career preparation</small></span></button>
+        </div>
+        <div class="briefing"><div><span class="small-label">Your investigation</span><h3 id="challenge-title">Same symptom. Different causes.</h3><p id="challenge-description">Two rovers move slowly. Measure before replacing parts, then compare the result of each repair.</p></div><button class="text-button" id="read-briefing" type="button">Listen to the briefing <span aria-hidden="true">◖))</span></button></div>
+        <div class="workbench" id="workbench" role="tabpanel" tabindex="0" aria-labelledby="tab-technical">
+          <div class="bench-toolbar">
+            <div class="segmented" id="case-controls" aria-label="Choose a rover"><button type="button" data-case="A" aria-pressed="true">Rover A</button><button type="button" data-case="B" aria-pressed="false">Rover B</button></div>
+            <span class="course-name" id="course-name">Practice course</span>
+            <span class="simulation-label"><span class="status-dot"></span> Classroom simulation</span>
+          </div>
+          <div class="bench-grid">
+            <div class="rover-panel">
+              <div class="telemetry-grid" aria-label="Rover readings">
+                <div><span>Commanded speed</span><strong><output id="command-speed">12</output><small>cm/s</small></strong></div>
+                <div><span>Wheel speed</span><strong><output id="wheel-speed">4.8</output><small>cm/s</small></strong></div>
+                <div><span>Final position</span><strong><output id="stop-position">—</output><small>cm</small></strong></div>
+              </div>
+              <div class="rover-scene">
+                <svg id="rover-svg" viewBox="0 0 700 292" role="img" aria-labelledby="rover-svg-title rover-svg-desc">
+                  <title id="rover-svg-title">Simulated classroom delivery rover</title><desc id="rover-svg-desc">A small wheeled rover follows a guide toward a marked parking bay. The measurements above describe its movement.</desc>
+                  <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#16283f" stroke-width=".6"/></pattern><linearGradient id="rover-body" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0c86d"/><stop offset="1" stop-color="#ba8b32"/></linearGradient><linearGradient id="rover-side" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#32465d"/><stop offset="1" stop-color="#16283f"/></linearGradient></defs>
+                  <rect width="700" height="292" fill="#060f1e"/><rect width="700" height="292" fill="url(#grid)"/>
+                  <text x="28" y="30" fill="#9fb0c4" font-size="10" class="svg-mono">UGV / GROUND ROBOT</text><text id="scene-case" x="672" y="30" text-anchor="end" fill="#d4a54a" font-size="10" class="svg-mono">ROVER A</text>
+                  <rect x="28" y="214" width="644" height="25" rx="2" fill="#ddd7c7"/><rect id="course-seam" x="194" y="214" width="8" height="25" fill="#77786e"/>
+                  <rect id="course-bay" x="428" y="211" width="58" height="31" rx="1" fill="#8a6516" stroke="#d4a54a" stroke-width="1.5"/>
+                  <path d="M28 249H672" stroke="#4d5b6c"/>
+                  <g id="course-ticks" fill="#9fb0c4" font-size="10" class="svg-mono"></g>
+                  <text id="bay-label" x="457" y="195" text-anchor="middle" fill="#e4be72" font-size="10" class="svg-mono">PARKING BAY</text>
+                  <g id="rover-position" transform="translate(70,0)">
+                    <ellipse cx="0" cy="216" rx="52" ry="5" fill="#02070f" opacity=".7"/>
+                    <path d="M-45 167L-33 151H31L48 167V193H-45Z" fill="url(#rover-body)" stroke="#f5d284"/>
+                    <path d="M-45 177H48V196H-45Z" fill="url(#rover-side)"/>
+                    <rect x="-20" y="140" width="37" height="13" rx="2" fill="#cad2d9"/><path d="M-8 140V126H1" fill="none" stroke="#9fb0c4" stroke-width="3"/>
+                    <rect x="-3" y="120" width="15" height="10" rx="2" fill="#d4a54a"/><circle cx="8" cy="125" r="2" fill="#060f1e"/>
+                    <rect x="37" y="178" width="16" height="7" rx="2" fill="#cdd7e3"/><path d="M49 186V209" stroke="#e4be72" stroke-dasharray="3 3" opacity=".75"/>
+                    <g class="wheel" transform="translate(-28,198)"><circle r="17" fill="#02070f" stroke="#4c5d72" stroke-width="3"/><circle r="8" fill="#63748a"/><path d="M-6 0H6M0-6V6" stroke="#14243b" stroke-width="2"/></g>
+                    <g class="wheel" transform="translate(30,198)"><circle r="17" fill="#02070f" stroke="#4c5d72" stroke-width="3"/><circle r="8" fill="#63748a"/><path d="M-6 0H6M0-6V6" stroke="#14243b" stroke-width="2"/></g>
+                    <text x="-28" y="171" fill="#060f1e" font-size="9" font-weight="700" class="svg-mono">GROUND / 01</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="run-controls"><button class="btn btn-gold" id="run-rover" type="button"><span class="play-icon" aria-hidden="true">▶</span> Run the rover</button><button class="text-button" id="restore-rover" type="button">Restore starting condition</button><span id="run-status" class="run-status" role="status">Ready to investigate</span></div>
+              <div class="readings-strip" id="readings-strip"><span>Measure the supply, current or wheel movement to uncover the cause.</span></div>
+            </div>
+            <aside class="instrument-panel" aria-label="Investigation controls">
+              <div id="technical-controls">
+                <p class="small-label">01 / Choose a measurement</p>
+                <div class="instrument-buttons">
+                  <button type="button" data-measure="supply"><span class="instrument-icon">V</span><span><b>Supply voltage</b><small>Does voltage hold under load?</small></span><span class="instrument-reading" id="reading-supply">—</span></button>
+                  <button type="button" data-measure="current"><span class="instrument-icon">A</span><span><b>Motor current</b><small>How hard is the motor working?</small></span><span class="instrument-reading" id="reading-current">—</span></button>
+                  <button type="button" data-measure="freewheel"><span class="instrument-icon">↻</span><span><b>Wheel movement</b><small>Does the wheel turn freely?</small></span><span class="instrument-reading" id="reading-freewheel">—</span></button>
+                </div>
+                <p class="small-label repair-heading">02 / Test a repair</p>
+                <div class="repair-buttons"><button class="btn btn-outline" type="button" data-repair="replace-supply">Replace the supply</button><button class="btn btn-outline" type="button" data-repair="release-drag">Free the wheel</button></div>
+                <p class="control-note">Each repair compares before and after with the same controller.</p>
+              </div>
+              <div id="learning-controls" hidden>
+                <p class="small-label">Make one change</p>
+                <label class="field-label" for="rule-speed">Commanded speed</label><select id="rule-speed"><option value="8">8 cm/s</option><option value="12" selected>12 cm/s</option><option value="16">16 cm/s</option></select>
+                <label class="field-label" for="rule-count">Dark readings before stopping</label><select id="rule-count"><option value="1">1 reading</option><option value="2">2 consecutive readings</option><option value="3" selected>3 consecutive readings</option><option value="4">4 consecutive readings</option><option value="5">5 consecutive readings</option></select>
+                <div id="school-controls"><label class="field-label" for="rule-threshold">Dark-floor threshold <output id="threshold-value">50%</output></label><input id="rule-threshold" type="range" min="5" max="95" value="50" step="1"><button class="btn btn-outline" type="button" data-measure="reference">Measure the reference tiles</button></div>
+                <label class="check-label"><input id="rule-latch" type="checkbox" checked> Keep the stop until the next run</label>
+                <button class="btn btn-gold" type="button" id="apply-rule">Apply the rule</button>
+                <p class="control-note">Change one instruction. Predict what it will do, then run the rover.</p>
+              </div>
+              <div class="coach"><button class="text-button" id="hint-toggle" type="button" aria-expanded="false" aria-controls="hint">Help me choose a test</button><p id="hint" hidden></p></div>
+            </aside>
+          </div>
+          <div class="feedback-bar" id="feedback" role="status" aria-live="polite"><span class="feedback-symbol" aria-hidden="true">i</span><p>Start with a prediction. A slow rover alone cannot tell you which part needs attention.</p></div>
+        </div>
+
+        <div class="reflection-grid">
+          <div class="writing-card"><label for="prediction"><span class="small-label">Predict</span><strong>What do you expect to happen?</strong></label><textarea id="prediction" data-writing="prediction" rows="3" maxlength="3000" placeholder="I think… because…"></textarea></div>
+          <div class="writing-card"><label for="conclusion"><span class="small-label">Explain</span><strong>What does your evidence support?</strong></label><textarea id="conclusion" data-writing="conclusion" rows="3" maxlength="3000" placeholder="The measurement showed… After the change…"></textarea></div>
+        </div>
+        <section class="comparison-section" id="comparison-section" hidden aria-labelledby="comparison-title"><div class="section-heading"><div><p class="eyebrow">Your evidence</p><h3 id="comparison-title">The repair comparison.</h3></div><span class="tag">Same controller</span></div><div class="table-scroll"><table><caption class="sr-only">The results of your actual repair trials in this simulation</caption><thead><tr><th scope="col">Trial</th><th scope="col">Command</th><th scope="col">Wheel speed</th><th scope="col">Supply</th><th scope="col">Current</th></tr></thead><tbody id="comparison-body"></tbody></table></div><p class="comparison-explanation" id="comparison-explanation"></p></section>
+        <div class="challenge-row"><div><h3>Does your explanation travel?</h3><p id="transfer-description">Try the other rover or a new course. Keep your reasoning; test it against new evidence.</p></div><button class="btn btn-navy" id="new-course" type="button">Try an unfamiliar course</button></div>
+        <div class="save-line"><span class="status-dot"></span><span id="storage-status" role="status">Preparing your local notebook…</span><button class="text-button" id="download-record" type="button">Download notebook</button></div>
+        <noscript><p class="notice">The investigation needs JavaScript to calculate rover behavior. The educator guide and UFI links below remain available.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section notebook-section" id="notebook" hidden aria-labelledby="notebook-title">
+      <div class="container"><div class="section-heading"><div><p class="eyebrow">A record you can keep</p><h2 id="notebook-title">Your learner notebook.</h2><p class="section-intro">Measurements, choices and explanations stay together. Open the history to see how a conclusion developed.</p></div><button class="text-button" id="close-notebook" type="button">Close notebook</button></div>
+        <div class="notebook-actions"><button class="btn btn-navy" id="download-report" type="button">Save readable report</button><button class="btn btn-outline" id="export-json" type="button">Export notebook</button><label class="btn btn-outline file-label" for="import-json">Restore a notebook<input type="file" id="import-json" accept="application/json,.json"></label><button class="text-button" id="fresh-learner" type="button">Start a new learner</button></div>
+        <p class="notebook-privacy">Use observations and explanations here. Names and personal details are unnecessary. Files download to your device; this page uploads nothing.</p>
+        <div id="notebook-content"></div>
+        <p id="notebook-message" class="notice" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="section content-section pathways-section" id="pathways" aria-labelledby="pathways-title">
+<div class="container">
+  <div class="section-heading">
+    <p class="eyebrow">From a first observation to a supported diagnosis</p>
+    <h2 id="pathways-title">One system, increasing responsibility.</h2>
+    <p>A ground robot connects an energy source, a floor sensor, a controller and a drive. Learners use those connections to explain what the machine does, then carry their reasoning into a changed situation.</p>
+  </div>
+  <div class="pathway-grid">
+    <article class="pathway-card" aria-labelledby="elementary-title">
+      <p class="pathway-stage">Elementary</p>
+      <h3 id="elementary-title">Predict, change, explain.</h3>
+      <p>Decide whether one dark reading is enough to stop the rover. Compare it with three dark readings in a row, then explain why the stopping place changes.</p>
+      <dl class="pathway-outcomes">
+        <dt>Learner makes</dt>
+        <dd>A prediction, two observations and an explanation in their own words or drawing.</dd>
+        <dt>Educator looks for</dt>
+        <dd>A connection between the changed instruction and the observed movement.</dd>
+      </dl>
+      <p class="pathway-time">Plan for about 22 minutes.</p>
+      <a class="text-link" href="#lab" data-pathway="elementary">Explore the elementary pathway</a>
+    </article>
+    <article class="pathway-card" aria-labelledby="school-title">
+      <p class="pathway-stage">Middle &amp; high school</p>
+      <h3 id="school-title">Write a rule. Test its limits.</h3>
+      <p>Set a reflection threshold, choose how many readings must agree and decide whether a stop stays active. Apply the rule, run it on a different course and use the sampled record to explain the outcome.</p>
+      <dl class="pathway-outcomes">
+        <dt>Learner makes</dt>
+        <dd>A controller rule, a comparison of runs and a reason for each revision.</dd>
+        <dt>Educator looks for</dt>
+        <dd>A distinction between a sensor reading, a drive command and the wheels' response.</dd>
+      </dl>
+      <p class="pathway-time">Plan for about 32 minutes.</p>
+      <a class="text-link" href="#lab" data-pathway="school">Explore the school pathway</a>
+    </article>
+    <article class="pathway-card" aria-labelledby="career-title">
+      <p class="pathway-stage">Career preparation</p>
+      <h3 id="career-title">Find the cause. Verify the repair.</h3>
+      <p>Two rovers can move slowly for different reasons. Choose a measurement that separates the explanations, change one subsystem and repeat the test with the controller held constant.</p>
+      <dl class="pathway-outcomes">
+        <dt>Learner makes</dt>
+        <dd>A diagnostic record containing evidence, an intervention and a matched retest.</dd>
+        <dt>Educator looks for</dt>
+        <dd>A justified test choice and fresh evidence that the intervention changed the affected subsystem.</dd>
+      </dl>
+      <p class="pathway-time">Plan for about 42 minutes.</p>
+      <a class="text-link" href="#lab" data-pathway="technical">Explore the technical pathway</a>
+    </article>
+  </div>
+  <p class="section-note">Session lengths are planning estimates. The pathways are proposed extensions of this demonstration; the <a href="#mission">program connection</a> explains their relationship to UFI's published offerings.</p>
+</div>
+</section>
+
+    <section class="section content-section educator-section educator-section" id="educator-guide" aria-labelledby="educator-title">
+<div class="container educator-guide">
+  <div class="section-heading">
+    <p class="eyebrow">Educator preparation</p>
+    <h2 id="educator-title">Teach the comparison behind the answer.</h2>
+    <p>Ask learners to name the observation that supports their explanation. Preserve the first prediction and unsuccessful attempts so the final result shows how their reasoning developed.</p>
+  </div>
+  <div class="guide-preparation">
+    <div>
+      <h3>Learning objectives</h3>
+      <ul>
+        <li>Distinguish a sensor observation, a controller command and measured motion.</li>
+        <li>Predict how one change will affect the rover, then compare the prediction with the result.</li>
+        <li>Use a measurement to distinguish two plausible explanations.</li>
+        <li>Repeat a relevant measurement after a change and explain what the comparison supports.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Materials and preparation</h3>
+      <p>Use a browser on a shared display or a device for each learner or pair. A notebook and pencil provide an additional place to draw the system. This activity uses simulated instruments and needs no physical rover.</p>
+      <p>Allow five minutes to open the chosen pathway, complete one run and locate the evidence record. Read the technical key before teaching a diagnostic case. Plan approximately 22 minutes for elementary learners, 32 for school teams or 42 for technical preparation.</p>
+      <p>When learners share a device, alternate who operates the controls and ask each person to explain a result. Reading a control aloud or writing down a learner's dictated explanation can support access; record any help that supplies the scientific explanation separately.</p>
+    </div>
+  </div>
+  <details class="guide-detail" open>
+    <summary>Session sequence and useful prompts</summary>
+    <div class="guide-table-wrap table-scroll">
+      <table class="guide-table">
+        <caption>Suggested sequence; adjust the timing to the group.</caption>
+        <thead>
+          <tr><th scope="col">Stage</th><th scope="col">Teaching action</th><th scope="col">Prompt</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Predict</th><td>Show the task and ask for an explanation before operating the instruments.</td><td>“What do you expect to happen, and what makes you think so?”</td></tr>
+          <tr><th scope="row">Observe</th><td>Run the rover. Name the command, the sensor observation and the measured response separately.</td><td>“Which number tells us what the controller asked for? Which tells us what the wheels did?”</td></tr>
+          <tr><th scope="row">Choose a test</th><td>Have the learner identify what the competing explanations would predict.</td><td>“What could you measure that would give different answers for those two explanations?”</td></tr>
+          <tr><th scope="row">Change and compare</th><td>Change one setting or subsystem. Preserve the earlier attempt and repeat the relevant observation.</td><td>“What stayed the same? What changed? Does that support your explanation?”</td></tr>
+          <tr><th scope="row">Transfer</th><td>Use a changed course or second case. Ask for a fresh prediction before carrying an earlier solution across.</td><td>“Which part of your method still applies? What do you need to check again?”</td></tr>
+          <tr><th scope="row">Explain</th><td>Review the record and ask for a conclusion tied to specific evidence.</td><td>“Show the observation that supports your claim and one thing you would still need to test.”</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For a short elementary session, concentrate on predicting, changing the number of readings and explaining the movement. For a technical session, reserve time for the second diagnosis and a measurement after the repair.</p>
+  </details>
+  <details class="guide-detail">
+    <summary>Review the evidence with a four-part rubric</summary>
+    <p>Use <strong>Observed</strong>, <strong>Developing</strong> or <strong>Revisit together</strong> for each criterion. Leave a criterion unreviewed when the record gives insufficient evidence. A successful parking result supplies one observation; the explanation establishes what the learner understands.</p>
+    <div class="guide-table-wrap table-scroll">
+      <table class="guide-table">
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Evidence of understanding</th><th scope="col">Useful next step</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Prediction</th><td>The learner states an expected outcome and identifies the condition or setting behind it.</td><td>Ask the learner to sketch or describe the movement before the next run.</td></tr>
+          <tr><th scope="row">Observation</th><td>The learner identifies an actual reading, its unit and the conditions under which it was taken.</td><td>Ask which instrument produced the value and whether it was measured before or after the change.</td></tr>
+          <tr><th scope="row">Inference</th><td>The explanation connects a reading to a candidate cause or controller behavior and considers a competing explanation.</td><td>Ask what reading the alternative explanation would predict.</td></tr>
+          <tr><th scope="row">Verification and transfer</th><td>The learner repeats a relevant measurement, compares matched conditions and tests the explanation again in the changed situation.</td><td>Keep the controller fixed for a repair test, or change one controller setting for a rule comparison.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Separate measurement from inference.</strong> “The supply measured 6.0 V while the wheels reached 4.8 cm/s” records an observation. “The supply is probably not causing this case's slowdown” interprets that observation within the model. “Freeing the mechanism restored 12 cm/s and reduced current” adds an intervention comparison that strengthens the mechanical explanation.</p>
+    <p>Feedback should name the evidence and its consequence. Record the strongest conceptual assistance provided, whether a general prompt, a specific hint or a demonstrated solution. The notebook records actions; the educator evaluates the reasoning.</p>
+  </details>
+  <details class="guide-detail guide-answer-key">
+    <summary>Technical key and model conditions</summary>
+    <p>The standard drive test requests <strong>12 cm/s</strong> and reports settled wheel speed. The initial acceleration in a course run can produce intermediate speeds. These values belong to this educational model.</p>
+    <div class="guide-table-wrap table-scroll">
+      <table class="guide-table">
+        <caption>Reference and fault conditions during the standard drive test.</caption>
+        <thead><tr><th scope="col">Condition</th><th scope="col">Wheel speed</th><th scope="col">Loaded supply</th><th scope="col">Motor current</th><th scope="col">Equal-push wheel travel</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Healthy drive</th><td>12 cm/s</td><td>6.0 V</td><td>0.30 A</td><td>15 cm</td></tr>
+          <tr><th scope="row">Weak supply</th><td>4.8 cm/s</td><td>2.4 V</td><td>0.30 A</td><td>15 cm</td></tr>
+          <tr><th scope="row">Wheel drag</th><td>4.8 cm/s</td><td>6.0 V</td><td>0.90 A</td><td>6 cm</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Choose a discriminating test.</strong> Wheel speed alone leaves both faults plausible. Loaded voltage distinguishes the supply case. Current or equal-push travel supplies evidence for mechanical resistance. Replacing the supply repairs the supply fault; freeing the wheel mechanism repairs the drag fault. An unrelated intervention leaves the causal fault and its readings unchanged.</p>
+    <p><strong>Verify the intervention.</strong> Hold the controller and course constant, repeat the relevant drive measurement and run the rover again. In the drag case, freeing the mechanism restores 12 cm/s while current falls from 0.90 A to 0.30 A. In the supply case, replacement restores 6.0 V under load and 12 cm/s. The second case requires fresh evidence even when its visible symptom resembles the first.</p>
+    <p><strong>Read the stopping rule.</strong> The standard controller drives at 12 cm/s, treats reflection at or below 50% as dark, requires three consecutive dark readings and keeps a triggered stop active. The model samples every 0.2 seconds. A pale surface reads 82%; a dark surface reads 18%. Each pale reading resets the consecutive-reading count.</p>
+    <p>On the healthy practice course, a one-reading rule stops at 51.12 cm after encountering the short dark patch. Requiring three readings passes that patch and stops at 120.72 cm inside the 112–128 cm bay. A larger count also delays the stop request, so learners should examine the sampled sequence when the course or speed changes. Changed-course positions depend on the displayed course and rule.</p>
+    <p><strong>Model scope.</strong> The rover follows a fixed steering guide; the learner controls forward motion and investigates the available subsystems. Motion, floor reflection, voltage, current and free-wheel travel are simulated. Their numerical values support the teaching comparisons and do not specify maintenance limits for a physical robot.</p>
+  </details>
+  <details class="guide-detail">
+    <summary>Connect the activity to a whole unmanned system</summary>
+    <p>A ground vehicle is one part of the system. Ask learners to identify the power source, sensing, software, control equipment and the person interpreting the evidence. A useful final drawing shows where information enters, where a decision happens and where energy produces movement.</p>
+    <p>UFI introduces these relationships through its <a href="https://www.unmannedfuturesinstitute.com/uxs-explained.html">guide to unmanned-system terminology</a>. The investigation gives learners a small system they can operate, explain and check.</p>
+  </details>
+<div class="educator-actions"><button class="btn btn-navy" type="button" id="print-guide">Print the teaching guide</button><a class="btn btn-outline" href="Ground_Robotics_Classroom_Copy.zip" download>Download classroom copy</a><a class="btn btn-outline" href="#lab">Open the investigation</a></div></div>
+</section>
+
+    <section class="section mission-section" id="mission" aria-labelledby="mission-title"><div class="container mission-grid"><div><p class="eyebrow">Education, free to the learner</p><h2 id="mission-title">A route from curiosity to capability.</h2><p class="section-intro">UFI connects elementary learning with school programs and career preparation across air, ground and maritime systems. This lab gives that progression a concrete starting point: a machine to investigate, a decision to explain, and work an instructor can review.</p><p>The closest published program is <strong>In-School Robotics &amp; Drone Course</strong>, for middle and high school. The elementary and career-preparation pathways here are proposed extensions using the same system.</p><a class="btn btn-outline-light" href="https://www.unmannedfuturesinstitute.com/#programs">Explore UFI's programs</a></div><ol class="mission-steps"><li><span>01</span><div><h3>Supporters fund the teaching.</h3><p>Companies, foundations and individual donors provide support for instructors, curriculum and equipment.</p></div></li><li><span>02</span><div><h3>UFI delivers the program.</h3><p>UFI's published model supplies the instructor, equipment and curriculum. The host school supplies the room and learners.</p></div></li><li><span>03</span><div><h3>Learners build a body of work.</h3><p>This demonstration keeps predictions, instrument readings, unsuccessful attempts and explanations together in a portable notebook.</p></div></li></ol></div></section>
+<section class="section content-section onward-section onward-section" id="connect" aria-labelledby="connect-title">
+<div class="container">
+  <div class="section-heading">
+    <p class="eyebrow">Continue with UFI</p>
+    <h2 id="connect-title">Connect the investigation to a learning opportunity.</h2>
+    <p>UFI is raising founding support. Its interest list helps identify demand by program and location, and funded programs launch first.</p>
+  </div>
+  <div class="onward-grid">
+    <article class="onward-card">
+      <h3>For learners and families</h3>
+      <p>Tell UFI which program interests you and where you are. UFI will contact the list when a funded opportunity becomes available nearby. Parents or guardians complete the interest form for children under 13.</p>
+      <a class="btn btn-gold" href="https://www.unmannedfuturesinstitute.com/interest.html">Join UFI's interest list</a>
+    </article>
+    <article class="onward-card">
+      <h3>For schools and educators</h3>
+      <p>A host school provides the learning space and students. UFI's published school model supplies the instructor, equipment and curriculum. Use the official contact route to describe your school and the learners you serve.</p>
+      <a class="btn btn-outline" href="https://www.unmannedfuturesinstitute.com/#contact">Ask UFI about hosting</a>
+    </article>
+    <article class="onward-card">
+      <h3>For program supporters</h3>
+      <p>Sponsorship can support a program, region or learner group. Equipment, teaching expertise and facilities also contribute to delivery. UFI establishes the scope and contribution with each partner.</p>
+      <a class="btn btn-outline" href="https://www.unmannedfuturesinstitute.com/sponsors.html">Explore program sponsorship</a>
+    </article>
+  </div>
+  <p class="section-note">These links open UFI's official website. This demonstration collects no enrollment information. <a href="https://www.unmannedfuturesinstitute.com/#programs">View UFI's published programs</a> · <a href="https://www.unmannedfuturesinstitute.com/#partner">Partnership options</a></p>
+</div>
+</section>
+
+  </main>
+  <footer class="site-footer"><div class="container footer-grid"><a class="brand" href="https://www.unmannedfuturesinstitute.com/"><img src="assets/ufi-mark.svg" width="89" height="28" alt="UFI"><span>Unmanned Futures<br>Institute</span></a><div><p>Prepared for Unmanned Futures Institute by Jonathan Sandhu.</p><p class="footer-small">An independent working demonstration of a proposed ground-robotics learning experience. UFI's programs and enrollment remain on its official website. Simulated measurements establish this lesson's behavior; classroom learning outcomes have not been measured.</p><div class="footer-links"><a href="https://www.unmannedfuturesinstitute.com/">Official UFI website</a><a href="https://github.com/BigBirdReturns/axm-tools/tree/main/unmanned-futures">Source &amp; teaching notes</a><a href="#about-this-lab">About this lab</a></div></div></div>
+    <div class="container"><details id="about-this-lab"><summary>About this lab and your notebook</summary><p>This page runs its teaching simulation on your device and keeps an anonymous notebook in browser storage. Clearing site data clears that local copy. Export a notebook to move or retain it. Imported files are checked locally before they replace the current notebook. No account, analytics, remote AI service or upload endpoint is used.</p><p>The learning model comes from Fieldwork 2.2. UFI's mark, palette, typography and aircraft artwork follow the public UFI website consulted on 3 December 2026. UFI owns its identity. This demonstration is independently prepared and hosted by AXM. <a href="data/provenance.json">Source provenance</a>.</p><p>On a shared classroom device, export the completed learner's work, then choose <strong>Start a new learner</strong>. Exported files can contain the text you enter; share them intentionally.</p></details></div>
+  </footer>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

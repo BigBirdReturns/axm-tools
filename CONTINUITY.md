@@ -354,3 +354,20 @@ Research Studio 0.3.0 is public at commit 4c1c8d281f01d35417a1ac87e1bf2e013e0f79
 The source uses SQLite and the receiver uses PostgreSQL. Individual source bytes, typed entities, references, extraction bindings, citations, scoped terms, scene geometry and saved samples remain queryable. After measured withdrawal of the original local reader and its SQLite working path, the receiver writes an archived-data rescoring campaign and serves it through an exact, source-pinned copy of the Research Studio 0.3.0 browser. The receiving database backup restores original and appended work; the receiver deliberately grants roles again. The copied source and browser are local to the new directory, with no sibling runtime import.
 
 This evidence concerns one application data model across two database engines under one organisation on one host. Independent organisational maintenance, vendor-origin production data access, system substitution, scale, concurrent migration, negotiated rights and economic outcomes retain separate acceptance criteria. The original Research Studio 0.3.0 subtree, installed readers, source catalogue and dated supplier-control blueprint retain their existing identities. The new case owns its source, finite failure controls, complete local runner, qualification record, source kit and static page.
+
+
+## UFI Ground Robotics Lab, 3 December 2026
+
+`unmanned-futures/` is a self-contained learning page independently prepared
+for Unmanned Futures Institute. It uses the recipient's publicly observed
+identity and vocabulary, a byte-pinned copy of the Fieldwork 2.2 classroom
+rover model, and a local anonymous learning-record engine. Three pathways
+preserve per-case and per-course predictions, measurements, intervention
+comparisons and explanations. Imported JSON must reproduce every recorded
+simulation before replacing the open notebook. Source-owned UFI assets and
+open-font licenses retain their provenance. Official enrollment, school
+hosting and sponsorship stay on UFI's website. No UFI adoption, physical
+robot performance or measured classroom outcome is asserted. Visitor work
+is never committed or uploaded. The existing full-site Pages publishers
+remain the deployment authority; the added scoped workflow only checks
+this tool. All source and shipped examples are steward-owned.

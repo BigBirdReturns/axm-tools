@@ -1,0 +1,41 @@
+name: UFI Ground Robotics Lab
+on:
+  push:
+    paths: ['unmanned-futures/**', '.github/workflows/unmanned-futures-check.yml']
+  pull_request:
+    paths: ['unmanned-futures/**', '.github/workflows/unmanned-futures-check.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the model, learning record and storage boundaries
+        run: node unmanned-futures/scripts/check-core.js
+      - name: Check that the classroom copy matches its sources
+        run: |
+          python3 unmanned-futures/scripts/build_classroom_copy.py
+          git diff --exit-code -- unmanned-futures/Ground_Robotics_Classroom_Copy.zip
+      - name: Prepare the browser verification runtime
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ufi-browser-runtime" --no-save playwright@1.62.1
+          "$RUNNER_TEMP/ufi-browser-runtime/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Exercise the public learning and handoff workflows
+        run: >-
+          node unmanned-futures/scripts/browser.mjs
+          --page-root "$GITHUB_WORKSPACE/unmanned-futures"
+          --playwright "$RUNNER_TEMP/ufi-browser-runtime/node_modules/playwright"
+          --output "$RUNNER_TEMP/ufi-browser-results"
+      - name: Retain browser observations and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ufi-ground-robotics-browser
+          path: ${{ runner.temp }}/ufi-browser-results
+          if-no-files-found: warn
