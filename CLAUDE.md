@@ -374,3 +374,15 @@ The deployment receipt retains legacy source_sha as the triggering event SHA
 for existing consumers and repeats it explicitly as trigger_sha. The separate
 deployed_source_sha records actual repository HEAD immediately before upload,
 after any data commit. artifact_id binds the receipt to that upload.
+
+
+## UFI learning-page identity, 3 December 2026
+
+UFI's current public site embeds seven WOFF2 faces directly in its HTML:
+Chakra Petch 600/700, IBM Plex Sans 400/500/600 and IBM Plex Mono 400/500.
+The logo is an inline SVG; the gold delta hero has WebM/MP4 and image
+fallbacks. `unmanned-futures/data/provenance.json` records the preserved
+asset identities and original URLs. The model's legacy `stopPositionCm`
+field can mean the final sampled position while the rover is still moving
+at the 20-second limit. Label it "Final position" and retain the `short`
+outcome rather than asserting a physical stop.
