@@ -93,7 +93,12 @@
 <section id="plan" class="band alt">
   <div class="head">
     <h2>The count becomes a plan</h2>
-    <p>The case packer counted 21 good cases through i3X. They were posted into a real inventory system (Odoo, order WH/MO/00007) and stock went from 146 cases to 167. From there on, production, shipping and inspection are modeled. This is the application from the film. In it a role is a person's job (planner, supply coordinator, fulfillment, receiving), and every step ends by naming who owes the next one. Repeat its steps yourself:</p>
+    <p>This part starts from a different moment than the report above. The report covers a whole evening, or the last hour if you pressed the button. The plan starts from one posting.</p>
+    <ul class="needs">
+      <li><b>What actually happened:</b> on December 3 the case packer's count of 21 good cases, read through i3X, was posted once into a real inventory system (Odoo, order WH/MO/00007). Stock went from 146 cases to 167.</li>
+      <li><b>What you are exercising:</b> everything after that. The order for 80 cases is written by us, and planning, dispatch and inspection are modeled. Nothing you press here posts to Odoo or changes that stock.</li>
+    </ul>
+    <p>This is the application from the film. In it a role is a person's job (planner, supply coordinator, fulfillment, receiving), and every step ends by naming who owes the next one. Repeat its steps yourself:</p>
   </div>
   <ol class="steps" id="plan-steps">
     <li>Press <b>Keep this plan</b>. The order for 80 cases ships from the 167 on the shelf.</li>
@@ -111,13 +116,14 @@
 <section id="record" class="band">
   <div class="head">
     <h2>The record goes with the work</h2>
-    <p>At shift change the next person gets one file. It opens anywhere, with no network, and recalculates every decision from what was recorded.</p>
+    <p>At shift change the next person gets one file. It opens anywhere, with no network, and recalculates every decision from what was recorded. Take away your own:</p>
   </div>
   <ol class="steps plain">
-    <li><a class="go link-go" href="next-shift/record.html" download="The-Next-Shift-record.html">Download the record</a></li>
-    <li>Turn your network off.</li>
-    <li>Open the file and press <b>Recompute saved decisions</b>. Every decision is worked out again, with nothing from us.</li>
+    <li>After any step above, press <b>Carry forward</b> at the top of the application. Your browser saves <b>The_Next_Shift_Workspace.html</b>: the application with the decisions you just made inside it.</li>
+    <li>Turn your network off and open that file.</li>
+    <li>Open <b>Shared record</b> and press <b>Recompute saved decisions</b>. Each of your decisions is worked out again from its sources and inputs, with nothing from us.</li>
   </ol>
+  <p class="under">Or skip the steps and take a record we prepared: <a href="next-shift/record.html" download="The-Next-Shift-record.html">download the prepared record</a>.</p>
 </section>
 
 <section id="yours" class="band alt">
