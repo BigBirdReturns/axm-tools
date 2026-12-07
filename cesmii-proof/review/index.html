@@ -30,13 +30,13 @@
       <source src="part-two.mp4" type="video/mp4">
     </video>
   </div>
-  <p class="under">Part two, 2 minutes 13 seconds. <a href="part-two-transcript.html">Read the words</a>. Part one, from November, is <a href="#part-one">at the bottom of this page</a>.</p>
+  <p class="under">Part two, 2 minutes 13 seconds. It follows one count from the line to the person who owes the next step. The shift report that count comes from is live just below, and the application in the film is under it. <a href="part-two-transcript.html">Read the words</a>. Part one, from November, is <a href="#part-one">at the bottom of this page</a>.</p>
 </section>
 
 <section id="report" class="band">
   <div class="head">
     <h2>The report writes itself</h2>
-    <p>What you see first is a kept run: one evening of CESMII's published demo plant, run on our own machine so a whole shift could be kept. Press <b>Read the line now</b> and the same report is rebuilt from the last hour on CESMII's own live server, by your own browser, in about five seconds.</p>
+    <p>What you see first is a kept run: one evening of CESMII's published demo plant, run on our own machine so a whole shift could be kept. Press <b>Read the line now</b> and the same report is rebuilt from the last hour on CESMII's own live server, by your own browser, in a few seconds.</p>
   </div>
 
   <div class="source" id="source">
@@ -93,7 +93,7 @@
 <section id="plan" class="band alt">
   <div class="head">
     <h2>The count becomes a plan</h2>
-    <p>The case packer counted 21 good cases through i3X. They were posted into a real inventory system (Odoo, order WH/MO/00007) and stock went from 146 cases to 167. From there on, production, shipping and inspection are modeled. This is the application from the film. Repeat its steps yourself:</p>
+    <p>The case packer counted 21 good cases through i3X. They were posted into a real inventory system (Odoo, order WH/MO/00007) and stock went from 146 cases to 167. From there on, production, shipping and inspection are modeled. This is the application from the film. In it a role is a person's job (planner, supply coordinator, fulfillment, receiving), and every step ends by naming who owes the next one. Repeat its steps yourself:</p>
   </div>
   <ol class="steps" id="plan-steps">
     <li>Press <b>Keep this plan</b>. The order for 80 cases ships from the 167 on the shelf.</li>
@@ -135,7 +135,7 @@
     <p>A browser will not let a public web page read a server that sits on a plant network, answers over http, or does not allow web pages. For that, take the kit. It is this same page, run on your own computer, so the read goes from your computer straight to your server.</p>
     <ol class="steps plain">
       <li><a class="go link-go" href="kit/axm-line-kit.zip" download>Download the kit</a> <span class="small" id="kit-size"></span></li>
-      <li>Unpack it and start it: <b>START_WINDOWS.cmd</b>, <b>START_MAC.command</b> or <b>start-linux.sh</b>. It needs Python 3.9 or newer and nothing else.</li>
+      <li>Unpack it and start it: <b>START_WINDOWS.cmd</b>, <b>START_MAC.command</b> or <b>start-linux.sh</b>. It needs Python 3.9 or newer and nothing else. Windows may ask whether to run a downloaded file: choose Run. If a Mac blocks the double-click, open Terminal in the folder and type <b>sh START_MAC.command</b>.</li>
       <li>The page opens in your browser. Type your server's address and press <b>Read the line now</b>.</li>
     </ol>
     <p class="small">The kit contacts only the address you type, keeps nothing, and stops when you close its window.</p>
