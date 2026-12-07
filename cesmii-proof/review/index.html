@@ -3,154 +3,178 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light">
-<title>AXM × i3X | Application and technical review</title>
-<meta name="description" content="Run the AXM member workbench, inspect its architecture, reproduce a second i3X server capture, and independently replay an operational decision. Complete application, source and demonstration.">
-<link rel="stylesheet" href="review.css?v=preview-v1">
+<title>AXM for CESMII: the report writes itself</title>
+<meta name="description" content="A shift report written from the machines' own records through i3X, on CESMII's demo bottling line, and the record that carries the work to the next person. It runs in your browser.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="page.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header><div class="topbar"><div class="brand">AXM × i3X<span>APPLICATION &amp; TECHNICAL REVIEW</span></div><div class="date">19 NOVEMBER 2026<br>Jonathan Sandhu · AXM</div></div></header>
-<main id="main">
-<section aria-labelledby="title">
-<div class="eyebrow">An executable handoff for operational decisions</div>
-<h1 id="title">Keep the decision and the evidence together.</h1>
-<p class="lead">The AXM member workbench connects retained i3X context with a team's own workflow records. Define the calculation, inspect its source dependencies, record corrections and reviews, and hand the complete history to another reviewer who can recompute it independently.</p>
-<div class="actions"><a class="button" href="../workbench/">Open member workbench</a><a class="button secondary" href="https://bigbirdreturns.github.io/axm-tools/cesmii-proof/cesmii-member-kit.zip" download>Download complete review kit</a><a class="button secondary" href="#demonstration">Watch demonstration</a></div>
-<p class="meta">Runs in the browser, with a downloadable offline client and inspectable source. Operational inputs stay on the user's machine; the supplied examples identify their public-reference and synthetic inputs.</p>
-<nav class="nav" aria-label="Review sections"><a href="#included">Applications</a><a href="#architecture">Architecture</a><a href="#workflow">Use your workflow</a><a href="#reproduce">Reproduce</a><a href="#demonstration">Video &amp; contact</a></nav>
+<header class="top">
+  <a class="brand" href="#top">AXM <span>Decision Continuity</span></a>
+  <nav aria-label="On this page">
+    <a href="#report">The report</a>
+    <a href="#plan">The plan</a>
+    <a href="#record">The record</a>
+    <a href="#yours">Your own line</a>
+    <a href="#part-one">Part one</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <h1>No one has to be the first to say the line went down.</h1>
+  <p class="lead">This page reads CESMII's demo bottling line through i3X, writes the shift report from the machines' own records, and carries one count through to the person who owes the next step. Everything below runs in your browser. Nothing to install.</p>
+  <div class="player" id="player-two">
+    <video id="film-two" controls playsinline preload="none" width="1920" height="1080" poster="part-two-poster.jpg" aria-label="Decision Continuity, part two">
+      <source src="part-two.mp4" type="video/mp4">
+    </video>
+  </div>
+  <p class="under">Part two, 2 minutes 13 seconds. <a href="part-two-transcript.html">Read the words</a>. Part one, from November, is <a href="#part-one">at the bottom of this page</a>.</p>
 </section>
 
-<section class="section" id="included" aria-labelledby="included-title">
-<div class="eyebrow">Working software</div><h2 id="included-title">Three ways to inspect the complete path</h2>
-<p class="section-intro">The member workbench accepts workflow inputs and rules. Industrial Continuity adds an implemented production-planning example. The original i3X lab preserves the published reference demonstration and its historical evidence.</p>
-<div class="grid3">
-<article class="card"><div class="number">01 / MEMBER WORKBENCH</div><h3>Bring the workflow and its sources</h3><p>Import an i3X capture, map an asset, supply named evidence records, and define arithmetic checks. Included examples cover maintenance, energy intensity and batch review. Corrections preserve earlier source revisions and make dependent conclusions stale. Export the history for independent replay.</p><a href="../workbench/">Run the application →</a><p class="small" style="margin-top:14px"><a href="../workbench/offline.html" download>Offline client</a> · <a href="member-workflow-template.json" download>Workflow template</a></p></article>
-<article class="card"><div class="number">02 / INDUSTRIAL CONTINUITY</div><h3>Test the business consequence</h3><p>Use six CSV source families to compare product mix, resource capacity, maintenance recovery, parts availability, quality release and review procedure. Change the customer mix and observe the recommendation, source history and review standing change together.</p><a href="../../industrial-continuity/">Run industrial planning →</a><p class="small" style="margin-top:14px"><a href="../../industrial-continuity/offline.html" download>Offline client</a> · <a href="../../industrial-continuity/README.md">Recipe and commands</a></p></article>
-<article class="card"><div class="number">03 / RETAINED REFERENCE LAB</div><h3>Replay the original pump case</h3><p>The original lab binds public <code>pump-101</code> context to maintenance, inventory and allocation evidence. Its original and corrected conclusions remain reproducible from the exact retained capture and pinned engine.</p><a href="../">Open reference lab →</a><p class="small" style="margin-top:14px"><a href="../offline.html" download>Offline reference</a> · <a href="../data/qualification.json">Original qualification record</a></p></article>
-</div>
+<section id="report" class="band">
+  <div class="head">
+    <h2>The report writes itself</h2>
+    <p>What you see first is a kept run: one evening of CESMII's published demo plant, run on our own machine so a whole shift could be kept. Press <b>Read the line now</b> and the same report is rebuilt from the last hour on CESMII's own live server, by your own browser, in about five seconds.</p>
+  </div>
+
+  <div class="source" id="source">
+    <div class="source-what">
+      <span class="k">Reading from</span>
+      <span class="v" id="source-label">a kept run</span>
+    </div>
+    <form class="source-pick" id="source-form" autocomplete="off">
+      <label class="sr" for="source-url">i3X address</label>
+      <select id="source-preset" aria-label="Choose a server">
+        <option value="https://opcua.i3x.dev/cesmii/v1">CESMII's demo line, live</option>
+        <option value="">Your own i3X address</option>
+      </select>
+      <input id="source-url" type="url" inputmode="url" placeholder="https://your-server/v1" hidden>
+      <button type="submit" id="read-now" class="go">Read the line now</button>
+      <button type="button" id="read-kept" class="quiet" hidden>Back to the kept run</button>
+    </form>
+    <p class="status" id="status" role="status" aria-live="polite">&nbsp;</p>
+  </div>
+
+  <div class="report" id="report-body">
+    <article class="first" id="first-check" aria-live="polite">
+      <p class="k">Check first</p>
+      <h3 id="first-name">&nbsp;</h3>
+      <p class="why" id="first-why">&nbsp;</p>
+      <dl class="nums" id="first-nums"></dl>
+    </article>
+
+    <div class="line" id="machines" aria-label="The machines, in line order"></div>
+
+    <figure class="timeline">
+      <figcaption><span class="tag">History and relationships</span> When each machine stopped. Red is its own stop. Amber is time it spent waiting on another machine.</figcaption>
+      <div id="timeline" class="timeline-box"></div>
+      <p class="small rule">This page keeps no history of its own. It asks the server for it: the stops come from the server's history, and which machine feeds which comes from the tree the server publishes and from the counts. A wait is charged to the machine upstream only when that machine stopped first, the wait began before it restarted, and it restarted before the waiting machine did.</p>
+    </figure>
+
+    <div class="cols">
+      <div class="col" id="roles-col">
+        <h3><span class="tag">SM Profile</span> The job each machine does</h3>
+        <p class="small">All five machines publish the same general type. Which one fills and which one labels is worked out here from what each one does, then written down once. We propose keeping that in the machine's SM Profile, so every plant and every vendor reads the same job.</p>
+        <table class="roles" id="roles"><thead><tr><th>Machine</th><th>Job</th><th>How we know</th></tr></thead><tbody></tbody></table>
+        <p><button type="button" class="go small-go" id="profile-dl">Download the SM Profile</button> <span class="small" id="profile-note">An OPC UA NodeSet file you can open in your own profile tools.</span></p>
+      </div>
+      <div class="col" id="trace-col">
+        <h3><span class="tag">i3X</span> Where each number comes from</h3>
+        <p class="small" id="trace-summary">&nbsp;</p>
+        <details id="figures"><summary>Show every figure and the i3X elements behind it</summary><div class="figs" id="figure-list"></div></details>
+        <ul class="notes" id="notes"></ul>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section" id="architecture" aria-labelledby="architecture-title">
-<div class="eyebrow">Architecture</div><h2 id="architecture-title">A receiving team recomputes the record</h2>
-<p class="section-intro">The source adapter retains endpoint, method, request, response bytes and observation time. The workflow engine uses explicit fields and rules to calculate a conclusion against exact source revisions. A correction changes the current evidence frontier while preserving previous decisions.</p>
-<div class="diagram" role="img" aria-label="i3X observations and workflow records enter the local AXM workbench. A portable capsule contains source revisions, rules and decisions. An independent receiving client verifies the bytes and recomputes the history.">
-<h3>Source-to-receiver flow</h3>
-<div class="flow">
-<div class="flow-inputs"><div class="flow-box"><strong>i3X source context</strong><p>Discovered object IDs, raw read responses, quality and timestamps</p></div><div class="flow-box"><strong>Workflow evidence</strong><p>Owner labels, observed values, explicit rules and source corrections</p></div></div>
-<div class="flow-arrow" aria-hidden="true">→</div>
-<div class="flow-box"><strong>Local AXM workbench</strong><p>Validate inputs, calculate, retain each dependency frontier, mark stale decisions, export the complete capsule</p></div>
-<div class="flow-arrow" aria-hidden="true">→</div>
-<div class="flow-box receiver"><strong>Independent receiver</strong><p>Verify source and engine identity, rebuild historical conclusions, establish current or stale standing</p></div>
-</div>
-<p class="small">The complete record travels with the result. Each recipient can check the calculation without access to the originating browser or AXM-hosted service.</p>
-</div>
-<div class="table-wrap" tabindex="0" aria-label="Scrollable comparison table"><table><thead><tr><th>Layer</th><th>Retained contract</th><th>Review question</th></tr></thead><tbody>
-<tr><td>i3X capture</td><td>Endpoint, discovered IDs, raw response bytes, status, timestamp and digest</td><td>Which observation supports the asset context?</td></tr>
-<tr><td>Workflow definition</td><td>Named sources, fields, arithmetic expressions, comparison rules and freshness policy</td><td>Exactly how do the inputs determine the conclusion?</td></tr>
-<tr><td>Revision history</td><td>Predecessor-bound source corrections and historical decision dependencies</td><td>Which old conclusions changed standing after this correction?</td></tr>
-<tr><td>Portable capsule</td><td>Executable recipe, retained evidence, engine identity and historical results</td><td>Can the receiving client reproduce every result?</td></tr>
-<tr><td>Operational interpretation</td><td>Evidence classes, quality, missing values and declared reviewer identity</td><td>What still requires the organization's source and authority controls?</td></tr>
-</tbody></table></div>
-<p class="small">Implementation details, state transitions and reproducible commands are in the <a href="TECHNICAL_REVIEW.md">technical review guide</a>. The workbench source is included in the download and available in <a href="../workbench/core.js">core.js</a>.</p>
+<section id="plan" class="band alt">
+  <div class="head">
+    <h2>The count becomes a plan</h2>
+    <p>The case packer counted 21 good cases through i3X. They were posted into a real inventory system (Odoo, order WH/MO/00007) and stock went from 146 cases to 167. From there on, production, shipping and inspection are modeled. This is the application from the film. Repeat its steps yourself:</p>
+  </div>
+  <ol class="steps" id="plan-steps">
+    <li>Press <b>Keep this plan</b>. The order for 80 cases ships from the 167 on the shelf.</li>
+    <li>Open <b>Supply coordinator</b>. Press <b>Reserve all 167 cases</b>, then <b>Record availability</b>. The first plan no longer holds.</li>
+    <li>Open <b>Planner</b>. The application has kept the old plan and worked out a new one: make 80, with a $150 recovery job, and product B drops to 35. Press <b>Keep this plan</b>.</li>
+    <li>Open <b>Fulfillment</b> and press <b>Model dispatch</b>.</li>
+    <li>Open <b>Receiving</b>. Choose <b>Reject one case; allocate available replacement</b> and press <b>Record inspection scenario</b>. 79 are accepted, one is quarantined, and the supply coordinator owes one case.</li>
+  </ol>
+  <div class="frame" id="app-frame">
+    <iframe id="app" title="The Next Shift application" src="next-shift/index.html?fresh=1" loading="lazy" width="1280" height="1240"></iframe>
+  </div>
+  <p class="under"><a href="next-shift/index.html" target="_blank" rel="noopener">Open the application on its own page</a></p>
 </section>
 
-<section class="section" id="workflow" aria-labelledby="workflow-title">
-<div class="eyebrow">Member workflow</div><h2 id="workflow-title">Supply an ordinary maintenance handoff</h2>
-<p class="section-intro">A de-identified workflow is a concrete operational decision with its required inputs and one later correction. An organization can replace equipment, work-order and personnel identifiers with consistent aliases while preserving the relationships and quantities needed to reproduce the decision.</p>
-<div class="grid2">
-<article class="panel"><h3>Example provided in this package</h3><p>A maintenance task requires one serviceable seal. Inventory records two serviceable seals and planning records two already allocated. The available quantity is zero. A corrected allocation of one leaves one available seal, which changes the parts conclusion while preserving the original shortage.</p><p>The template also checks whether planned maintenance duration fits the stated window and whether the declared procedure allows planning. These are record-based checks on supplied inputs.</p><a href="member-workflow-template.json" download>Download the editable workflow JSON →</a></article>
-<article class="panel"><h3>What a member supplies</h3><ul><li>A consistent equipment alias and its selected i3X object ID.</li><li>Required part quantity, serviceable stock and existing allocations.</li><li>Source labels and observation times for the contributing teams.</li><li>The applicable procedure and planning window.</li><li>A correction with its predecessor and reason, followed by a receiving team's replay.</li></ul><p class="small">The supplied template is synthetic. Member data receives its own evidence class; the local application does not upload it.</p></article>
-</div>
-<div class="table-wrap"><table><thead><tr><th>Source family</th><th>Example fields</th><th>Meaning retained during de-identification</th></tr></thead><tbody>
-<tr><td>Inventory</td><td><code>serviceable</code></td><td>The usable quantity for the referenced part</td></tr>
-<tr><td>Allocation</td><td><code>allocated</code></td><td>Stock already committed to other uses</td></tr>
-<tr><td>Maintenance</td><td><code>required</code>, <code>duration_hours</code></td><td>The requirement for the named maintenance task</td></tr>
-<tr><td>Planning window</td><td><code>planning_window_hours</code></td><td>The available window in the same units</td></tr>
-<tr><td>Procedure</td><td><code>planning_allowed</code></td><td>The declared planning condition under review</td></tr>
-</tbody></table></div>
-<p>Customer names, staff names, site addresses, credentials and unrestricted raw exports are unnecessary for this example. Keep any private alias lookup with the contributing organization. The useful result is the preserved relationship among the records, the rule and the changed conclusion.</p>
+<section id="record" class="band">
+  <div class="head">
+    <h2>The record goes with the work</h2>
+    <p>At shift change the next person gets one file. It opens anywhere, with no network, and recalculates every decision from what was recorded.</p>
+  </div>
+  <ol class="steps plain">
+    <li><a class="go link-go" href="next-shift/record.html" download="The-Next-Shift-record.html">Download the record</a></li>
+    <li>Turn your network off.</li>
+    <li>Open the file and press <b>Recompute saved decisions</b>. Every decision is worked out again, with nothing from us.</li>
+  </ol>
 </section>
 
-<section class="section" id="reproduce" aria-labelledby="reproduce-title">
-<div class="eyebrow">Recipient walkthrough</div><h2 id="reproduce-title">Run, correct, export and independently replay</h2>
-<div class="grid2">
-<article class="panel"><h3>Browser review</h3><ol><li>Open the member workbench and load the included example or import the workflow template.</li><li>Select the retained public i3X observation, import a capture file, or read an explicitly configured endpoint.</li><li>Evaluate the workflow and inspect the rule results and source dependencies.</li><li>Correct the allocation from two to one. Inspect the prior conclusion's stale standing, then evaluate again.</li><li>Export the capsule. Open a clean browser or the offline client, import it and inspect the reconstructed history.</li></ol><a href="../workbench/">Begin in the member workbench →</a></article>
-<article class="panel"><h3>Local second i3X server</h3><p>The package includes a setup and evidence record for a separate local instance of CESMII's official i3X demo server. Its capture uses real HTTP responses from that instance.</p><p>A second instance establishes operation against separately running server state. Vendor portability remains a separate test because both reference instances use the CESMII implementation.</p><a href="../second-server/README.md">Read the exact server setup →</a><p class="small" style="margin-top:14px"><a href="../second-server/evidence.json">Inspect execution evidence</a></p></article>
-</div>
-<div class="callout"><p><strong>Evidence and authority.</strong> Public reference data, synthetic examples and operator-supplied records carry distinct evidence classes. “Current” means consistent with the selected retained inputs; freshness is assessed at the recorded evaluation time under the declared policy. Source authenticity, physical condition, real user identity and permission to perform maintenance remain with the contributing organization. This application prepares and verifies decisions; it sends no equipment commands.</p></div>
-<div class="evidence-grid">
-<div class="evidence-item"><strong>Source and engine identity</strong><p><a href="../workbench/build-meta.json">Workbench build metadata</a> binds the receiver to the included engine. The source archive includes the calculation and verification code.</p></div>
-<div class="evidence-item"><strong>Behavioral verification</strong><p><a href="../workbench/qualification.json">Workbench qualification</a> records the tested input, correction and replay behavior. Follow the guide to execute the checks again.</p></div>
-<div class="evidence-item"><strong>Industrial planning handoff</strong><p><a href="../../industrial-continuity/verify-handoff.cjs">Node verifier</a> recomputes all historical decisions using actual engine bytes. The <a href="../../industrial-continuity/data/example-handoff.json">example capsule</a> is included.</p></div>
-<div class="evidence-item"><strong>Complete review package</strong><p><a href="https://bigbirdreturns.github.io/axm-tools/cesmii-proof/cesmii-member-kit.zip" download>Download applications, sources, templates and evidence</a> for local use and review without a hosted runtime dependency.</p></div>
-</div>
+<section id="yours" class="band alt">
+  <div class="head">
+    <h2>On your own line</h2>
+    <p>Choose <b>Your own i3X address</b> in the box above and put in an i3X 1.0 server your browser can reach. Your browser contacts that server and builds the report locally. This page has no server of its own.</p>
+  </div>
+  <ul class="needs">
+    <li><b>What it reads, per machine:</b> the produced, consumed and rejected counts, the running state, and the starved and blocked flags, with their history. CESMII's demo line publishes these the PackML way.</li>
+    <li><b>What it does when something is missing:</b> it says so in the report. A machine with no starved and blocked flags has all of its stops counted as its own. A server that keeps no history cannot give a shift report, and the page says that in one sentence.</li>
+    <li><b>What it does not do:</b> it does not sign in. The server has to answer without a login.</li>
+  </ul>
+  <div class="kit" id="kit-slot">
+    <h3>If your server is inside the plant</h3>
+    <p>A browser will not let a public web page read a server that sits on a plant network, answers over http, or does not allow web pages. For that, take the kit. It is this same page, run on your own computer, so the read goes from your computer straight to your server.</p>
+    <ol class="steps plain">
+      <li><a class="go link-go" href="kit/axm-line-kit.zip" download>Download the kit</a> <span class="small" id="kit-size"></span></li>
+      <li>Unpack it and start it: <b>START_WINDOWS.cmd</b>, <b>START_MAC.command</b> or <b>start-linux.sh</b>. It needs Python 3.9 or newer and nothing else.</li>
+      <li>The page opens in your browser. Type your server's address and press <b>Read the line now</b>.</li>
+    </ol>
+    <p class="small">The kit contacts only the address you type, keeps nothing, and stops when you close its window.</p>
+  </div>
 </section>
 
-<section class="section" id="demonstration" aria-labelledby="demo-title">
-<div class="eyebrow">Demonstration &amp; publication assets</div><h2 id="demo-title">Inspect the working application</h2>
-<p class="section-intro">Part two follows one order from CESMII's demo bottling line: the case packer's count through i3X, the stock it adds in Odoo, the plan for the next shift, the reservation that quietly undoes that plan, and the file the next shift opens with the one case still owed. Part one, the November film, is linked below. The complete package supports an architecture review with the technical team and supplies the video and producer contact for a subsequent application listing.</p>
-<div class="video-frame" id="submission-player">
-<video id="submission-video" controls preload="none" playsinline poster="part-two-poster.png" aria-label="Decision Continuity, part two"><source src="part-two.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="part-two.vtt">Download <a href="part-two.mp4">part two</a> or read its <a href="part-two-transcript.html">transcript</a>.</video>
-<div class="video-preview" id="submission-preview">
-<img src="part-two-poster.png" alt="Decision Continuity, part two: 80 cases due next shift and 167 on the shelf, in the AXM operating application" width="1920" height="1080" loading="eager" decoding="async" fetchpriority="high">
-<div class="video-preview-actions">
-<button type="button" id="submission-play" aria-controls="submission-video"><span aria-hidden="true" class="video-play-glyph">▶</span> Play part two · 2:13</button>
-<a class="video-direct" href="part-two.mp4" target="_blank" rel="noopener">Open MP4 directly</a>
-<p class="video-preview-error" id="submission-error" role="alert" hidden>Embedded playback is unavailable in this browser. Use the direct video link or the download below.</p>
-</div>
-</div>
-</div>
-<script>
-(function () {
-  var frame = document.getElementById('submission-player');
-  var video = document.getElementById('submission-video');
-  var button = document.getElementById('submission-play');
-  var error = document.getElementById('submission-error');
-  if (!frame || !video || !button || !error) return;
-  frame.classList.add('video-enhanced');
-  var startTimer = null;
-  function failed() {
-    clearTimeout(startTimer);
-    startTimer = null;
-    frame.classList.remove('video-playing');
-    error.hidden = false;
-    button.disabled = false;
-    button.removeAttribute('aria-busy');
-  }
-  button.addEventListener('click', function () {
-    error.hidden = true;
-    button.disabled = true;
-    button.setAttribute('aria-busy', 'true');
-    clearTimeout(startTimer);
-    startTimer = window.setTimeout(function () {
-      if (!frame.classList.contains('video-playing')) failed();
-    }, 6500);
-    try {
-      var play = video.play();
-      if (play && typeof play.catch === 'function') play.catch(failed);
-    } catch (e) {
-      failed();
-    }
-  });
-  video.addEventListener('playing', function () {
-    clearTimeout(startTimer);
-    startTimer = null;
-    frame.classList.add('video-playing');
-    error.hidden = true;
-    button.disabled = false;
-    button.removeAttribute('aria-busy');
-  });
-  video.addEventListener('error', failed);
-  video.addEventListener('ended', function () {
-    frame.classList.remove('video-playing');
-    video.currentTime = 0;
-  });
-}());
-</script>
-<div class="download-row"><a href="part-two.mp4" download>Download part two · <time datetime="PT132.807S">2:13</time></a><a href="part-two.vtt" download>Download captions</a><a href="part-two-transcript.html">Read transcript</a></div>
-<div class="download-row"><a href="demo.mp4" target="_blank" rel="noopener">Watch part one, November · <time datetime="PT138.333333S">2:18</time></a><a href="transcript.html">Part one transcript</a><a href="media-verification.json">Part one recording verification</a><a href="TECHNICAL_REVIEW.md" download>Download technical guide</a></div>
-<div class="contact" id="contact"><div><div class="eyebrow" style="color:#91e4ed">Producer contact</div><h2>Jonathan Sandhu · AXM</h2><p><a href="mailto:jvssandhu@gmail.com">jvssandhu@gmail.com</a><br><a href="https://bigbirdreturns.github.io/axm-tools/">AXM Tools</a></p></div><a class="button" href="../workbench/">Open the application</a></div>
+<section id="part-one" class="band">
+  <div class="head">
+    <h2>Part one, November</h2>
+    <p>The first film and the three applications sent with it. They are unchanged.</p>
+  </div>
+  <details class="older">
+    <summary>Watch part one (2 minutes 18 seconds)</summary>
+    <div class="player">
+      <video id="film-one" controls playsinline preload="none" width="1920" height="1080" poster="demo-poster.png" aria-label="Decision Continuity, part one">
+        <source src="demo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <p class="under"><a href="transcript.html">Read the words</a></p>
+  </details>
+  <ul class="links">
+    <li><a href="../workbench/">The i3X member workbench</a></li>
+    <li><a href="../../industrial-continuity/">Industrial Continuity: is the fix worth paying for</a></li>
+    <li><a href="../">The original pump case</a></li>
+    <li><a href="../cesmii-member-kit.zip">The November member kit (zip)</a></li>
+  </ul>
 </section>
-<footer><p>Independent AXM application prepared for CESMII technical review and member use. The hosted and downloadable applications are available for use, with source included for inspection and reproducibility. The repository carries no blanket software license; contact the producer for distribution or integration terms. CESMII's own review and publication decisions remain separate from this package.</p><div class="footlinks"><a href="https://github.com/BigBirdReturns/axm-tools/tree/main/cesmii-proof">Application source</a><a href="https://github.com/cesmii/i3X/tree/1.0/demo/server">CESMII i3X demo server</a><a href="../README.md">Reference lab provenance</a></div></footer>
-</main></body></html>
+
+</main>
+
+<footer class="foot">
+  <p><b>Jonathan Sandhu</b> · AXM · <a href="mailto:jvssandhu@gmail.com">jvssandhu@gmail.com</a></p>
+  <p class="small">The demo bottling line is CESMII's public simulated plant. Its readings are real answers from that server. The inventory posting is a real record. Production, shipping and inspection after it are modeled, and say so where they appear. <a href="https://github.com/BigBirdReturns/axm-tools/tree/main/cesmii-proof/review">Source</a>.</p>
+</footer>
+
+<script src="lib/i3x.js"></script>
+<script src="lib/report.js"></script>
+<script src="lib/profile.js"></script>
+<script src="lib/tapes/evening-shift.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
