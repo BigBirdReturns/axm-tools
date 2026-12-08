@@ -371,3 +371,15 @@ robot performance or measured classroom outcome is asserted. Visitor work
 is never committed or uploaded. The existing full-site Pages publishers
 remain the deployment authority; the added scoped workflow only checks
 this tool. All source and shipped examples are steward-owned.
+
+
+## "What I've built" overview page, 8 December 2026
+
+`built/` is one static page that summarises the owner's working software in
+five rows of screenshots and measured numbers, each linking to its tool. It
+is a dated snapshot made to be sent as a link. It is deliberately left off
+the root index, so the catalog's count of 33 tools stays true, and it is
+marked `noindex`. It has no script, no data and no workflow of its own; the
+existing full-site Pages publishers deploy it. Every file is steward-owned.
+Figures and screenshots are as of 8 December 2026; when one changes, edit
+that tile by hand as `built/README.md` describes.

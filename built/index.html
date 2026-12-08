@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What I've built | Jonathan Sandhu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<meta name="description" content="One person, two years, six machines driven from one desk. Working software for plants and supply chain, records anyone can check, what AI work costs, and flight. Every picture is a screenshot, and each one links to the thing itself.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bigbirdreturns.github.io/axm-tools/built/">
+<meta property="og:title" content="What I've built | Jonathan Sandhu">
+<meta property="og:description" content="One person, two years, six machines driven from one desk. Working software for plants and supply chain, records anyone can check, what AI work costs, and flight. Every picture is a screenshot, and each one links to the thing itself.">
+<meta property="og:image" content="https://bigbirdreturns.github.io/axm-tools/built/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#12161b;--text:#2c333d;--muted:#667080;--line:#dfe3e8;--bg:#ffffff;
+ --pub:#0b7a43;--pub-t:#e7f5ec;--mea:#0a5f96;--mea-t:#e8f1f8;--run:#465263;--run-t:#eff1f4;--nxt:#9a6a12}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg)}
+body{width:1600px;padding:50px 56px 38px;color:var(--ink);
+ font-family:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:22px}
+h1{font-size:62px;line-height:1;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+.sub{font-size:21.5px;line-height:1.4;color:var(--text);margin:0;max-width:980px}
+.sub b{color:var(--ink);font-weight:650}
+.who{font-size:14.5px;line-height:1.6;color:var(--text);border-left:3px solid var(--ink);padding:2px 0 2px 14px;flex:none}
+.who b{color:var(--ink);font-size:16px}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.stat{background:var(--run-t);border-radius:10px;padding:12px 16px 13px;display:flex;align-items:baseline;gap:12px}
+.stat .n{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.stat .l{font-size:14px;line-height:1.3;color:var(--text)}
+.row{margin-bottom:17px;padding:12px 14px 14px;border-radius:14px;background:#f6f7f9}
+.row.plant{background:var(--pub-t);outline:2px solid var(--pub);outline-offset:-2px}
+.rh{display:flex;align-items:baseline;gap:14px;margin:0 2px 10px}
+.rh h2{font-size:22px;letter-spacing:-.015em;margin:0;font-weight:800;white-space:nowrap}
+.rh p{margin:0;font-size:14px;line-height:1.4;color:var(--text);text-wrap:pretty}
+.flag{font-size:12px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:#fff;background:var(--pub);
+ border-radius:20px;padding:3px 11px 4px;white-space:nowrap;align-self:center}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tile{background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(18,22,27,.09);display:flex;flex-direction:column}
+.pic{display:block;aspect-ratio:16/9;background:#0f1318;border-bottom:1px solid rgba(18,22,27,.09)}
+.pic img{display:block;width:100%;height:100%;object-fit:cover}
+.numpic{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a5f96,#0b3f66)}
+.numpic .big{font-size:64px;font-weight:800;letter-spacing:-.035em;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cap{padding:10px 13px 11px;display:flex;flex-direction:column;gap:4px;flex:1}
+.nm{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nm b{font-size:16.5px;font-weight:750;letter-spacing:-.01em;line-height:1.2}
+.tag{font-size:10px;font-weight:750;letter-spacing:.06em;border-radius:4px;padding:2px 6px;white-space:nowrap;flex:none}
+.tag.pub{color:var(--pub);background:var(--pub-t)} .tag.sim{color:var(--nxt);background:#fbf3e1}
+.tag.rev{color:var(--mea);background:var(--mea-t)} .tag.run{color:var(--run);background:var(--run-t)}
+.tx{font-size:13.6px;line-height:1.42;color:var(--text);text-wrap:pretty}
+.tx b{color:var(--ink);font-weight:750}
+.u{margin-top:auto;padding-top:3px;font-size:11.6px;color:var(--mea);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.u.none{color:var(--muted)}
+.base{display:grid;grid-template-columns:430px 1fr 1fr;gap:30px;align-items:center;margin:20px 0 16px;padding:16px 22px;
+ border-radius:14px;border:1.5px solid var(--line)}
+.base h3{font-size:19px;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.base p{font-size:14.4px;line-height:1.5;color:var(--text);margin:0;text-wrap:pretty}
+.base p b{color:var(--ink)}
+.sd{fill:#fff;font-size:11.5px;font-weight:800;letter-spacing:.06em}
+.sd2{fill:#b9c2cf;font-size:10.5px}
+.wire{fill:none;stroke:#b9c0c9;stroke-width:1.4}
+.wire2{fill:none;stroke:#12161b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mach{fill:#fff;stroke:#12161b;stroke-width:1.5}.slot{fill:#c9d0d9}.led{fill:#0b7a43}
+.hand{fill:#eff1f4;stroke:#c9d0d9}.hl{font-size:12px;font-weight:650;fill:#12161b}
+.sl{font-size:11.5px;fill:#667080;font-weight:650;letter-spacing:.04em}
+.state{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;background:var(--ink);color:#fff;
+ border-radius:14px;padding:20px 26px}
+.state .k{font-size:12px;font-weight:750;letter-spacing:.08em;color:#9fb0c3;margin-bottom:6px}
+.state p{margin:0;font-size:16.5px;line-height:1.5;color:#e9edf2;text-wrap:pretty;max-width:1010px}
+.state p b{color:#fff}
+.next{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-align:right;white-space:nowrap}
+.next span{display:block;font-size:12px;font-weight:750;letter-spacing:.08em;color:#7fe0a8;margin-bottom:6px}
+.foot{margin-top:12px;font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:30px}
+
+body{width:auto;max-width:1600px;margin:0 auto;padding:clamp(22px,3.2vw,50px) clamp(14px,3.5vw,56px) 38px;
+ font-family:"Segoe UI Variable Display","Segoe UI Variable Text","Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,Roboto,sans-serif}
+h1{font-size:clamp(40px,5.2vw,62px)}
+.sub{font-size:clamp(17px,1.6vw,21.5px)}
+.lk{color:var(--mea)}
+.lk:hover,a.u:hover{text-decoration:underline}
+a.pic:hover img{opacity:.9}
+a:focus-visible{outline:3px solid #7db7e0;outline-offset:2px}
+.pic img{height:auto;aspect-ratio:16/9}
+.rh{flex-wrap:wrap;row-gap:4px}
+.numpic{container-type:inline-size}
+.numpic .big{font-size:min(64px,19cqw)}
+@media(max-width:1100px){
+ .tiles{grid-template-columns:repeat(2,1fr)}
+ .nums{grid-template-columns:repeat(2,1fr)}
+ .base{grid-template-columns:1fr 1fr;gap:22px}
+ .base svg{grid-column:1/-1;margin:0 auto;max-width:100%;height:auto}
+ .rh h2{white-space:normal}
+ .rh p{flex-basis:100%}
+ .next{white-space:normal}
+}
+@media(max-width:700px){
+ .head{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:18px}
+ .tiles{grid-template-columns:1fr}
+ .nums{gap:8px;margin-bottom:18px}
+ .stat{flex-direction:column;gap:5px;padding:11px 13px 12px}
+ .stat .n{font-size:34px}
+ .row{padding:12px 10px;margin-bottom:14px}
+ .rh p,.tx,.base p{font-size:15px}
+ .nm b{font-size:17.5px}
+ .u{font-size:13px;padding-top:5px}
+ .cap{padding:11px 13px 12px;gap:5px}
+ .numpic .big{font-size:min(56px,19cqw)}
+ .base{grid-template-columns:1fr;gap:16px;padding:16px}
+ .state{grid-template-columns:1fr;gap:18px;padding:18px}
+ .state p{font-size:16px}
+ .next{text-align:left;font-size:24px}
+ .next br{display:none}
+ .foot{flex-direction:column;gap:6px}
+}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<div class="head"><div><h1>What I've built</h1>
+<p class="sub">One person, two years, six machines driven from one desk.
+<b>Every picture below is a screenshot of working software.</b> Supply chain is the first row.</p></div>
+<div class="who"><b>Jonathan Sandhu</b><br><a class="lk" href="mailto:jvssandhu@gmail.com">jvssandhu@gmail.com</a><br><a class="lk" href="https://axm.tools/">axm.tools</a><br>8 December 2026</div></div>
+<div class="nums">
+<div class="stat"><div class="n">33</div><div class="l">working tools on the public catalog. Count them at <a class="lk" href="https://bigbirdreturns.github.io/axm-tools/">bigbirdreturns.github.io/axm-tools</a></div></div>
+<div class="stat"><div class="n">4</div><div class="l">fields on one base: plants, records, AI cost, flight</div></div>
+<div class="stat"><div class="n">6</div><div class="l">machines at home, driven from one desk</div></div>
+<div class="stat"><div class="n">1</div><div class="l">person. Started cold in fall 2024, with no AI background</div></div>
+</div>
+
+<section class="row plant"><div class="rh"><h2>Plant and supply chain</h2><span class="flag">the part you've seen</span><p>Run against Ignition 8.3.9, Odoo 18, three i3X server implementations and Microsoft's reference production line. Passes CESMII's own conformance suite, and CESMII's own clients read it back.</p></div><div class="tiles">
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/cesmii-proof/review/"><img src="thumbs/cesmii.jpg" width="800" height="450" loading="lazy" alt="Screenshot: The shift report that writes itself"></a><div class="cap"><div class="nm"><b>The shift report that writes itself</b><span class="tag pub">PUBLIC</span></div><div class="tx">Reads a bottling line overnight and tells the next shift what stopped and what to check first. A live read of CESMII's demo line takes <b>about 5 seconds</b> in your browser.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/cesmii-proof/review/">bigbirdreturns.github.io/axm-tools/cesmii-proof/review</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/industrial-continuity/"><img src="thumbs/indcont.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Industrial Continuity"></a><div class="cap"><div class="nm"><b>Industrial Continuity</b><span class="tag pub">PUBLIC</span></div><div class="tx">Six sources into one plan. Change a price and the old approval goes stale; the new decision replays offline on another machine. <b>48 of 48</b> logic checks, <b>33 of 33</b> browser checks.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/industrial-continuity/">bigbirdreturns.github.io/axm-tools/industrial-continuity</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/decision-floor/"><img src="thumbs/decision.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Decision Continuity"></a><div class="cap"><div class="nm"><b>Decision Continuity</b><span class="tag pub">PUBLIC</span></div><div class="tx">One demand change followed through the approved decision, procurement, ERP, the production floor and the money. An independent evaluation built on fiChains' workflow.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/decision-floor/">bigbirdreturns.github.io/axm-tools/decision-floor</a></div></div>
+<div class="tile num"><div class="pic numpic"><div class="big">25 of 25</div></div><div class="cap"><div class="nm"><b>Machines recognised by behaviour</b><span class="tag run">RUNNING HERE</span></div><div class="tx">A second plant's 25 machine roles were recognised from what the first plant taught, with no tag names and nothing worked out again.</div><span class="u none">on my own machines</span></div></div></div></section>
+
+<section class="row records"><div class="rh"><h2>Records anyone can check</h2><p>Every claim keeps its source, its date and its limits, so another person can open it and check it without asking me.</p></div><div class="tiles">
+<div class="tile img"><a class="pic" href="https://axm.tools/"><img src="thumbs/axm.jpg" width="800" height="450" loading="lazy" alt="Screenshot: AXM"></a><div class="cap"><div class="nm"><b>AXM</b><span class="tag pub">PUBLIC</span></div><div class="tx">Knowledge sealed to its source, signed, readable with no network. It started with a drone losing its tether. Public since January 2026; <b>90 tests</b> pass on the public build.</div><a class="u" href="https://axm.tools/">axm.tools</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/clifford-number/"><img src="thumbs/clifford.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Clifford Number"></a><div class="cap"><div class="nm"><b>Clifford Number</b><span class="tag pub">PUBLIC</span></div><div class="tx">Contracts, capital and institutional relationships followed to the public records behind them. <b>6,896 nodes</b> and <b>3,157 source receipts</b> in the live explorer.</div><a class="u" href="https://bigbirdreturns.github.io/clifford-number/">bigbirdreturns.github.io/clifford-number</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/clifford-number/west-map/"><img src="thumbs/westmap.jpg" width="800" height="450" loading="lazy" alt="Screenshot: West map"></a><div class="cap"><div class="nm"><b>West map</b><span class="tag pub">PUBLIC</span></div><div class="tx"><b>68,846</b> US and UK defence companies on one map. <b>&pound;47.7bn</b> of UK defence payments matched to 2,182 named companies.</div><a class="u" href="https://bigbirdreturns.github.io/clifford-number/west-map/">bigbirdreturns.github.io/clifford-number/west-map</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/axm-witness/"><img src="thumbs/witness.jpg" width="800" height="450" loading="lazy" alt="Screenshot: AXM Witness"></a><div class="cap"><div class="nm"><b>AXM Witness</b><span class="tag pub">PUBLIC</span></div><div class="tx">A department's own ledger for exported records: exact bytes kept, decisions signed, tampering caught. <b>30 of 30</b> release controls pass.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/axm-witness/">bigbirdreturns.github.io/axm-tools/axm-witness</a></div></div></div></section>
+
+<section class="row compute"><div class="rh"><h2>What AI work costs</h2><p>Price per accepted answer, measured on my own cards and on rented ones, with the evidence attached.</p></div><div class="tiles">
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/cantos/"><img src="thumbs/cantos.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Cantos"></a><div class="cap"><div class="nm"><b>Cantos</b><span class="tag pub">PUBLIC</span></div><div class="tx">What an accepted answer costs on rented against owned cards: <b>$0.688</b> per 1,000 on a rented MI300X, <b>$3.254</b> on my own RTX 8000 (17 November).</div><a class="u" href="https://bigbirdreturns.github.io/cantos/">bigbirdreturns.github.io/cantos</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/cantos/hot-aisle/"><img src="thumbs/hotaisle.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Workload report"></a><div class="cap"><div class="nm"><b>Workload report</b><span class="tag pub">PUBLIC</span></div><div class="tx">Drop in a model server's result and get the price of each accepted answer, with a record another person can rerun. Made around Hot Aisle's GPU cloud.</div><a class="u" href="https://bigbirdreturns.github.io/cantos/hot-aisle/">bigbirdreturns.github.io/cantos/hot-aisle</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/second-run/"><img src="thumbs/secondrun.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Second Run"></a><div class="cap"><div class="nm"><b>Second Run</b><span class="tag pub">PUBLIC</span></div><div class="tx">Run a job again after something changes and only the affected steps rerun. Everything else carries forward with its proof.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/second-run/">bigbirdreturns.github.io/axm-tools/second-run</a></div></div>
+<div class="tile num"><div class="pic numpic"><div class="big">165 of 165</div></div><div class="cap"><div class="nm"><b>Research Studio</b><span class="tag pub">PUBLIC</span></div><div class="tx">Public experiments anyone can download and rerun. Every check passes on Windows and on Linux.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/schism/research-studio/">bigbirdreturns.github.io/axm-tools/schism/research-studio</a></div></div></div></section>
+
+<section class="row flight"><div class="rh"><h2>Autonomy and flight</h2><p>In simulators so far. No aircraft has flown any of it.</p></div><div class="tiles">
+<div class="tile img"><div class="pic"><img src="thumbs/racer.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Drone racing pilot"></div><div class="cap"><div class="nm"><b>Drone racing pilot</b><span class="tag sim">SIMULATION</span></div><div class="tx">One learned controller laps <b>60 of 61</b> gate courses through Betaflight, the flight software racing drones run.</div><span class="u none">on my own machines</span></div></div>
+<div class="tile img"><a class="pic" href="https://github.com/BigBirdReturns/TengwarOSS"><img src="thumbs/tengwarconsole.jpg" width="800" height="450" loading="lazy" alt="Screenshot: TengwarOSS"></a><div class="cap"><div class="nm"><b>TengwarOSS</b><span class="tag pub">OPEN SOURCE</span></div><div class="tx">PX4 and ArduPilot machines on one live map, shared with ATAK. A marker dropped in ATAK sent a simulated drone <b>630 m</b> to within <b>1.0 m</b> of it.</div><a class="u" href="https://github.com/BigBirdReturns/TengwarOSS">github.com/BigBirdReturns/TengwarOSS</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/schism/"><img src="thumbs/schism.jpg" width="800" height="450" loading="lazy" alt="Screenshot: SCHISM"></a><div class="cap"><div class="nm"><b>SCHISM</b><span class="tag pub">PUBLIC</span></div><div class="tx">Change suppliers without starting over. Of 17 drone-autonomy vendors, <b>15</b> say they are open; <b>3</b> have been swapped mid-flight in a published test.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/schism/">bigbirdreturns.github.io/axm-tools/schism</a></div></div>
+<div class="tile num"><div class="pic numpic"><div class="big">#30055</div></div><div class="cap"><div class="nm"><b>A fix sent upstream to PX4</b><span class="tag rev">IN REVIEW</span></div><div class="tx">A setting that lets PX4's own simulator add sensor noise. PX4's checks: 78 passed, none failed (27 November). Open, awaiting review.</div><a class="u" href="https://github.com/PX4/PX4-Autopilot/pull/30055">github.com/PX4/PX4-Autopilot/pull/30055</a></div></div></div></section>
+
+<section class="row named"><div class="rh"><h2>Built around a named organisation</h2><p>A working tool made around one organisation's own published workflow, for them to run and keep. Industrial Continuity was made the same way.</p></div><div class="tiles">
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/bosc-delivery-lab/"><img src="thumbs/bosc.jpg" width="800" height="450" loading="lazy" alt="Screenshot: BOSC: AI receptionist review"></a><div class="cap"><div class="nm"><b>BOSC: AI receptionist review</b><span class="tag pub">PUBLIC</span></div><div class="tx">Their published receptionist workflow rebuilt as a runnable reference: <b>19</b> acceptance cases, with the one model failure kept in view.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/bosc-delivery-lab/">bigbirdreturns.github.io/axm-tools/bosc-delivery-lab</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/atmark/"><img src="thumbs/atmark.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Atmark: storefront and catalogue"></a><div class="cap"><div class="nm"><b>Atmark: storefront and catalogue</b><span class="tag pub">PUBLIC</span></div><div class="tx">A working hardware storefront and local toolkit over a sourced <b>53-listing</b> subset. No account, no tracking.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/atmark/">bigbirdreturns.github.io/axm-tools/atmark</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/clinical-site-fabric/"><img src="thumbs/clinical.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Clinical Site Fabric"></a><div class="cap"><div class="nm"><b>Clinical Site Fabric</b><span class="tag pub">PUBLIC</span></div><div class="tx">A clinical trial site drops in its de-identified files; the browser rebuilds protocol and authority records for each sponsor. Nothing is uploaded.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/clinical-site-fabric/">bigbirdreturns.github.io/axm-tools/clinical-site-fabric</a></div></div>
+<div class="tile img"><a class="pic" href="https://bigbirdreturns.github.io/axm-tools/unmanned-futures/"><img src="thumbs/ufi.jpg" width="800" height="450" loading="lazy" alt="Screenshot: Ground Robotics Lab"></a><div class="cap"><div class="nm"><b>Ground Robotics Lab</b><span class="tag pub">PUBLIC</span></div><div class="tx">A classroom lab in Unmanned Futures Institute's own look: find why a rover is slow, write and test a stopping rule, keep the learner's evidence.</div><a class="u" href="https://bigbirdreturns.github.io/axm-tools/unmanned-futures/">bigbirdreturns.github.io/axm-tools/unmanned-futures</a></div></div></div></section>
+
+<section class="base"><svg viewBox="0 0 430 150" width="430" height="150" role="img" aria-label="One desk drives six machines"><rect x="8" y="50" width="78" height="50" rx="7" fill="#12161b"/><text x="47" y="72" text-anchor="middle" class="sd">ONE DESK</text><text x="47" y="88" text-anchor="middle" class="sd2">one person</text><path d="M86 75 C 118 75, 118 27, 150 27" class="wire"/><path d="M86 75 C 118 75, 118 75, 150 75" class="wire"/><path d="M86 75 C 118 75, 118 123, 150 123" class="wire"/><path d="M86 75 C 118 75, 118 27, 216 27" class="wire"/><path d="M86 75 C 118 75, 118 75, 216 75" class="wire"/><path d="M86 75 C 118 75, 118 123, 216 123" class="wire"/><rect x="150" y="14" width="52" height="26" rx="5" class="mach"/><rect x="157" y="22" width="22" height="3.5" rx="1.5" class="slot"/><rect x="157" y="29" width="22" height="3.5" rx="1.5" class="slot"/><circle cx="192" cy="27" r="3" class="led"/><rect x="150" y="62" width="52" height="26" rx="5" class="mach"/><rect x="157" y="70" width="22" height="3.5" rx="1.5" class="slot"/><rect x="157" y="77" width="22" height="3.5" rx="1.5" class="slot"/><circle cx="192" cy="75" r="3" class="led"/><rect x="150" y="110" width="52" height="26" rx="5" class="mach"/><rect x="157" y="118" width="22" height="3.5" rx="1.5" class="slot"/><rect x="157" y="125" width="22" height="3.5" rx="1.5" class="slot"/><circle cx="192" cy="123" r="3" class="led"/><rect x="216" y="14" width="52" height="26" rx="5" class="mach"/><rect x="223" y="22" width="22" height="3.5" rx="1.5" class="slot"/><rect x="223" y="29" width="22" height="3.5" rx="1.5" class="slot"/><circle cx="258" cy="27" r="3" class="led"/><rect x="216" y="62" width="52" height="26" rx="5" class="mach"/><rect x="223" y="70" width="22" height="3.5" rx="1.5" class="slot"/><rect x="223" y="77" width="22" height="3.5" rx="1.5" class="slot"/><circle cx="258" cy="75" r="3" class="led"/><rect x="216" y="110" width="52" height="26" rx="5" class="mach"/><rect x="223" y="118" width="22" height="3.5" rx="1.5" class="slot"/><rect x="223" y="125" width="22" height="3.5" rx="1.5" class="slot"/><circle cx="258" cy="123" r="3" class="led"/><text x="209" y="148" text-anchor="middle" class="sl">six machines</text><path d="M272 75 L 300 75" class="wire2"/><path d="M296 70 L 304 75 L 296 80" class="wire2"/><rect x="310" y="16" width="112" height="24" rx="12" class="hand"/><text x="366" y="32" text-anchor="middle" class="hl">Claude</text><rect x="310" y="47" width="112" height="24" rx="12" class="hand"/><text x="366" y="63" text-anchor="middle" class="hl">ChatGPT</text><rect x="310" y="78" width="112" height="24" rx="12" class="hand"/><text x="366" y="94" text-anchor="middle" class="hl">Codex</text><rect x="310" y="109" width="112" height="24" rx="12" class="hand"/><text x="366" y="125" text-anchor="middle" class="hl">local models</text><text x="366" y="148" text-anchor="middle" class="sl">hired hands</text></svg>
+<div><h3>What runs it</h3><p>Six machines driven from one desk. Work is handed to Claude, ChatGPT, Codex and local
+models, checked against its own acceptance test, and kept. Jobs outlive the chat that started them:
+<b>about 7,300 jobs</b> in one 72-hour stretch (21 November).</p></div>
+<div><h3>Also running here</h3><p>Narrated product films cut from a script, such as the film on the plant page.
+A picture turned into a textured 3D model in <b>about six minutes</b>. One-camera video turned into a 3D map.
+Browser games. A counter-drone paper, public at <a class="lk" href="https://axm.tools/aktv">axm.tools/aktv</a>.</p></div></section>
+
+<section class="state"><div><div class="k">WHERE IT STANDS</div>
+<p><b>All of it is working software, built and run by one person.</b> No revenue yet and no customer's own
+environment yet. Plant and flight results come from public test lines and simulators, and every measurement was made
+on my own machines.</p></div>
+<div class="next"><span>NEXT</span>A first customer's <br>own environment.</div></section>
+<div class="foot"><span>Public pages were screenshotted live on 8 December 2026. The drone and map frames are from my own machines, December 2026.</span>
+<span>Figures are from dated project records; dates are 2026.</span></div>
+</body>
+</html>
