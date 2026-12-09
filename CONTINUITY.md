@@ -383,3 +383,17 @@ marked `noindex`. It has no script, no data and no workflow of its own; the
 existing full-site Pages publishers deploy it. Every file is steward-owned.
 Figures and screenshots are as of 8 December 2026; when one changes, edit
 that tile by hand as `built/README.md` describes.
+
+
+## Compute Allocation Desk page, 8 December 2026
+
+`compute-allocation/` is one static page: an allocator for AI inference
+compute that prices a model on each listed accelerator and provider,
+forecasts those costs and places the load, and reports its replay and
+blind-test scores. It is a dated snapshot made to be sent as a link,
+deliberately left off the root index and marked `noindex`. `data.js` holds
+its numbers as of 8 December 2026; the allocator that writes it is not in
+this repository, so a refresh replaces `index.html` and `data.js` together
+by hand, as `compute-allocation/README.md` describes. The page loads fonts
+from Google Fonts and nothing else. It has no workflow of its own; the
+existing full-site Pages publishers deploy it. Every file is steward-owned.

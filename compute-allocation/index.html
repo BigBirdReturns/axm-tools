@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compute Allocation Desk</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="A working allocator for AI inference compute. Pick a model and a speed and it shows the cost per million tokens on each accelerator and provider, a 28-day forecast and where to place the load. Scored on 2026 history and on three weeks it had not seen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bigbirdreturns.github.io/axm-tools/compute-allocation/">
+<meta property="og:title" content="Compute Allocation Desk">
+<meta property="og:description" content="A working allocator for AI inference compute. Pick a model and a speed and it shows the cost per million tokens on each accelerator and provider, a 28-day forecast and where to place the load. Scored on 2026 history and on three weeks it had not seen.">
+<meta property="og:image" content="https://bigbirdreturns.github.io/axm-tools/compute-allocation/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a ledger. One working panel on top (the book), then three findings each paired with its chart, then the checks. */
+:root{
+  --paper:#f4f6f9; --surface:#ffffff; --ink:#141922; --ink-2:#5b6472; --line:#dde2ea; --wash:#eef2f7;
+  --accent:#257de0; --band:#cce3fd;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+  --grid:#e7e7e7; --axis:#c2c2c2; --other:#5b6472;
+  --display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ color-scheme:dark;
+    --paper:#0c0e12; --surface:#191919; --ink:#eceff4; --ink-2:#9aa3b2; --line:#2d323c; --wash:#20242c;
+    --accent:#338ced; --band:#0e3d7e;
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+    --grid:#303030; --axis:#474747; }
+}
+:root[data-theme="dark"]{ color-scheme:dark;
+  --paper:#0c0e12; --surface:#191919; --ink:#eceff4; --ink-2:#9aa3b2; --line:#2d323c; --wash:#20242c;
+  --accent:#338ced; --band:#0e3d7e;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --s4:#d28e05; --s5:#e24d8b;
+  --grid:#303030; --axis:#474747; }
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+main{max-width:1120px;margin:0 auto;padding:40px 20px 72px;display:flex;flex-direction:column;gap:44px}
+h1,h2,h3{font-family:var(--display);font-weight:600;text-wrap:balance;margin:0;letter-spacing:.005em}
+h1{font-size:clamp(30px,4.6vw,46px);line-height:1.08}
+h2{font-size:27px;line-height:1.15}
+h3{font-size:20px;line-height:1.2}
+p{margin:0;max-width:66ch}
+.kicker{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.08em}
+.lede{font-size:18px;color:var(--ink)}
+.muted{color:var(--ink-2)}
+.small{font-size:13.5px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+header{display:flex;flex-direction:column;gap:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.tile{background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.tile b{font-family:var(--display);font-size:28px;font-weight:600;line-height:1.1}
+.tile span{font-size:13.5px;color:var(--ink-2)}
+.panel{background:var(--surface);border:1px solid var(--line);padding:22px;display:flex;flex-direction:column;gap:18px}
+.controls{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+.ctl{display:flex;flex-direction:column;gap:5px}
+.ctl label,.ctl .lab{font-size:12.5px;color:var(--ink-2);font-family:var(--mono);text-transform:uppercase;letter-spacing:.06em}
+select{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);padding:7px 10px;border-radius:4px;min-width:240px}
+.seg{display:inline-flex;border:1px solid var(--axis);border-radius:4px;overflow:hidden}
+.seg button{font:inherit;font-size:14.5px;color:var(--ink);background:var(--surface);border:0;border-right:1px solid var(--axis);padding:7px 12px;cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button:disabled{color:var(--ink-2);opacity:.45;cursor:not-allowed}
+select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.answer{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:22px;align-items:start}
+.big{font-family:var(--display);font-weight:600;font-size:54px;line-height:1}
+.big small{font-size:16px;font-family:var(--body);font-weight:400;color:var(--ink-2);display:block;margin-top:6px;line-height:1.35}
+.kv{display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:14.5px;margin-top:12px;justify-content:start}
+.kv dt{color:var(--ink-2)} .kv dd{margin:0;font-family:var(--mono);text-align:right}
+.alloc{display:flex;gap:2px;height:44px;margin-top:6px}
+.alloc div{display:flex;align-items:center;padding:0 10px;font-size:13.5px;font-weight:500;color:#fff;overflow:hidden;white-space:nowrap;border-radius:3px;min-width:0}
+.alloc div.dark{color:#0b0b0b}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font-weight:500;color:var(--ink-2);font-size:12.5px;text-align:right;padding:6px 10px;border-bottom:1px solid var(--axis);vertical-align:bottom;line-height:1.25}
+td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;font-family:var(--body)}
+td.l,th.l{text-align:left}
+tr.in td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:7px;vertical-align:-1px}
+.note{font-size:14px;color:var(--ink-2);max-width:none}
+.finding{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:start;padding-top:22px;border-top:1px solid var(--axis)}
+.finding .txt{display:flex;flex-direction:column;gap:12px}
+.finding .n{font-family:var(--mono);font-size:12.5px;color:var(--ink-2);letter-spacing:.08em}
+.chart{background:var(--surface);border:1px solid var(--line);padding:16px 16px 10px;position:relative}
+.chart h4{margin:0 0 2px;font:600 14.5px var(--body)}
+.chart .sub{font-size:12.5px;color:var(--ink-2);margin-bottom:8px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-2);margin:2px 0 6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:3px}
+svg text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:12px;fill:var(--ink-2)}
+svg text.v{fill:var(--ink);font-weight:600}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12.5px;padding:6px 9px;border-radius:4px;line-height:1.35;opacity:0;transition:opacity .08s;z-index:5;max-width:260px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+ul.plain{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+details{border:1px solid var(--line);background:var(--surface);padding:10px 14px}
+summary{cursor:pointer;font-weight:500}
+footer{font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--axis);padding-top:16px}
+footer p{max-width:none}
+@media (max-width:820px){ .answer,.finding{grid-template-columns:1fr} .big{font-size:44px} select{min-width:0;width:100%} }
+@media (prefers-reduced-motion: reduce){ #tip{transition:none} }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="kicker">Open Compute Ledger · list prices and benchmarks through <span id="asof"></span></div>
+  <h1>Where each token should run, and when a forecast is worth having</h1>
+  <p class="lede">A working allocator for inference compute. It prices a model on every accelerator and provider that lists one, forecasts where those costs go, and places the load. Then it is scored twice: on 2026 history it was not allowed to see, and on three weeks that had not happened when its forecasts were written down.</p>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<section class="panel" aria-labelledby="bookh">
+  <div>
+    <h2 id="bookh">The book</h2>
+    <p class="muted" style="margin-top:4px">Pick a model and how fast each user must be served. Costs are dollars per million output tokens at full utilisation, the InferenceX convention.</p>
+  </div>
+  <div class="controls">
+    <div class="ctl"><label for="model">Model and workload</label><select id="model"></select></div>
+    <div class="ctl"><span class="lab">Speed per user, tokens a second</span><div class="seg" id="tier" role="group" aria-label="Speed tier"></div></div>
+    <div class="ctl"><span class="lab">Most of one workload at one provider</span><div class="seg" id="cap" role="group" aria-label="Provider cap"><button type="button" data-v="0.5">Half</button><button type="button" data-v="1.0">All of it</button></div></div>
+  </div>
+  <div class="answer">
+    <div>
+      <div class="big"><span id="bigcost"></span><small>per million output tokens today, placed as shown</small></div>
+      <dl class="kv" id="kv"></dl>
+    </div>
+    <div>
+      <div class="small muted" id="alloclab"></div>
+      <div class="alloc" id="alloc"></div>
+      <p class="note" id="allocnote" style="margin-top:10px"></p>
+    </div>
+  </div>
+  <div class="scroll"><table id="opts"></table></div>
+  <p class="note" id="aside"></p>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:26px">
+  <div><h2>What the test on 2026 says</h2>
+  <p class="muted" style="margin-top:6px" id="testsub"></p></div>
+
+  <div class="finding">
+    <div class="txt"><div class="n">FINDING 1</div>
+      <h3>On weekly moves, following today's price is already within about 6% of perfect foresight</h3>
+      <p id="f1a"></p><p class="muted small" id="f1b"></p></div>
+    <div class="chart"><h4>Cost above perfect foresight</h4><div class="sub" id="c1sub"></div><div id="c1"></div></div>
+  </div>
+
+  <div class="finding">
+    <div class="txt"><div class="n">FINDING 2</div>
+      <h3>List prices rose through 2026, and who reprices next could not be called</h3>
+      <p id="f2a"></p><p class="muted small" id="f2b"></p></div>
+    <div class="chart"><h4>Same listings, price relative to 15 April</h4><div class="sub" id="c2sub"></div><div class="legend" id="c2leg"></div><div id="c2"></div></div>
+  </div>
+
+  <div class="finding">
+    <div class="txt"><div class="n">FINDING 3</div>
+      <h3>Throughput is the part that moves, and it can be forecast</h3>
+      <p id="f3a"></p><p class="muted small" id="f3b"></p>
+      <div class="scroll"><table id="calib"></table></div></div>
+    <div class="chart"><h4>Best demonstrated tokens a second per GPU after a model arrives</h4><div class="sub">Median, counted from two weeks after the first result, at 40 tokens a second per user or better</div><div class="legend" id="c3leg"></div><div id="c3"></div></div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="blindh">
+  <div><h2 id="blindh">Three weeks it had not seen</h2>
+  <p class="muted" style="margin-top:4px" id="blindsub"></p></div>
+  <div class="two">
+    <div><h3>Throughput gains came about as often as forecast</h3>
+      <p id="b1" style="margin:8px 0 10px"></p>
+      <div class="scroll"><table id="bcal"></table></div>
+      <p class="muted small" id="b1n" style="margin-top:10px"></p></div>
+    <div><h3>It flagged which list prices would move, not which way</h3>
+      <p id="b2" style="margin:8px 0 10px"></p>
+      <div class="scroll"><table id="bmov"></table></div>
+      <p class="muted small" id="b2n" style="margin-top:10px"></p></div>
+  </div>
+  <p class="note" id="b3"></p>
+</section>
+
+<section class="panel" aria-labelledby="fwdh">
+  <div><h2 id="fwdh">Where the forecast earns its place</h2>
+  <p class="muted" style="margin-top:4px">Decisions that cannot be undone next week: what to lock for a quarter, and which silicon to bring a model up on next. Shown for the workload selected above.</p></div>
+  <div class="scroll"><table id="accs"></table></div>
+  <p class="note" id="accnote"></p>
+  <div class="two">
+    <div><h3>Chips with a price and no token benchmark here</h3>
+      <p class="muted small" style="margin:6px 0 10px">The ledger has list prices for these and no tokens-a-second result for this workload. This is the throughput per chip each would need to match today's cheapest placement.</p>
+      <div class="scroll"><table id="chips"></table></div></div>
+    <div><h3>What it still needs</h3>
+      <ul class="plain small" style="margin-top:8px">
+        <li>Contract prices. Everything here is a public list price. A reserved rate or an owned box changes the lock column directly.</li>
+        <li>Demand. Cost per token is the same at any volume until a provider runs out; real volumes set the caps and the size of each lock.</li>
+        <li>Throughput on hardware few others benchmark. Trainium3 has public results for one model so far (GLM 5.3), and TPU v7 has results and no list price. A compiled build on Trainium2, TPU or Positron drops straight into the table above.</li>
+        <li>Provisioning probes. A listing that has sat under half the family median since its present price was set is set aside, because nothing shows capacity behind it.</li>
+      </ul></div>
+  </div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:14px">
+  <h2>How it was checked</h2>
+  <div class="two">
+    <div><p id="chk"></p>
+      <details style="margin-top:12px"><summary>The known-answer checks</summary><ul class="plain small" id="tests" style="margin-top:10px"></ul></details></div>
+    <div><ul class="plain small">
+      <li>Prices are public on-demand list prices from provider catalogs, lowest listing per provider and accelerator each day. They are not quotes or invoices.</li>
+      <li>Throughput is the best result demonstrated so far in the InferenceX history for that model, precision and speed, per billed GPU. It is a benchmark, not production.</li>
+      <li>Hardware is matched by family. Memory, topology and whether a provider can supply the benchmarked node count are not checked.</li>
+      <li>Daily price history is under eight months long. The price scenarios carry that period, including its rise.</li>
+      <li>The lock column compares a fixed rate with moving freely to the cheapest listing each day, so it shows the largest discount a lock would need.</li>
+      <li id="chk2"></li>
+      <li id="chk3"></li>
+      <li id="chk4"></li>
+    </ul></div>
+  </div>
+</section>
+
+<footer><p id="foot"></p></footer>
+</main>
+<div id="tip" role="status"></div>
+<script src="data.js"></script>
+<script>
+const D=window.DATA, $=id=>document.getElementById(id);
+const PROV={primeintellect:"Prime Intellect",seeweb:"Seeweb",nebius:"Nebius",lambda:"Lambda",runpod:"RunPod",aws:"AWS",verda:"Verda",shadeform:"Shadeform",yotta:"Yotta",vast:"Vast.ai",cudo:"Cudo",hyperstack:"Hyperstack",scaleway:"Scaleway",fluidstack:"Fluidstack",digitalocean:"DigitalOcean",paperspace:"Paperspace",azure:"Azure",oracle:"Oracle",mithril:"Mithril",hyperbolic:"Hyperbolic",gcp:"Google Cloud",upcloud:"UpCloud"};
+const AN=a=>({TRAINIUM3:"Trainium3",TPUV7:"TPU v7"}[a]||a);
+const ACC_COLOR={B300:"var(--s1)",B200:"var(--s2)",H200:"var(--s3)",H100:"var(--s4)",MI300X:"var(--s5)"};
+const usd=(x,d)=>"$"+(x>=100?x.toFixed(0):x>=10?x.toFixed(d??1):x.toFixed(d??2));
+const pct=x=>(100*x).toFixed(0)+"%";
+const pc1=x=>(100*x).toFixed(1)+"%";
+const int=x=>Math.round(x).toLocaleString("en-US");
+const dfmt=s=>new Date(s+"T00:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- tooltip ---------- */
+const tip=$("tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=e.clientX+14,y=e.clientY-h-10; if(x+w>innerWidth-8)x=e.clientX-w-14; if(y<8)y=e.clientY+16; tip.style.left=x+"px";tip.style.top=y+"px";}
+function hideTip(){tip.style.opacity=0}
+document.addEventListener("mouseover",e=>{const t=e.target.closest("[data-tip]"); if(t)showTip(e,t.dataset.tip);});
+document.addEventListener("mousemove",e=>{const t=e.target.closest("[data-tip]"); if(t)showTip(e,t.dataset.tip); else if(!e.target.closest("[data-x]"))hideTip();});
+
+/* ---------- header ---------- */
+$("asof").textContent=dfmt(D.as_of);
+const B=D.backtest, S=D.skill, M=S.maturation;
+const last=o=>o[Object.keys(o).map(Number).sort((a,b)=>a-b).pop()];
+$("tiles").innerHTML=[
+  [D.tests.passed+" of "+D.tests.total,"known-answer checks passed, each answer fixed in advance"],
+  [pct(D.blind.throughput.api.mean_predicted)+" vs "+pct(D.blind.throughput.api.share_happened),"forecast and actual share of throughput gains over three unseen weeks, "+D.blind.throughput.api.n+" forecasts"],
+  [B.above_oracle_pct.forward.toFixed(1)+"%","above perfect foresight, against "+B.above_oracle_pct.persist.toFixed(1)+"% for the simple rule"],
+  ["×"+M.AMD["90"].median.toFixed(1)+" and ×"+M.NVIDIA["90"].median.toFixed(1),"AMD and NVIDIA throughput gain in a model's first quarter"]
+].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
+
+/* ---------- the book ---------- */
+const groups={}; D.book.forEach(w=>{const k=w.name+" · "+w.shape+" · "+w.precision;(groups[k]=groups[k]||{})[w.tier]=w;});
+const TIERS=[["Slow","40+"],["Standard","150+"],["Fast","350+"]];
+let st={g:Object.keys(groups)[0],tier:"Slow",cap:"0.5"};
+$("model").innerHTML=Object.keys(groups).map(k=>`<option>${esc(k)}</option>`).join("");
+$("model").onchange=e=>{st.g=e.target.value; if(!groups[st.g][st.tier])st.tier=Object.keys(groups[st.g])[0]; draw();};
+$("tier").innerHTML=TIERS.map(t=>`<button type="button" data-v="${t[0]}">${t[0]} ${t[1]}</button>`).join("");
+$("tier").onclick=e=>{const b=e.target.closest("button"); if(b&&!b.disabled){st.tier=b.dataset.v;draw();}};
+$("cap").onclick=e=>{const b=e.target.closest("button"); if(b){st.cap=b.dataset.v;draw();}};
+function rangeBar(o,max){const W=150,x=v=>Math.max(0,Math.min(W,v/max*W));
+  return `<svg width="${W}" height="16" viewBox="0 0 ${W} 16" role="img" aria-label="range ${usd(o.f28_p10)} to ${usd(o.f28_p90)}" data-tip="Next 28 days: ${usd(o.f28_p10)} to ${usd(o.f28_p90)} in 8 of 10 scenarios, ${usd(o.f28_mean)} on average. Today ${usd(o.cost)}.">
+  <rect x="${x(o.f28_p10)}" y="5" width="${Math.max(2,x(o.f28_p90)-x(o.f28_p10))}" height="6" rx="3" fill="var(--band)"/>
+  <rect x="${x(o.f28_mean)-1}" y="2" width="2" height="12" fill="var(--accent)"/>
+  <circle cx="${x(o.cost)}" cy="8" r="3" fill="var(--ink)" stroke="var(--surface)" stroke-width="1.5"/></svg>`;}
+function draw(){
+  const g=groups[st.g], w=g[st.tier], a=w.alloc[st.cap];
+  [...$("tier").children].forEach(b=>{b.disabled=!g[b.dataset.v];b.setAttribute("aria-pressed",b.dataset.v===st.tier);});
+  [...$("cap").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===st.cap));
+  $("bigcost").textContent=usd(a.today_cost);
+  $("kv").innerHTML=`<dt>Expected over 28 days</dt><dd>${usd(a.exp_cost)}</dd><dt>Average of the worst tenth</dt><dd>${usd(a.cvar90)}</dd><dt>Cheapest single listing</dt><dd>${usd(w.cheapest)}</dd>`;
+  const parts=Object.entries(a.forward).sort((x,y)=>y[1]-x[1]);
+  const thin=parts.filter(([k,v])=>v<0.08);
+  $("alloclab").textContent="Placement"+(thin.length?", with "+thin.map(([k,v])=>{const [acc,p]=k.split("|");return pct(v)+" on "+AN(acc)+" at "+(PROV[p]||p);}).join(" and "):"");
+  $("alloc").innerHTML=parts.map(([k,v])=>{const [acc,p]=k.split("|");const col=ACC_COLOR[acc]||"var(--other)";
+    return `<div style="flex:${v};background:${col}" class="${acc==="H100"?"dark":""}" data-tip="${pct(v)} on ${AN(acc)} at ${esc(PROV[p]||p)}">${v<0.08?"":AN(acc)+" · "+esc(PROV[p]||p)+" "+pct(v)}</div>`;}).join("");
+  const alt=a.draws-a.for_cheapest;
+  $("allocnote").textContent=(a.departs?"The forecast moves this away from the cheapest listings today, which would be "+Object.entries(a.quote).map(([k,v])=>{const [acc,p]=k.split("|");return AN(acc)+" at "+(PROV[p]||p)+" "+pct(v);}).join(" and ")+". "+a.votes+" of "+a.draws+" independent scenario draws chose it. "
+    :alt?"The placement stays on today's cheapest listings. "+alt+" of "+a.draws+" independent scenario draws preferred something else, but fewer than "+D.params.agree+" agreed on what. "
+    :"Here the forecast agrees with simply taking the cheapest listings, in all "+a.draws+" independent scenario draws. ")
+    +`Benchmarked on ${int(w.points)} results, the latest on ${dfmt(w.last_bench)}.`;
+  const max=Math.max(...w.options.map(o=>o.f28_p90))*1.02;
+  const inAlloc=new Set(Object.keys(a.forward));
+  $("opts").innerHTML=`<thead><tr><th class="l">Accelerator and provider</th><th>List price<br>per GPU-hour</th><th>Tokens a second<br>per GPU</th><th>Cost today<br>per M tokens</th><th class="l">Next 28 days<br>range, mean and today</th><th>Chance the price<br>moves in 28 days</th><th>A 90-day lock pays<br>from this discount</th></tr></thead><tbody>`
+   +w.options.map(o=>{const be=o.lock_breakeven_discount;return `<tr class="${inAlloc.has(o.accel+"|"+o.provider)?"in":""}"><td><span class="dot" style="background:${ACC_COLOR[o.accel]||"var(--other)"}"></span>${AN(o.accel)} · ${esc(PROV[o.provider]||o.provider)}</td><td>${usd(o.price)}</td><td>${int(o.tps)}</td><td>${usd(o.cost)}</td><td class="l">${rangeBar(o,max)}</td><td>${pct(o.p_price_moves_28)}</td><td data-tip="At list price a 90-day lock beats staying free in ${pct(o.lock_beats_flex["0"])} of scenarios; at 20% off, in ${pct(o.lock_beats_flex["20"])}.">${be<=0.005?"at list":pct(be)+" off"}</td></tr>`}).join("")+"</tbody>";
+  $("aside").innerHTML=w.floor_quotes.length?("Set aside as unverified: "+w.floor_quotes.map(f=>`${AN(f.accel)} at ${esc(PROV[f.provider]||f.provider)} for ${usd(f.price)} an hour against a family median of ${usd(f.median_price)} (${usd(f.cost)} per million tokens if real)`).join("; ")+"."):"";
+  /* accelerators */
+  $("accs").innerHTML=`<thead><tr><th class="l">Accelerator</th><th>Tokens a second<br>per GPU now</th><th>Expected gain<br>in 90 days</th><th>Range in<br>8 of 10 scenarios</th><th>Cheapest list price<br>per GPU-hour</th><th>Cost today<br>per M tokens</th><th>Matches today's cheapest<br>at this price per GPU-hour</th></tr></thead><tbody>`
+   +w.accels.map(x=>`<tr><td><span class="dot" style="background:${ACC_COLOR[x.accel]||"var(--other)"}"></span>${AN(x.accel)}</td><td>${int(x.tps)}</td><td>×${x.gain["90"][1].toFixed(2)}</td><td>×${x.gain["90"][0].toFixed(2)} to ×${x.gain["90"][2].toFixed(2)}</td><td>${x.best_price?usd(x.best_price):'<span class="muted">none listed</span>'}</td><td>${x.cost?usd(x.cost):"–"}</td><td>${usd(x.tie_price)}</td></tr>`).join("")+"</tbody>";
+  const un=w.accels.filter(x=>!x.best_price).map(x=>AN(x.accel));
+  $("accnote").textContent=(un.length?un.join(", ")+(un.length===1?" has":" have")+" benchmark results for this workload and no on-demand listing in the catalog on "+dfmt(D.as_of)+"; the last column is the hourly price at which each would tie the cheapest listed placement. ":"")+"Gains are the forecaster's scenarios for best demonstrated throughput, drawn from how other model and accelerator pairs of the same age moved.";
+  $("chips").innerHTML=`<thead><tr><th class="l">Chip</th><th>List price<br>per chip-hour</th><th>Needs at least<br>tokens a second per chip</th></tr></thead><tbody>`
+   +D.chips.filter(c=>!w.accels.some(x=>x.accel===c.accel)).map(c=>`<tr><td data-tip="${esc(c.basis)}">${c.chip}</td><td>${usd(c.price)}</td><td>${int(c.price/(3600*w.cheapest)*1e6)}</td></tr>`).join("")
+   +`<tr><td>Positron Atlas</td><td class="muted">no list price</td><td>${int(1/(3600*w.cheapest)*1e6)} per $1 an hour</td></tr></tbody>`;
+}
+
+/* ---------- charts ---------- */
+function barChart(){
+  const rows=[["Take today's cheapest listing",B.above_oracle_pct.chase,int(B.moves.chase)+" moves"],["Follow price, count the cost of moving",B.above_oracle_pct.persist,int(B.moves.persist)+" moves"],["Forecast-driven allocator",B.above_oracle_pct.forward,int(B.moves.forward)+" moves"]];
+  const W=560,L=250,R=70,rh=40,H=rows.length*rh+30,max=8,x=v=>L+(W-L-R)*v/max;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Cost above perfect foresight by policy">`;
+  for(let t=0;t<=max;t+=2)s+=`<line x1="${x(t)}" x2="${x(t)}" y1="4" y2="${H-24}" stroke="var(--grid)"/><text x="${x(t)}" y="${H-8}" text-anchor="middle">${t}%</text>`;
+  rows.forEach((r,i)=>{const y=10+i*rh;s+=`<text x="${L-10}" y="${y+15}" text-anchor="end">${r[0]}</text><rect x="${L}" y="${y}" width="${x(r[1])-L}" height="22" rx="4" fill="var(--s1)" data-tip="${r[0]}: ${r[1].toFixed(2)}% above perfect foresight, ${r[2]} over the test"/><text class="v" x="${x(r[1])+8}" y="${y+15}">${r[1].toFixed(1)}%</text>`;
+    if(i===2){s+=`<line x1="${x(B.above_oracle_pct.forward_min)}" x2="${x(B.above_oracle_pct.forward_max)}" y1="${y+26}" y2="${y+26}" stroke="var(--ink)" stroke-width="2" data-tip="Across five random seeds: ${B.above_oracle_pct.forward_min.toFixed(1)}% to ${B.above_oracle_pct.forward_max.toFixed(1)}%"/>`;}});
+  s+=`<line x1="${L}" x2="${L}" y1="4" y2="${H-24}" stroke="var(--axis)"/></svg>`; $("c1").innerHTML=s;
+  $("c1sub").textContent=`${B.runs} model and speed runs, ${B.weeks} weeks, ${dfmt(B.from)} to ${dfmt(B.to)}. The short line under the last bar is the spread over five random seeds.`;
+}
+function lineChart(el,leg,series,xs,opt){
+  const W=560,H=300,L=44,R=76,T=10,Bm=30,ymin=opt.ymin,ymax=opt.ymax;
+  const x=i=>L+(W-L-R)*(xs[i]-xs[0])/(xs[xs.length-1]-xs[0]),y=v=>T+(H-T-Bm)*(1-(v-ymin)/(ymax-ymin));
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.label)}">`;
+  opt.yt.forEach(t=>s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="${t===opt.base?"var(--axis)":"var(--grid)"}"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end">${opt.yf(t)}</text>`);
+  opt.xt.forEach(([i,lab])=>s+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${lab}</text>`);
+  series.forEach(sr=>{const pts=sr.v.map((v,i)=>[x(i),y(v)]);
+    s+=`<polyline fill="none" stroke="${sr.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p.join(",")).join(" ")}"/>`;
+    const e=pts[pts.length-1];s+=`<circle cx="${e[0]}" cy="${e[1]}" r="4" fill="${sr.c}" stroke="var(--surface)" stroke-width="2"/><text class="v" x="${e[0]+9}" y="${e[1]+4+(sr.dy||0)}">${sr.end}</text>`;});
+  s+=`<line id="${el}x" x1="0" x2="0" y1="${T}" y2="${H-Bm}" stroke="var(--axis)" visibility="hidden"/><rect data-x="1" x="${L}" y="${T}" width="${W-L-R}" height="${H-T-Bm}" fill="transparent"/></svg>`;
+  $(el).innerHTML=s; $(leg).innerHTML=series.map(sr=>`<span><i style="background:${sr.c}"></i>${sr.name}</span>`).join("");
+  const svg=$(el).firstChild, hit=svg.querySelector("[data-x]"), cx=svg.querySelector("#"+el+"x");
+  hit.addEventListener("mousemove",e=>{const b=svg.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*W;let bi=0,bd=1e9;xs.forEach((_,i)=>{const d=Math.abs(x(i)-px);if(d<bd){bd=d;bi=i;}});
+    cx.setAttribute("x1",x(bi));cx.setAttribute("x2",x(bi));cx.setAttribute("visibility","visible");
+    showTip(e,`<b>${opt.xl(bi)}</b><br>`+series.map(sr=>`${sr.name}: ${opt.vf(sr.v[bi],sr,bi)}`).join("<br>"));});
+  hit.addEventListener("mouseleave",()=>{cx.setAttribute("visibility","hidden");hideTip();});
+}
+function charts(){
+  barChart();
+  const mk=D.market, days=mk.days, xs=days.map(d=>Date.parse(d)/864e5);
+  const fam=[["H100","var(--s1)"],["H200","var(--s2)"],["B200","var(--s3)"]].filter(f=>mk.series[f[0]].same_listing_mean);
+  const mon=[]; days.forEach((d,i)=>{if(+d.slice(8)<=7)mon.push([i,new Date(d+"T00:00:00Z").toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"})]);});
+  lineChart("c2","c2leg",fam.map(([k,c],i)=>{const v=mk.series[k].same_listing_mean;return {name:`${k} (${mk.series[k].same_listings} listings)`,c,v,end:k+" +"+((v[v.length-1]-1)*100).toFixed(0)+"%",dy:(k==="H200"?8:k==="B200"?-4:0)};}),xs,
+    {ymin:0.95,ymax:1.35,yt:[1,1.1,1.2,1.3],base:1,yf:t=>t.toFixed(2),xt:mon,label:"Same-listing price index",xl:i=>"Week of "+dfmt(days[i]),vf:v=>(v>=1?"+":"")+((v-1)*100).toFixed(1)+"%"});
+  const ds=Object.keys(M.NVIDIA).map(Number).sort((a,b)=>a-b);
+  lineChart("c3","c3leg",[["NVIDIA","var(--s1)"],["AMD","var(--s2)"]].map(([k,c])=>({name:k,c,k,v:ds.map(d=>M[k][d].median),end:k+" ×"+M[k]["90"].median.toFixed(2)})),ds,
+    {ymin:0.9,ymax:2.3,yt:[1,1.5,2],base:1,yf:t=>"×"+t.toFixed(1),xt:ds.map((d,i)=>[i,d===0?"day 0":"+"+d]),label:"Throughput gain after first result",xl:i=>ds[i]+" days on",vf:(v,sr,i)=>"×"+v.toFixed(2)+" (middle half ×"+M[sr.k][ds[i]].p25.toFixed(2)+" to ×"+M[sr.k][ds[i]].p75.toFixed(2)+", "+M[sr.k][ds[i]].n+" pairs)"});
+}
+
+/* ---------- text built from the numbers ---------- */
+const P=B.above_oracle_pct;
+$("f1a").textContent=`Three policies made the same weekly decision for ${B.runs} model and speed combinations. Taking the cheapest listing each week cost ${P.chase.toFixed(1)}% more than perfect foresight. Adding the cost of moving brought that to ${P.persist.toFixed(1)}%. The forecast-driven allocator reached ${P.forward.toFixed(1)}%, ahead in every one of five seeds and by about a quarter of a percent of spend. Run by run it won ${B.forward_wins} and lost ${B.forward_losses}.`;
+$("f1b").textContent=`So when a placement can be undone next week, prediction buys little. Each policy pays ${D.params.move_days} days of a workload's spend to move it, holds at most half of a workload at one provider, and pays the family median plus ${D.params.penalty*100}% when a listing disappears. Perfect foresight here is a rolling 28-day look ahead.`;
+const mk=D.market, sp=S.price, tp=S.throughput;
+$("f2a").textContent=`Across H100, H200, B200, B300 and MI300X the catalog recorded ${mk.changes} price changes from 15 April to ${dfmt(D.as_of)}, ${mk.increases} of them increases. Most listings never moved; a few repriced in steps. The forecaster's call on which listing would move within 28 days scored ${sp.brier.toFixed(3)}, no better than quoting the ${pct(sp.base_rate)} base rate to everyone (${sp.brier_base_rate.toFixed(3)}; lower is better).`;
+$("f2b").textContent=`Scored on ${sp.n} listing forecasts. On the size of the move it did worse than assuming no change (mean error ${(sp.mae_forecast*100).toFixed(1)}% against ${(sp.mae_no_change*100).toFixed(1)}%). Catalog history alone does not predict list prices.`;
+$("f3a").textContent=`After a model first appears on an accelerator, the best demonstrated throughput keeps climbing as serving stacks catch up: ×${M.NVIDIA["90"].median.toFixed(2)} on NVIDIA and ×${M.AMD["90"].median.toFixed(2)} on AMD by day 90. At a fixed hourly price that is ${pct(1-1/M.NVIDIA["90"].median)} and ${pct(1-1/M.AMD["90"].median)} off the cost of a token, well beyond the 7% to 29% that list prices rose over the same months.`;
+$("f3b").textContent=`The forecaster's chance of a 5% gain within 28 days scored ${tp.brier.toFixed(3)} on ${int(tp.n)} forecasts, against ${tp.brier_base_rate.toFixed(3)} for the base rate and ${tp.brier_no_change.toFixed(3)} for assuming no change. It runs cautious: gains came more often than it said.`;
+$("calib").innerHTML=`<thead><tr><th class="l">Forecast chance of a 5% gain</th><th>Forecasts</th><th>Average forecast</th><th>Gain happened</th></tr></thead><tbody>`+tp.bins.filter(b=>b.n>=30).map(b=>`<tr><td>${b.predicted}</td><td>${int(b.n)}</td><td>${pct(b.mean_predicted)}</td><td>${pct(b.happened)}</td></tr>`).join("")+"</tbody>";
+$("testsub").textContent=`Every decision below was made with only the data that existed on its day. The replay ran on the ledger as it stood on ${dfmt(D.frozen)}.`;
+$("c2sub").textContent=`Mean over listings present from April to ${dfmt(D.as_of)}`;
+/* ---------- the three unseen weeks ---------- */
+(function(){const X=D.blind, t=X.throughput.api, tl=X.throughput.panel, p=X.price, pl=X.placements, f=pl.forward;
+  $("blindsub").textContent=`Forecasts for the ${X.days} days after ${dfmt(X.locked)} were written down and committed before any later data was fetched, then scored on ${dfmt(X.through)}.`;
+  $("b1").textContent=`${t.happened} of ${t.n} forecasts saw best demonstrated throughput rise 5% or more (${pct(t.share_happened)}). The forecast said ${pct(t.mean_predicted)} on average. It scored ${t.brier.toFixed(3)}, against ${t.brier_base_rate.toFixed(3)} for quoting the ${pct(t.historical_base_rate)} historical rate to everyone and ${t.brier_no_change.toFixed(3)} for assuming no change (lower is better).`;
+  $("bcal").innerHTML=`<thead><tr><th class="l">Forecast chance of a 5% gain</th><th>Forecasts</th><th>Average forecast</th><th>Gain happened</th></tr></thead><tbody>`+t.bins.map(b=>`<tr><td>${b.predicted==="30-100%"?"30% and over":b.predicted}</td><td>${int(b.n)}</td><td>${pct(b.mean_predicted)}</td><td>${pct(b.happened)}</td></tr>`).join("")+"</tbody>";
+  const q=X.throughput.models-X.throughput.models_gained;
+  $("b1n").textContent=`Gains came in ${X.throughput.models_gained} of ${X.throughput.models} models, all of them with new results. The other ${q} (${X.throughput.quiet_cells} forecasts) were given ${pct(X.throughput.quiet_lo)} to ${pct(X.throughput.quiet_hi)} and none gained. Where a gain came its median size was ×${X.throughput.median_gain.toFixed(2)}, and ${t.under_p90[0]} of ${t.under_p90[1]} outcomes stayed under the forecast's 9-in-10 upper bound. Outcomes are read from the public benchmark API at both ends. Against the ledger's own ${dfmt(X.locked)} levels, ${tl.happened} of ${tl.n} gained and the score is ${tl.brier.toFixed(3)} against ${tl.brier_base_rate.toFixed(3)}. Forecasts for one model share a cause, so the counts overstate independent evidence.`;
+  $("b2").textContent=`${p.happened} of ${p.n} listings ended the three weeks at a different price or gone. The forecast put ${p.flagged} listings at 25% or more, and all ${p.flagged_moved} were among them. None of the other ${p.n-p.flagged} moved. It scored ${p.brier.toFixed(3)}, against ${p.brier_base_rate.toFixed(3)} for the ${pct(p.historical_base_rate)} historical rate.`;
+  $("bmov").innerHTML=`<thead><tr><th class="l">Listing</th><th>${dfmt(X.locked).replace(/ \d{4}$/,"")}</th><th>${dfmt(X.through).replace(/ \d{4}$/,"")}</th><th>Forecast chance<br>of a move</th></tr></thead><tbody>`+p.movers.map(m=>`<tr><td>${AN(m.accel)} · ${esc(PROV[m.provider]||m.provider)}</td><td>${usd(m.from,2)}</td><td>${m.to?usd(m.to,2):'<span class="muted">not listed</span>'}</td><td>${pct(m.p)}</td></tr>`).join("")+"</tbody>";
+  $("b2n").textContent=`Three of the four are one provider, so this is two events and too few to claim skill. Shadeform's cuts of 21% and 14% fell below the forecast range, which ran from no change to about 15% up. Shadeform and Verda now reprice almost daily; no other provider changed a list price on these accelerators.`;
+  $("b3").textContent=`Placements: the forecast changed ${pl.placements_differ} of ${pl.n} placements away from the cheapest listings, and held for the three weeks that one cost ${pc1(pl.forward_vs_quote_mean_where_differ-1)} more. Across all ${pl.n}, realised cost averaged ${pc1(1-f.realised_vs_today)} below the ${dfmt(X.locked)} cost, where the forecast expected ${pc1(1-pl.mean_forecast_vs_today)} below. ${f.inside_80} landed inside the 8-in-10 range and ${f.below} came in cheaper. Workload by workload, the expected cost missed by ${pc1(f.mean_abs_err_forecast)} on average, against ${pc1(f.mean_abs_err_no_change)} for assuming no change.`;
+})();
+$("chk2").textContent=`The replay ran on the ledger frozen on ${dfmt(D.frozen)} and has not been rerun. The book is brought forward to ${dfmt(D.as_of)} from the same provider catalog and the public benchmark API.`;
+$("chk3").textContent=`Results after ${dfmt(D.frozen)} have not had the ledger's cross-check against run artifacts. ${D.refresh.withdrawn} earlier results the publisher has since withdrawn are held out.`;
+$("chk4").textContent=`Each placement in the book is solved on ${D.params.draws} independent draws of 600 scenarios and leaves today's cheapest listings only when ${D.params.agree} of them agree. The replay scored one draw a week, a looser rule.`;
+$("chk").textContent=`The solver and the forecaster run on ${D.tests.total} cases with answers known in advance, including a planted market where the cheapest quote today is the dearer choice over a month. All ${D.tests.passed} pass. The replay on real data walks forward week by week: scenarios are drawn only from history that had fully played out by the decision day.`;
+$("tests").innerHTML=D.tests.lines.map(l=>`<li>${esc(l.replace(/^PASS /,""))}</li>`).join("");
+$("foot").textContent=`Sources: InferenceX benchmark history (SemiAnalysis, public), the SkyPilot provider catalog and OpenComputePrices, as held in the Open Compute Ledger: 2,255,493 list prices from 65 providers and 106,643 benchmark observations, of which 83,488 pass screening. Frozen ${dfmt(D.frozen)}, then brought forward to ${dfmt(D.as_of)} with ${int(D.refresh.price_rows)} daily price rows and ${int(D.refresh.bench_added)} new benchmark results.`;
+draw(); charts();
+</script>
+</body>
+</html>
