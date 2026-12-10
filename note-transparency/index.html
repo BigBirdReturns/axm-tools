@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore mortgage-note transparency from loan records to fund cash and investor statements. Test a returned payment, preserve the original statement, and replay the synthetic record offline.">
+  <meta name="theme-color" content="#122f35">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://bigbirdreturns.github.io/axm-tools/note-transparency/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AXM">
+  <meta property="og:title" content="Note Transparency | AXM">
+  <meta property="og:description" content="Follow a loan into the fund result and investor statement. A working example with inspectable evidence, retained corrections and offline replay.">
+  <meta property="og:url" content="https://bigbirdreturns.github.io/axm-tools/note-transparency/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Note Transparency | AXM">
+  <meta name="twitter:description" content="Inspect the loan records, test a returned payment, and follow the revised investor statement. All financial records are synthetic.">
+  <title>Note Transparency | AXM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="https://bigbirdreturns.github.io/axm-tools/" aria-label="AXM home"><span class="brand-mark" aria-hidden="true">AXM</span><span>NOTE<br>TRANSPARENCY</span></a>
+      <div class="sidebar-label">Loan to investor</div>
+      <nav id="navigation" aria-label="Workspace">
+        <button type="button" data-view="overview" class="nav-item active">Fund close</button>
+        <button type="button" data-view="loans" class="nav-item">Loan records <span>3</span></button>
+        <button type="button" data-view="statements" class="nav-item">Investor statements</button>
+        <button type="button" data-view="evidence" class="nav-item">Evidence &amp; review</button>
+        <button type="button" data-view="how-it-works" class="nav-item">How it works</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="model-tag">Synthetic working model</span><p>Explore three illustrative loans through one monthly close.</p><p class="sidebar-meta">Prepared 10 December 2026<br>USD · November reporting period</p><a class="home-link" href="https://bigbirdreturns.github.io/axm-tools/">AXM home</a></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="workspace-name">Mortgage-note transparency <span>·</span> Interactive example</div>
+        <div class="toolbar">
+          <label class="view-label">View preview <select id="role-select" aria-label="View preview"><option value="manager">Manager</option><option value="investor">Investor</option></select></label>
+          <button class="button small" id="export-button" type="button">Export record</button>
+          <button class="button small ghost" id="import-button" type="button">Open record</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"><div id="app"><div class="loading">Preparing the November record…</div></div></main>
+      <footer class="footer"><span>Illustrative records and policy. No real borrower information.</span><span>View previews demonstrate the workflow; production permissions require server enforcement.</span></footer>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div><button class="button" id="close-dialog" type="button">Close record</button></dialog>
+  <script src="model.js"></script>
+  <script src="guide.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

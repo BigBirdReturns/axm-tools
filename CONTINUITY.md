@@ -397,3 +397,10 @@ this repository, so a refresh replaces `index.html` and `data.js` together
 by hand, as `compute-allocation/README.md` describes. The page loads fonts
 from Google Fonts and nothing else. It has no workflow of its own; the
 existing full-site Pages publishers deploy it. Every file is steward-owned.
+
+
+## Mortgage-note transparency page, 10 December 2026
+
+`note-transparency/` is a self-contained interactive demonstration of loan activity, fund reconciliation and investor statements. Its fixed three-loan synthetic example separates borrower receipts, acquisition cost, remittances, realized profit, distributions and investor capital. A returned-payment scenario preserves the original published statement; an independent bank discrepancy blocks a revised publication. The downloadable offline viewer embeds the same synthetic source records and calculation code. Scenario import accepts this example's schema, not arbitrary loan files. Role previews demonstrate the information layout; production authorization and source custody remain separate work.
+
+The page is prepared for individual sharing, marked `noindex`, and kept outside the root tool catalog, following the existing shared-page pattern. All shipped files are steward-owned. Private correspondence, personal research and local deployment receipts remain outside the public tree. The existing full-site Pages publisher owns deployment; this directory introduces no backend, scheduled workflow, external library or paid service. Its README records the local model checks and offline regeneration procedure.

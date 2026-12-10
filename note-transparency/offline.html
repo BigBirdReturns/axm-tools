@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore mortgage-note transparency from loan records to fund cash and investor statements. Test a returned payment, preserve the original statement, and replay the synthetic record offline.">
+  <meta name="theme-color" content="#122f35">
+  <meta name="robots" content="noindex,follow">
+  <link rel="canonical" href="https://bigbirdreturns.github.io/axm-tools/note-transparency/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AXM">
+  <meta property="og:title" content="Note Transparency | AXM">
+  <meta property="og:description" content="Follow a loan into the fund result and investor statement. A working example with inspectable evidence, retained corrections and offline replay.">
+  <meta property="og:url" content="https://bigbirdreturns.github.io/axm-tools/note-transparency/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Note Transparency | AXM">
+  <meta name="twitter:description" content="Inspect the loan records, test a returned payment, and follow the revised investor statement. All financial records are synthetic.">
+  <title>Note Transparency | AXM</title>
+  <style>:root{font-family:Inter,Arial,Helvetica,sans-serif;color:#162f35;background:#f3f6f7;font-size:16px;--ink:#162f35;--muted:#53696f;--line:#dce5e7;--green:#135e48;--mint:#dff2e8;--amber:#8c4e12;--red:#a43132;--nav:#122f35;--blue:#2b5d82}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.48}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #548fb7;outline-offset:3px}a{color:var(--green);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:2.35rem;line-height:1.14;font-weight:600;letter-spacing:-.05em}h2{font-size:1.2rem;font-weight:600;letter-spacing:-.02em}h3{font-size:1rem;font-weight:600}p{line-height:1.55}small,.small-text{font-size:.875rem}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:.875rem;font-weight:500;color:var(--muted);padding:15px 16px;border-bottom:1px solid var(--line);white-space:nowrap}td{padding:18px 16px;border-bottom:1px solid #e9eff1;font-size:.95rem;vertical-align:top;line-height:1.45}tr:last-child td{border-bottom:0}th:first-child,td:first-child{padding-left:24px}th:last-child,td:last-child{padding-right:24px}.numeric{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}.muted{color:var(--muted)}.eyebrow{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;font-weight:600;color:var(--green);margin-bottom:12px}.shell{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:#f1f7f6;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;padding:38px 20px 28px}.brand{display:flex;align-items:center;gap:13px;color:#f1f7f6;text-decoration:none;font-size:.82rem;line-height:1.25;letter-spacing:.13em;font-weight:600;padding:0 12px}.brand-mark{font-family:Georgia,serif;font-size:3.1rem;font-weight:normal;line-height:.9;letter-spacing:-.06em;color:#b9f1d0}.sidebar-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.09em;color:#a7bfc4;margin:54px 12px 13px}nav{display:flex;flex-direction:column;gap:4px}.nav-item{text-align:left;background:transparent;border:0;border-radius:7px;color:#d5e4e7;padding:13px 12px;font-size:.9rem;line-height:1.35;display:flex;align-items:center;justify-content:space-between}.nav-item:hover{background:#1f4148}.nav-item.active{background:#e2f3e9;color:#144632;font-weight:600}.nav-item span{font-size:.75rem;opacity:.65}.sidebar-bottom{margin-top:auto;padding:38px 12px 0}.model-tag{display:inline-block;border:1px solid #57777a;border-radius:5px;font-size:.72rem;letter-spacing:.01em;padding:6px 7px;color:#deede7}.sidebar-bottom p{font-size:.88rem;margin-top:18px;line-height:1.6;color:#c1d4d6}.sidebar-bottom .sidebar-meta{font-size:.75rem;color:#9eb5b9;margin-top:28px}.workspace{min-width:0}.topbar{min-height:82px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 40px}.workspace-name{font-size:.875rem;color:var(--muted)}.workspace-name span{margin:0 7px}.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.view-label{font-size:.8rem;display:flex;align-items:center;gap:8px;color:var(--muted)}select{appearance:none;border:1px solid #cad8db;border-radius:5px;color:var(--ink);padding:9px 30px 9px 12px;background:#fff linear-gradient(45deg,transparent 50%,#53696f 50%) calc(100% - 13px) 50%/5px 5px no-repeat;font-size:.875rem}.button{border:1px solid #bdced0;background:#fff;color:var(--ink);font-size:.875rem;border-radius:5px;padding:11px 16px;line-height:1.3;font-weight:500}.button:hover{background:#f0f6f5}.button.primary{background:var(--green);border-color:var(--green);color:white}.button.primary:hover{background:#104c3b}.button.small{padding:9px 12px}.button.ghost{background:transparent;border-color:transparent}.button.danger{color:var(--red);border-color:#dec4c4}.button-link{background:none;border:0;padding:0;color:var(--green);text-decoration:underline;text-underline-offset:4px;text-align:left;font-weight:600;font-size:inherit}.button-link:hover{color:#0b3f30}main{max-width:1600px;margin:auto;padding:42px 40px 36px}.page-head{display:flex;gap:24px;justify-content:space-between;align-items:flex-start;margin-bottom:28px}.page-head p{margin-top:12px;color:var(--muted);max-width:760px;font-size:.97rem}.head-side{text-align:right;flex-shrink:0;padding-top:8px}.head-side p{font-size:.85rem}.badge{display:inline-block;font-size:.77rem;font-weight:500;padding:6px 9px;border-radius:5px;background:#eaf1f3;color:#3d5962;white-space:nowrap}.badge.good{background:#e1f2e7;color:#176242}.badge.warn{background:#fff0d9;color:#85500e}.badge.bad{background:#fae9e9;color:#9a2d30}.badge.neutral{background:#edf0f5;color:#4a5c75}.metrics{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:9px;background:white;margin-bottom:25px;overflow:hidden}.metric{padding:24px 23px 22px;position:relative}.metric+.metric{border-left:1px solid var(--line)}.metric-label{font-size:.88rem;color:var(--muted)}.metric-value{font-variant-numeric:tabular-nums;letter-spacing:-.05em;font-size:2.05rem;font-weight:500;line-height:1.2;margin:11px 0 7px}.metric-note{font-size:.8rem;color:var(--muted);line-height:1.5}.metric.strong{background:#edf7f1}.grid-main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(295px,1fr);gap:24px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}.panel+.panel{margin-top:24px}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:23px 24px 19px}.panel-head p{font-size:.875rem;line-height:1.5;color:var(--muted);margin-top:7px}.panel-body{padding:0 24px 24px}.panel-body.top{padding-top:24px}.panel-foot{padding:16px 24px;background:#f7fafb;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted);line-height:1.55}.table-wrap{overflow-x:auto}.loan-id{font-weight:600;display:block;font-size:.94rem}.loan-caption{display:block;font-size:.78rem;color:var(--muted);margin-top:5px}.line-item{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:11px 0;font-size:.9rem;line-height:1.45}.line-item span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}.line-item.total{border-top:1px solid var(--line);padding-top:16px;margin-top:5px;font-weight:600}.line-item.subtle{font-size:.8rem;color:var(--muted);padding-top:2px}.line-item.indent{padding-left:13px;color:var(--muted);font-size:.85rem}.formula{border-top:1px solid var(--line);margin-top:16px;padding-top:16px;font-size:.85rem;line-height:1.65;color:var(--muted)}.status-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.status-row h3{line-height:1.45}.section-gap{margin-top:24px}.cash-route{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-bottom:26px;border:1px solid var(--line);background:#fff;border-radius:9px;overflow:hidden}.route-step{padding:24px 20px;position:relative}.route-step+.route-step{border-left:1px solid var(--line)}.route-label{font-size:.8rem;color:var(--muted);margin-bottom:11px}.route-value{font-size:1.55rem;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.route-step p{font-size:.8rem;color:var(--muted);margin-top:10px;line-height:1.6}.route-step.highlight{background:#edf7f1}.callout{padding:18px 22px;border:1px solid #c4d8cc;border-left:4px solid var(--green);background:#edf7f1;border-radius:5px;font-size:.92rem;line-height:1.6;margin:0 0 25px}.callout.warn{border-color:#e7ceaa;border-left-color:#a3651b;background:#fff7ec}.callout.bad{border-color:#e6c1c1;border-left-color:var(--red);background:#fff3f3}.callout strong{font-weight:600}.callout p+p{margin-top:8px}.split-bar{display:flex;height:13px;overflow:hidden;border-radius:4px;background:#e7eef0;margin:18px 0}.split-bar .income{background:#2a7659}.split-bar .capital{background:#d3a566}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.8rem;color:var(--muted)}.legend span{display:flex;align-items:center;gap:7px}.legend i{display:block;width:10px;height:10px;border-radius:2px;background:#2a7659}.legend i.capital{background:#d3a566}.divider{height:1px;background:var(--line);margin:22px 0}.two-col{display:grid;grid-template-columns:1fr 1fr;gap:24px}.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.loan-select{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}.loan-tab{border:1px solid var(--line);background:#fff;border-radius:6px;padding:13px 18px;text-align:left;font-size:.9rem;min-width:175px;color:var(--ink)}.loan-tab.selected{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}.loan-tab small{display:block;font-size:.78rem;color:var(--muted);margin-top:5px}.loan-summary{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:22px}.detail-value{font-size:2rem;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin-top:8px}.detail-label{font-size:.85rem;color:var(--muted)}.detail-meta{font-size:.8rem;color:var(--muted);margin-top:8px;line-height:1.6}.timeline{list-style:none;padding:0;margin:0}.timeline li{position:relative;padding:0 0 24px 22px;border-left:1px solid #cddcde;margin-left:6px}.timeline li:before{content:"";position:absolute;left:-5px;top:5px;width:9px;height:9px;border-radius:50%;background:#558470;border:2px solid white}.timeline li:last-child{padding-bottom:0;border-left-color:transparent}.timeline .date{font-size:.78rem;color:var(--muted);margin-bottom:6px}.timeline p{font-size:.88rem;line-height:1.6}.timeline .ref{display:block;margin-top:7px;font-size:.78rem;color:var(--green)}.definition-list{display:grid;grid-template-columns:minmax(130px,1fr) 1.5fr;gap:15px 24px;margin:0;font-size:.9rem;line-height:1.5}.definition-list dt{color:var(--muted)}.definition-list dd{margin:0}.statement-control{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:24px}.statement-control label{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:10px}.statement{background:white;border:1px solid var(--line);border-radius:9px;padding:32px}.statement-header{display:flex;align-items:start;justify-content:space-between;gap:20px;padding-bottom:26px;border-bottom:1px solid var(--line);margin-bottom:28px}.statement-title{font-size:1.6rem;letter-spacing:-.03em;margin-top:8px}.statement-total{font-size:3rem;letter-spacing:-.06em;font-variant-numeric:tabular-nums;margin:9px 0 12px}.statement .two-col{gap:48px}.evidence-pill{font-size:.75rem;background:#f0f5f6;border-radius:3px;padding:4px 6px;color:#3b5d67;font-family:monospace;white-space:nowrap}.code-box{background:#f2f6f7;padding:16px;border-radius:5px;color:#365660;font-family:monospace;font-size:.84rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.scenario-actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.checks{list-style:none;padding:0;margin:0}.checks li{display:flex;gap:10px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line);font-size:.89rem;line-height:1.5}.checks li:last-child{border:0}.check-sign{color:var(--green);font-weight:600;min-width:16px}.check-sign.bad{color:var(--red)}.document-row{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);font-size:.875rem}.document-row:last-child{border:0}.document-row p{font-size:.8rem;color:var(--muted);margin-top:5px}.document-row .button{flex-shrink:0}.research-intro{font-size:1.08rem;line-height:1.7;max-width:960px;margin-bottom:30px;color:#28474e}.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}.research-card{padding:25px;border:1px solid var(--line);border-radius:7px;background:white}.research-card .year{font-size:.83rem;color:var(--green);margin-bottom:12px}.research-card h3{font-size:1.05rem;margin-bottom:12px}.research-card p{font-size:.9rem;line-height:1.7}.research-card .source{font-size:.8rem;margin-top:16px}.research-section{margin-top:34px}.research-section>h2{margin-bottom:18px}.research-section p.intro{font-size:.92rem;line-height:1.7;margin-bottom:20px;color:var(--muted)}.source-list{padding-left:22px;margin:0}.source-list li{margin:0 0 14px;font-size:.85rem;line-height:1.6}.source-list span{display:block;color:var(--muted);font-size:.8rem}.footer{max-width:1600px;margin:auto;border-top:1px solid var(--line);padding:22px 40px 32px;display:flex;gap:20px;justify-content:space-between;color:#5c7279;font-size:.75rem;line-height:1.6}.footer span{max-width:520px}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#143a34;color:#fff;padding:15px 22px;border-radius:7px;max-width:min(620px,90vw);box-shadow:0 5px 20px #0003;font-size:.9rem;line-height:1.5;z-index:20}.skip{position:fixed;top:-60px;left:10px;background:#fff;padding:10px;z-index:30}.skip:focus{top:10px}.loading{padding:50px;font-size:1.1rem}dialog{border:1px solid var(--line);border-radius:10px;width:min(760px,calc(100vw - 30px));max-height:85vh;padding:28px;box-shadow:0 20px 100px #0003;color:var(--ink)}dialog::backdrop{background:#0b283a66}dialog h2{margin-bottom:16px}dialog p{margin-bottom:15px;font-size:.9rem}dialog pre{background:#f0f5f6;padding:16px;font-size:.8rem;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto}dialog>.button{margin-top:18px}.empty{padding:30px;color:var(--muted)}@media(min-width:1500px){.metric-value{font-size:2.5rem}main{padding:48px}.topbar{padding-left:48px;padding-right:48px}.route-value{font-size:1.8rem}}@media(max-width:1250px){.shell{grid-template-columns:205px minmax(0,1fr)}main{padding:32px 26px}.topbar{padding:20px 26px;align-items:flex-start;flex-direction:column;gap:12px}.grid-main{grid-template-columns:1fr}.grid-main>.stack{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid-main>.stack>.panel{margin:0}.metric{padding:20px 17px}.metric-value{font-size:1.9rem}.footer{padding-left:26px;padding-right:26px}.three-col{grid-template-columns:1fr 1fr}}@media(max-width:850px){.shell{display:block}.sidebar{position:static;height:auto;padding:20px 20px 14px}.brand{padding:0;font-size:.7rem}.brand-mark{font-size:2.5rem}.sidebar-label,.sidebar-bottom{display:none}nav{flex-direction:row;overflow-x:auto;margin-top:20px;gap:6px}.nav-item{white-space:nowrap;padding:10px 12px;font-size:.85rem}.nav-item span{display:none}.topbar{padding:18px 22px}.toolbar{gap:6px}.workspace-name{font-size:.8rem}main{padding:28px 22px}.page-head{flex-direction:column;gap:16px}.head-side{text-align:left;padding:0}.head-side p{display:inline;margin-left:12px}.metrics{grid-template-columns:1fr 1fr}.metric:nth-child(3){border-left:0;border-top:1px solid var(--line)}.metric:nth-child(4){border-top:1px solid var(--line)}.cash-route{grid-template-columns:1fr 1fr}.route-step:nth-child(3){border-left:0;border-top:1px solid var(--line)}.route-step:nth-child(4){border-top:1px solid var(--line)}.two-col,.research-grid{grid-template-columns:1fr}.statement .two-col{gap:28px}.grid-main>.stack{grid-template-columns:1fr}.footer{flex-direction:column;gap:8px;padding:22px}.statement{padding:24px}.statement-header{flex-direction:column;gap:12px}.three-col{grid-template-columns:1fr 1fr}.loan-summary{flex-wrap:wrap}h1{font-size:2rem}.research-intro{font-size:1rem}.callout{font-size:.88rem}}@media(max-width:450px){main{padding:25px 16px}.topbar{padding:16px}.metric-value{font-size:1.8rem}.metric{padding:20px 16px}.metric-label{font-size:.8rem}.metric-note{font-size:.77rem}.three-col{grid-template-columns:1fr}.panel-head,.panel-body{padding-left:18px;padding-right:18px}.statement{padding:20px}.statement-total{font-size:2.5rem}.statement-control{gap:14px}.statement-control label{display:block}.statement-control select{display:block;margin-top:7px}.toolbar{width:100%}.view-label{width:100%;margin-bottom:5px}.definition-list{grid-template-columns:1fr 1fr;gap:14px}.route-step{padding:20px 16px}.route-value{font-size:1.45rem}.document-row{flex-direction:column}.loan-tab{min-width:auto;flex:1;padding:12px}.loan-tab small{font-size:.72rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}@media print{.sidebar,.topbar,.footer,.scenario-actions,.button,.loan-select,.statement-control,.toast{display:none!important}.shell{display:block}body,main{background:white;color:black}main{padding:0}.panel,.statement{break-inside:avoid;box-shadow:none}.metrics{break-inside:avoid}.page-head{margin-bottom:20px}.grid-main{display:block}.panel{margin-bottom:20px}a{color:inherit}#main{max-width:none}}
+
+/* Public guide and AXM entry points. */
+.brand-mark{font-family:Inter,Arial,Helvetica,sans-serif;font-size:1.45rem;font-weight:600;letter-spacing:.035em;line-height:1}.brand{gap:12px;font-size:.69rem;letter-spacing:.085em}.home-link{display:inline-block;margin-top:18px;color:#b9f1d0;font-size:.8rem;text-underline-offset:4px}.try-path{display:flex;align-items:center;justify-content:space-between;gap:24px;border:1px solid #cbded4;border-radius:9px;background:#eaf5ee;padding:22px 24px;margin-bottom:25px}.try-path h2{font-size:1rem}.try-path p{font-size:.85rem;color:var(--muted);margin-top:7px;max-width:550px}.try-actions{display:flex;gap:8px;flex-wrap:wrap;flex-shrink:0}.try-actions .button{padding:10px 12px;font-size:.8rem}.assumption-list{padding-left:20px;margin:0;font-size:.9rem;line-height:1.7}.assumption-list li+li{margin-top:10px}.guide-details{margin-top:26px;border-top:1px solid var(--line);padding-top:22px}.guide-details summary{cursor:pointer;font-size:1.1rem;font-weight:600;line-height:1.5;color:var(--ink)}.guide-details summary:focus-visible{outline:3px solid #548fb7;outline-offset:4px}.guide-details[open] summary{margin-bottom:18px}.guide-details>.intro{font-size:.9rem;line-height:1.65;color:var(--muted);margin-bottom:18px}@media(max-width:1250px){.try-path{align-items:flex-start;flex-direction:column;gap:16px}.try-actions{flex-shrink:1}}@media(max-width:850px){.brand-mark{font-size:1.4rem}.brand{font-size:.69rem}.try-path{padding:20px}.try-actions{width:100%}.try-actions .button{flex:1;min-width:145px}}@media print{.try-path,.guide-details:not([open]){display:none!important}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="https://bigbirdreturns.github.io/axm-tools/" aria-label="AXM home"><span class="brand-mark" aria-hidden="true">AXM</span><span>NOTE<br>TRANSPARENCY</span></a>
+      <div class="sidebar-label">Loan to investor</div>
+      <nav id="navigation" aria-label="Workspace">
+        <button type="button" data-view="overview" class="nav-item active">Fund close</button>
+        <button type="button" data-view="loans" class="nav-item">Loan records <span>3</span></button>
+        <button type="button" data-view="statements" class="nav-item">Investor statements</button>
+        <button type="button" data-view="evidence" class="nav-item">Evidence &amp; review</button>
+        <button type="button" data-view="how-it-works" class="nav-item">How it works</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="model-tag">Synthetic working model</span><p>Explore three illustrative loans through one monthly close.</p><p class="sidebar-meta">Prepared 10 December 2026<br>USD · November reporting period</p><a class="home-link" href="https://bigbirdreturns.github.io/axm-tools/">AXM home</a></div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="workspace-name">Mortgage-note transparency <span>·</span> Interactive example</div>
+        <div class="toolbar">
+          <label class="view-label">View preview <select id="role-select" aria-label="View preview"><option value="manager">Manager</option><option value="investor">Investor</option></select></label>
+          <button class="button small" id="export-button" type="button">Export record</button>
+          <button class="button small ghost" id="import-button" type="button">Open record</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+      </header>
+      <main id="main" tabindex="-1"><div id="app"><div class="loading">Preparing the November record…</div></div></main>
+      <footer class="footer"><span>Illustrative records and policy. No real borrower information.</span><span>View previews demonstrate the workflow; production permissions require server enforcement.</span></footer>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title"><div id="dialog-body"></div><button class="button" id="close-dialog" type="button">Close record</button></dialog>
+  <script>globalThis.NoteOffline=true;
+(function (root, factory) {
+  'use strict';
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.NoteModel = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  // A deliberately bounded synthetic model, not a generic servicing/accounting engine.
+  // Money uses integer US cents. Historical statements replay the events known then.
+  const FIXTURE = 'note-evidence-three-loan-v1';
+  const PERIOD = { id: '2026-11', start: '2026-11-01', end: '2026-11-30' };
+  const RETURN_ID = 'event-return-a';
+  const MAX_BYTES = 150000;
+  const MAX_SNAPSHOTS = 30;
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const own = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
+  const fail = message => { throw new Error(message); };
+
+  const POLICIES = {
+    accountingBasis: 'Synthetic cash/at-cost illustration; not GAAP, tax reporting or a fair-value NAV.',
+    loanCost: 'Purchase cost includes acquisition costs. No discount accretion or interim valuation changes.',
+    gain: 'Loan C fully pays off; realized discount gain equals its principal receipt less its purchase cost.',
+    distribution: 'Illustrative profit-first distribution, then return of capital; actual documents must replace this policy.',
+    allocation: 'Two synthetic equity investors share every amount 60% / 40%; no preference, hurdle, catch-up or side letter.',
+    suspense: 'Loan B partial payment stays with the servicer as borrower suspense; excluded from fund cash and earnings.',
+    reserve: 'Designated cash reserve remains in the bank; the designation is not an expense.',
+    corrections: 'Append attributable corrections; retain each locally issued statement and its event set.',
+    authorization: 'View simulation only. This static demo provides no authentication, authorization, custody or money movement.',
+    importScope: 'Imports replay this fixed synthetic fixture and its allowlisted correction. They do not accept real loan data.'
+  };
+  const LOANS = [
+    { id: 'DEMO-A', label: 'Current income note', status: 'Current', openingPrincipalCents: 10000000, purchaseCostCents: 8000000, annualCouponBps: 600, interestOnly: true, lien: 'First', geography: 'Synthetic asset A' },
+    { id: 'DEMO-B', label: 'Partial payment note', status: 'Partial / unapplied', openingPrincipalCents: 12000000, purchaseCostCents: 9000000, annualCouponBps: null, interestOnly: false, lien: 'First', geography: 'Synthetic asset B' },
+    { id: 'DEMO-C', label: 'Resolved discount note', status: 'Paid off', openingPrincipalCents: 6000000, purchaseCostCents: 4500000, annualCouponBps: null, interestOnly: false, lien: 'First', geography: 'Synthetic asset C' }
+  ];
+  const INVESTORS = [
+    { id: 'DEMO-INV-A', label: 'Investor A', shareBps: 6000, openingCapitalCents: 14400000 },
+    { id: 'DEMO-INV-B', label: 'Investor B', shareBps: 4000, openingCapitalCents: 9600000 }
+  ];
+  const FUND = { openingCashCents: 2500000, openingCapitalCents: 24000000, openingLoanCostCents: 21500000, reserveCents: 2000000 };
+  const BASE_EVENTS = [
+    { id: 'event-a-interest', type: 'loan_payment', loanId: 'DEMO-A', label: 'A: interest receipt', effectiveAt: '2026-11-05', recordedAt: '2026-12-01T08:00:00Z', sourceId: 'source-servicer-nov', amountCents: 50000, principalCents: 0, interestCents: 50000, suspenseCents: 0, servicingFeeCents: 3000, remittedCents: 47000 },
+    { id: 'event-b-suspense', type: 'loan_payment', loanId: 'DEMO-B', label: 'B: partial receipt held in suspense', effectiveAt: '2026-11-12', recordedAt: '2026-12-01T08:00:00Z', sourceId: 'source-servicer-nov', amountCents: 60000, principalCents: 0, interestCents: 0, suspenseCents: 60000, servicingFeeCents: 0, remittedCents: 0 },
+    { id: 'event-c-payoff', type: 'loan_payment', loanId: 'DEMO-C', label: 'C: full payoff', effectiveAt: '2026-11-20', recordedAt: '2026-12-01T08:00:00Z', sourceId: 'source-servicer-nov', amountCents: 6050000, principalCents: 6000000, interestCents: 50000, suspenseCents: 0, servicingFeeCents: 10000, remittedCents: 6040000 },
+    { id: 'event-admin-cost', type: 'fund_expense', label: 'Fund administration expense', effectiveAt: '2026-11-25', recordedAt: '2026-12-01T09:00:00Z', sourceId: 'source-fund-costs', amountCents: 60000 },
+    { id: 'event-legal-cost', type: 'fund_expense', label: 'Workout legal expense', effectiveAt: '2026-11-25', recordedAt: '2026-12-01T09:00:00Z', sourceId: 'source-fund-costs', amountCents: 70000 },
+    { id: 'event-manager-cost', type: 'fund_expense', label: 'Manager expense', effectiveAt: '2026-11-25', recordedAt: '2026-12-01T09:00:00Z', sourceId: 'source-fund-costs', amountCents: 50000 },
+    { id: 'event-distribution', type: 'distribution', label: 'Investor distribution paid', effectiveAt: '2026-11-28', recordedAt: '2026-12-01T10:00:00Z', sourceId: 'source-bank-nov', amountCents: 1500000 }
+  ];
+  const RETURN_EVENT = {
+    id: RETURN_ID, type: 'returned_payment', loanId: 'DEMO-A', label: 'A: returned payment and servicing fee reversed',
+    effectiveAt: '2026-11-29', recordedAt: '2026-12-03T10:00:00Z', sourceId: 'source-return-dec3',
+    reversesEventId: 'event-a-interest', amountCents: -50000, principalCents: 0, interestCents: -50000,
+    suspenseCents: 0, servicingFeeCents: -3000, remittedCents: -47000,
+    reason: 'Synthetic notice received 3 December reverses November interest, the associated fee and net remittance. The already paid distribution remains unchanged.'
+  };
+  const BASE_SOURCE_IDS = ['source-servicer-nov', 'source-bank-nov', 'source-fund-costs', 'source-capital-register', 'source-policy-v1'];
+  const RETURN_SOURCE_IDS = ['source-return-dec3', 'source-bank-correction'];
+  const BASE_EVENT_IDS = BASE_EVENTS.map(e => e.id);
+
+  function baseSources() {
+    return [
+      { id: BASE_SOURCE_IDS[0], label: 'November servicing statement', type: 'Servicer report', asOf: '2026-11-30', receivedAt: '2026-12-01T08:00:00Z', synthetic: true, rows: BASE_EVENTS.filter(e => e.type === 'loan_payment').map(e => ({ id: e.id, label: e.label, loanId: e.loanId, amountCents: e.amountCents, principalCents: e.principalCents, interestCents: e.interestCents, suspenseCents: e.suspenseCents, servicingFeeCents: e.servicingFeeCents, remittedCents: e.remittedCents })) },
+      { id: BASE_SOURCE_IDS[1], label: 'November fund bank statement', type: 'Bank statement', asOf: '2026-11-30', receivedAt: '2026-12-01T10:00:00Z', synthetic: true, rows: [{ id: 'bank-open', label: 'Opening bank cash', amountCents: 2500000 }, { id: 'bank-a', label: 'A net remittance', amountCents: 47000 }, { id: 'bank-c', label: 'C net remittance', amountCents: 6040000 }, { id: 'bank-costs', label: 'Fund expenses paid', amountCents: -180000 }, { id: 'bank-distribution', label: 'Distribution paid', amountCents: -1500000 }, { id: 'bank-close', label: 'Closing bank cash', amountCents: 6907000 }] },
+      { id: BASE_SOURCE_IDS[2], label: 'Approved fund expense register', type: 'Fund ledger', asOf: '2026-11-30', receivedAt: '2026-12-01T09:00:00Z', synthetic: true, rows: BASE_EVENTS.filter(e => e.type === 'fund_expense').map(e => ({ id: e.id, label: e.label, amountCents: e.amountCents })) },
+      { id: BASE_SOURCE_IDS[3], label: 'Synthetic equity ownership register', type: 'Capital register', asOf: '2026-11-01', receivedAt: '2026-12-01T09:00:00Z', synthetic: true, rows: INVESTORS.map(i => ({ id: i.id, label: i.label, amountCents: i.openingCapitalCents, shareBps: i.shareBps })) },
+      { id: BASE_SOURCE_IDS[4], label: 'Illustrative distribution and accounting policy', type: 'Demo policy', asOf: '2026-11-01', receivedAt: '2026-12-01T09:00:00Z', synthetic: true, rows: [{ id: 'policy', label: 'Profit first, then returned capital; 60% / 40%; cash / at cost; reserve is a designation', amountCents: 0 }] }
+    ];
+  }
+  function returnSources() {
+    return [
+      { id: RETURN_SOURCE_IDS[0], label: 'A returned payment notice', type: 'Servicer correction', asOf: '2026-11-29', receivedAt: RETURN_EVENT.recordedAt, synthetic: true, rows: [{ id: RETURN_ID, label: RETURN_EVENT.label, loanId: 'DEMO-A', amountCents: -50000, interestCents: -50000, servicingFeeCents: -3000, remittedCents: -47000 }] },
+      { id: RETURN_SOURCE_IDS[1], label: 'Bank correction received 3 December', type: 'Bank correction', asOf: '2026-11-29', receivedAt: '2026-12-03T10:05:00Z', synthetic: true, rows: [{ id: 'bank-return-a', label: 'Net remittance reversed', amountCents: -47000 }, { id: 'bank-corrected-close', label: 'Corrected November bank cash', amountCents: 6860000 }] }
+    ];
+  }
+  function baseSnapshot() {
+    return { id: 'nov-2026-v1', version: 1, label: 'November · issued v1', publishedAt: '2026-12-01T17:00:00Z', asOf: PERIOD.end, eventIds: BASE_EVENT_IDS.slice(), sourceIds: BASE_SOURCE_IDS.slice() };
+  }
+  function createBase() {
+    return { schema_version: 1, synthetic: true, fixture_id: FIXTURE, period: clone(PERIOD), policies: clone(POLICIES), fund: clone(FUND), loans: clone(LOANS), investors: clone(INVESTORS), sources: baseSources(), events: clone(BASE_EVENTS), snapshots: [baseSnapshot()], selectedSnapshotId: 'nov-2026-v1', bankShortfallCents: 0 };
+  }
+  function assertState(state) {
+    if (!state || state.schema_version !== 1 || state.synthetic !== true || state.fixture_id !== FIXTURE) fail('Unsupported synthetic state.');
+    if (!Array.isArray(state.events) || !Array.isArray(state.snapshots)) fail('Invalid event or snapshot history.');
+    if (state.bankShortfallCents !== 0 && state.bankShortfallCents !== 25000) fail('Unsupported bank scenario.');
+  }
+  function currentHasReturn(state) { return state.events.some(e => e.id === RETURN_ID); }
+  function activeSnapshot(state) {
+    if (state.selectedSnapshotId === null) return null;
+    const snapshot = state.snapshots.find(s => s.id === state.selectedSnapshotId);
+    if (!snapshot) fail('Unknown statement version.');
+    return snapshot;
+  }
+  function split(total) {
+    const first = Math.round(total * 0.6);
+    return [first, total - first];
+  }
+  function sum(rows, field) { return rows.reduce((total, row) => total + (row[field] || 0), 0); }
+  function check(id, label, left, right) { return { id, label, ok: left === right, differenceCents: left - right }; }
+
+  function calculate(state) {
+    assertState(state);
+    const snapshot = activeSnapshot(state);
+    const selectedIds = snapshot ? snapshot.eventIds : state.events.map(e => e.id);
+    const events = state.events.filter(e => selectedIds.includes(e.id));
+    const returned = events.some(e => e.id === RETURN_ID);
+    const sourceIds = snapshot ? snapshot.sourceIds : state.sources.map(s => s.id);
+    const sources = state.sources.filter(s => sourceIds.includes(s.id));
+    const bankShortfallCents = snapshot ? 0 : state.bankShortfallCents;
+    const loans = LOANS.map(loan => {
+      const txns = events.filter(e => e.loanId === loan.id);
+      const principal = sum(txns, 'principalCents');
+      const closed = loan.id === 'DEMO-C' && principal === loan.openingPrincipalCents;
+      return {
+        ...clone(loan), status: loan.id === 'DEMO-A' && returned ? 'Payment returned' : loan.status,
+        borrowerReceivedCents: sum(txns, 'amountCents'), appliedPrincipalCents: principal,
+        appliedInterestCents: sum(txns, 'interestCents'), suspenseCents: sum(txns, 'suspenseCents'),
+        servicingFeesCents: sum(txns, 'servicingFeeCents'), fundRemittedCents: sum(txns, 'remittedCents'),
+        realizedGainCents: closed ? principal - loan.purchaseCostCents : 0,
+        closingPrincipalCents: loan.openingPrincipalCents - principal,
+        closingCostCents: closed ? 0 : loan.purchaseCostCents,
+        sourceIds: Array.from(new Set(txns.map(e => e.sourceId))), events: clone(txns)
+      };
+    });
+    const totals = {
+      openingCapitalCents: FUND.openingCapitalCents, openingLoanCostCents: FUND.openingLoanCostCents,
+      openingCashCents: FUND.openingCashCents, borrowerReceivedCents: sum(loans, 'borrowerReceivedCents'),
+      appliedPrincipalCents: sum(loans, 'appliedPrincipalCents'), appliedInterestCents: sum(loans, 'appliedInterestCents'),
+      suspenseCents: sum(loans, 'suspenseCents'), servicingFeesCents: sum(loans, 'servicingFeesCents'),
+      fundRemittedCents: sum(loans, 'fundRemittedCents'), realizedGainCents: sum(loans, 'realizedGainCents'),
+      fundExpensesCents: sum(events.filter(e => e.type === 'fund_expense'), 'amountCents'),
+      distributionCents: sum(events.filter(e => e.type === 'distribution'), 'amountCents'), reserveCents: FUND.reserveCents,
+      residualLoanCostCents: sum(loans, 'closingCostCents'), endingPrincipalCents: sum(loans, 'closingPrincipalCents')
+    };
+    totals.profitCents = totals.realizedGainCents + totals.appliedInterestCents - totals.servicingFeesCents - totals.fundExpensesCents;
+    totals.distributionProfitCents = Math.max(0, Math.min(totals.distributionCents, totals.profitCents));
+    totals.distributionCapitalCents = totals.distributionCents - totals.distributionProfitCents;
+    totals.expectedClosingCashCents = totals.openingCashCents + totals.fundRemittedCents - totals.fundExpensesCents - totals.distributionCents;
+    // Bank evidence is independent of the loan-ledger calculation being checked.
+    const bankSource = sources.find(s => s.id === 'source-bank-correction') || sources.find(s => s.id === 'source-bank-nov');
+    const bankRow = bankSource && bankSource.rows.find(row => row.id === 'bank-corrected-close' || row.id === 'bank-close');
+    if (!bankRow || !Number.isSafeInteger(bankRow.amountCents)) fail('Selected statement lacks a valid bank closing-balance record.');
+    totals.bankClosingCashCents = bankRow.amountCents - bankShortfallCents;
+    totals.unreservedCashCents = totals.bankClosingCashCents - totals.reserveCents;
+    totals.endingEquityCents = totals.openingCapitalCents + totals.profitCents - totals.distributionCents;
+    totals.bankBasedAssetsCents = totals.residualLoanCostCents + totals.bankClosingCashCents;
+    const allocations = {
+      profit: split(totals.profitCents), distribution: split(totals.distributionCents),
+      distributedProfit: split(totals.distributionProfitCents), distributedCapital: split(totals.distributionCapitalCents)
+    };
+    const byInvestor = INVESTORS.map((investor, i) => ({
+      ...clone(investor), profitCents: allocations.profit[i], distributionCents: allocations.distribution[i],
+      distributionProfitCents: allocations.distributedProfit[i], distributionCapitalCents: allocations.distributedCapital[i],
+      endingCapitalCents: investor.openingCapitalCents + allocations.profit[i] - allocations.distribution[i]
+    }));
+    const checks = [
+      check('borrower-application', 'Borrower receipts equal applied amounts plus suspense', totals.borrowerReceivedCents, totals.appliedPrincipalCents + totals.appliedInterestCents + totals.suspenseCents),
+      check('servicer-remittance', 'Applied cash equals remittances plus servicing fees', totals.appliedPrincipalCents + totals.appliedInterestCents, totals.fundRemittedCents + totals.servicingFeesCents),
+      check('bank-match', 'Calculated fund cash matches the bank evidence', totals.expectedClosingCashCents, totals.bankClosingCashCents),
+      check('equity-assets', 'Recorded ending equity matches remaining cost plus bank cash', totals.endingEquityCents, totals.bankBasedAssetsCents),
+      check('investor-capital', 'Investor ending capital sums to recorded fund equity', sum(byInvestor, 'endingCapitalCents'), totals.endingEquityCents),
+      check('investor-distribution', 'Investor distributions sum to the paid amount', sum(byInvestor, 'distributionCents'), totals.distributionCents),
+      check('distribution-source', 'Distribution components sum to total cash paid', totals.distributionProfitCents + totals.distributionCapitalCents, totals.distributionCents)
+    ];
+    const matched = checks.every(c => c.ok);
+    totals.reconciledEquityCents = matched ? totals.endingEquityCents : null;
+    if (bankShortfallCents) sources.push({ id: 'source-bank-variance', label: 'Synthetic bank shortfall scenario', type: 'Scenario input', asOf: PERIOD.end, receivedAt: '2026-12-10T20:00:00Z', synthetic: true, rows: [{ id: 'bank-variant', label: 'Bank reports $250 less; explanation unresolved', amountCents: totals.bankClosingCashCents }, { id: 'unexplained-gap', label: 'Unexplained difference; no asset or receivable invented', amountCents: -bankShortfallCents }] });
+    const knowledgeThrough = sources.map(s => s.receivedAt).concat(events.map(e => e.recordedAt)).sort((a, b) => Date.parse(a) - Date.parse(b)).pop();
+    return {
+      view: { id: snapshot ? snapshot.id : 'draft', label: snapshot ? snapshot.label : 'November · current draft', version: snapshot ? snapshot.version : null, isPublished: !!snapshot, asOf: PERIOD.end, knowledgeThrough, publishedAt: snapshot ? snapshot.publishedAt : null },
+      totals, loans, byInvestor,
+      reconciliation: { gapCents: totals.expectedClosingCashCents - totals.bankClosingCashCents, matched, canPublish: matched, checks, explanation: matched ? 'The synthetic loan, servicing, bank and investor amounts reconcile.' : 'An unexplained bank difference blocks local issuance. The difference is not treated as a verified receivable, loss or NAV adjustment.' },
+      events: clone(events), sources: clone(sources), history: clone(state.snapshots), policies: clone(POLICIES), synthetic: true
+    };
+  }
+
+  function applyReturnedPayment(state) {
+    assertState(state);
+    const next = clone(state);
+    next.selectedSnapshotId = null;
+    if (!currentHasReturn(next)) {
+      next.events.push(clone(RETURN_EVENT));
+      next.sources.push(...returnSources());
+    }
+    return next;
+  }
+  function setBankShortfall(state, enabled) {
+    assertState(state);
+    if (typeof enabled !== 'boolean') fail('Bank shortfall must be true or false.');
+    const next = clone(state);
+    next.selectedSnapshotId = null;
+    next.bankShortfallCents = enabled ? 25000 : 0;
+    return next;
+  }
+  function selectSnapshot(state, id) {
+    assertState(state);
+    if (id !== null && !state.snapshots.some(s => s.id === id)) fail('Unknown statement version.');
+    const next = clone(state);
+    next.selectedSnapshotId = id;
+    return next;
+  }
+  function publishSnapshot(state) {
+    assertState(state);
+    const next = selectSnapshot(state, null);
+    const result = calculate(next);
+    if (!result.reconciliation.canPublish) fail('Resolve the unexplained bank difference before issuing a statement.');
+    const ids = next.events.map(e => e.id);
+    const existing = next.snapshots.find(s => JSON.stringify(s.eventIds) === JSON.stringify(ids));
+    if (existing) { next.selectedSnapshotId = existing.id; return next; }
+    if (next.snapshots.length >= MAX_SNAPSHOTS) fail('Synthetic statement history limit reached.');
+    const version = next.snapshots.length + 1;
+    const snapshot = {
+      id: `nov-2026-v${version}`, version, label: `November · issued v${version}`,
+      publishedAt: new Date().toISOString(), asOf: PERIOD.end, eventIds: ids,
+      sourceIds: next.sources.map(s => s.id)
+    };
+    next.snapshots.push(snapshot);
+    next.selectedSnapshotId = snapshot.id;
+    return next;
+  }
+
+  function exportBundle(state) {
+    assertState(state);
+    // Only replayable inputs travel. No rendered totals or arbitrary loan rows are trusted.
+    return JSON.stringify({
+      schema_version: 1, synthetic: true, fixture_id: FIXTURE,
+      correctionEvents: currentHasReturn(state) ? [RETURN_ID] : [],
+      bankShortfallCents: state.bankShortfallCents,
+      snapshots: state.snapshots.map(s => ({ id: s.id, version: s.version, publishedAt: s.publishedAt, correctionEvents: s.eventIds.includes(RETURN_ID) ? [RETURN_ID] : [] })),
+      selectedSnapshotId: state.selectedSnapshotId
+    }, null, 2);
+  }
+  function assertPlainObject(value, label) {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) fail(`${label} must be an object.`);
+    if (Object.getPrototypeOf(value) !== Object.prototype) fail(`${label} has an invalid prototype.`);
+  }
+  function exactKeys(object, keys, label) {
+    assertPlainObject(object, label);
+    const actual = Object.keys(object);
+    if (actual.length !== keys.length || actual.some(key => !keys.includes(key))) fail(`${label} contains missing or unsupported fields.`);
+    for (const key of keys) if (!own(object, key)) fail(`${label} is missing ${key}.`);
+  }
+  function validCorrections(value, label) {
+    if (!Array.isArray(value) || value.length > 1 || value.some(id => id !== RETURN_ID)) fail(`${label} contains an unsupported correction.`);
+    return value.length === 1;
+  }
+  function validDate(value) {
+    if (typeof value !== 'string' || value.length < 20 || value.length > 24 || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z$/.test(value) || !Number.isFinite(Date.parse(value))) return false;
+    const canonical = new Date(value).toISOString();
+    return canonical === value || canonical.replace('.000Z', 'Z') === value;
+  }
+  function importBundle(jsonString) {
+    if (typeof jsonString !== 'string' || jsonString.length > MAX_BYTES || new TextEncoder().encode(jsonString).length > MAX_BYTES) fail('Import must be a small synthetic JSON bundle (maximum 150 KB).');
+    let bundle;
+    try { bundle = JSON.parse(jsonString); } catch (_) { fail('Import is not valid JSON.'); }
+    exactKeys(bundle, ['schema_version', 'synthetic', 'fixture_id', 'correctionEvents', 'bankShortfallCents', 'snapshots', 'selectedSnapshotId'], 'Bundle');
+    if (bundle.schema_version !== 1 || bundle.synthetic !== true || bundle.fixture_id !== FIXTURE) fail('Only this fixed synthetic fixture is supported.');
+    const hasReturn = validCorrections(bundle.correctionEvents, 'Bundle');
+    if (!Number.isSafeInteger(bundle.bankShortfallCents) || ![0, 25000].includes(bundle.bankShortfallCents)) fail('Invalid bank scenario amount.');
+    if (!Array.isArray(bundle.snapshots) || bundle.snapshots.length < 1 || bundle.snapshots.length > MAX_SNAPSHOTS) fail('Invalid statement history size.');
+    // With one allowlisted correction there can be only two distinct issued input sets.
+    if (bundle.snapshots.length > 2) fail('Duplicate or unsupported synthetic statement history.');
+    let state = createBase();
+    if (hasReturn) state = applyReturnedPayment(state);
+    const snapshots = [];
+    bundle.snapshots.forEach((entry, index) => {
+      exactKeys(entry, ['id', 'version', 'publishedAt', 'correctionEvents'], 'Statement');
+      if (entry.version !== index + 1 || entry.id !== `nov-2026-v${index + 1}` || !validDate(entry.publishedAt)) fail('Invalid statement identity or publication date.');
+      const corrected = validCorrections(entry.correctionEvents, 'Statement');
+      if (index === 0 && (corrected || entry.publishedAt !== baseSnapshot().publishedAt)) fail('The original issued statement must be preserved.');
+      if (index > 0 && (!corrected || !hasReturn)) fail('Statement correction history is inconsistent.');
+      if (corrected && Date.parse(entry.publishedAt) < Date.parse('2026-12-03T10:05:00Z')) fail('A corrected statement predates its evidence.');
+      snapshots.push({ id: entry.id, version: entry.version, label: `November · issued v${entry.version}`, publishedAt: entry.publishedAt, asOf: PERIOD.end, eventIds: BASE_EVENT_IDS.concat(corrected ? [RETURN_ID] : []), sourceIds: BASE_SOURCE_IDS.concat(corrected ? RETURN_SOURCE_IDS : []) });
+    });
+    if (bundle.selectedSnapshotId !== null && (typeof bundle.selectedSnapshotId !== 'string' || !snapshots.some(s => s.id === bundle.selectedSnapshotId))) fail('Invalid selected statement.');
+    state.snapshots = snapshots;
+    state.selectedSnapshotId = bundle.selectedSnapshotId;
+    state.bankShortfallCents = bundle.bankShortfallCents;
+    calculate(state); // Recompute everything from the known fixture and accepted events.
+    return state;
+  }
+
+  return Object.freeze({ createBase, calculate, applyReturnedPayment, setBankShortfall, publishSnapshot, selectSnapshot, exportBundle, importBundle });
+});
+</script>
+  <script>globalThis.NoteGuide = {
+  "asOf": "2026-12-10",
+  "title": "How it works",
+  "summary": "A loan-level reporting workflow connects servicing activity, bank settlement, fund policy and investor allocations. Inspect those connections, change one event, and retain both the original and revised statements.",
+  "scope": "Three synthetic loans, two illustrative equity investors and a fixed accounting policy make the arithmetic reproducible. Production configuration supplies the actual servicing records, governing terms and access rules.",
+  "roles": [
+    {
+      "role": "Fund / issuer",
+      "responsibility": "Holds the portfolio assets and applies the governing economic terms to the fund's investor interests.",
+      "record": "Fund agreement, asset register, liabilities, accounting policies",
+      "screen": "Fund overview and allocation basis"
+    },
+    {
+      "role": "Manager",
+      "responsibility": "Selects and manages assets, supplies operating decisions, resolves exceptions, and proposes reporting changes.",
+      "record": "Acquisition decisions, workout instructions, expense approvals, correction reasons",
+      "screen": "Manager workspace and exception queue"
+    },
+    {
+      "role": "Loan servicer",
+      "responsibility": "Records borrower activity, applies payments, tracks servicing balances, and reports remittances under its service agreement.",
+      "record": "Loan history, principal, interest, escrow, unapplied funds, deductions, remittances",
+      "screen": "Loan detail and source records"
+    },
+    {
+      "role": "Fund accountant / administrator",
+      "responsibility": "Maintains fund books and capital accounts and prepares calculations under the agreed accounting and allocation policies.",
+      "record": "General ledger, valuation basis, capital accounts, distribution calculations",
+      "screen": "Cash bridge and investor allocation"
+    },
+    {
+      "role": "Bank / cash custodian",
+      "responsibility": "Supplies evidence that cash settled into or out of the designated account.",
+      "record": "Bank statement, settled transaction, remittance reference",
+      "screen": "Reconciliation"
+    },
+    {
+      "role": "Investor",
+      "responsibility": "Holds a fund position and receives the reporting permitted for that account.",
+      "record": "Subscription, effective-dated capital position, published statement",
+      "screen": "Investor statement and authorized evidence export"
+    },
+    {
+      "role": "Reviewer / publisher",
+      "responsibility": "Approves a specific reporting version and its evidence before publication, according to the reporting policy.",
+      "record": "Version comparison, review decision, publication timestamp",
+      "screen": "Publication review and revision history"
+    }
+  ],
+  "vendors": [
+    {
+      "name": "FCI Lender Services",
+      "category": "Loan servicing and source data",
+      "capabilities": "Client portal with loan activity, payments, disbursements, notes, custom views, and Excel exports. FCI also documents API push/pull connectivity.",
+      "integration": "Read-only loan exports or the customer's authorized API access can supply the servicing side of the evidence chain.",
+      "boundary": "The detailed API article is dated May 16, 2022. Current account entitlements, field coverage, and a working schema require confirmation.",
+      "sourceIds": [
+        "fci-current",
+        "fci-api"
+      ],
+      "urls": [
+        "https://www.trustfci.com/",
+        "https://loanservicing.myfci.com/fci-api/"
+      ]
+    },
+    {
+      "name": "Madison Management",
+      "category": "Loan servicing and remittance reports",
+      "capabilities": "The portal describes loan balances, histories, servicing notes, dates, and status. Its FAQ places accounting detail and remittance breakdowns in ShareFile.",
+      "integration": "Combine the loan activity report with the corresponding remittance detail and settled bank transaction.",
+      "boundary": "A live loan balance and a cash remittance have separate evidence. Public API coverage was not established in the inspected pages.",
+      "sourceIds": [
+        "madison-servicing",
+        "madison-remittance"
+      ],
+      "urls": [
+        "https://www.madisonmanagement.net/loan-servicing/",
+        "https://www.madisonmanagement.net/frequently-asked-questions/"
+      ]
+    },
+    {
+      "name": "SN Servicing Corporation",
+      "category": "Loan servicing and portfolio reporting",
+      "capabilities": "Describes monthly workbooks containing loan and investor summaries, transactions, advances, fees, month-end snapshots, unapplied funds, and escrow, plus a reporting portal.",
+      "integration": "A supplied workbook can anchor a file adapter for loan activity, servicing deductions, and remittance reconciliation.",
+      "boundary": "The public description establishes report categories. Field names, historical availability, and actual export compatibility need a sample file.",
+      "sourceIds": [
+        "sn-reporting"
+      ],
+      "urls": [
+        "https://www.snsc.com/SpecializedServicing.aspx"
+      ]
+    },
+    {
+      "name": "The Mortgage Office",
+      "category": "Servicing software and lender portal",
+      "capabilities": "Describes payment and escrow calculations, investor accounting, fund management, portals, and an API. Its lender portal includes loan detail, payment splits, and Excel export.",
+      "integration": "Existing software can supply loan and investor records or serve as a broader operating alternative.",
+      "boundary": "Vendor descriptions establish offered features. Licensed modules, enabled APIs, and the customer's data model require confirmation.",
+      "sourceIds": [
+        "tmo-servicing",
+        "tmo-portal",
+        "tmo-api"
+      ],
+      "urls": [
+        "https://www.themortgageoffice.com/products/loan-servicing-software/",
+        "https://www.themortgageoffice.com/features-hub/lender-portal/",
+        "https://developers.themortgageoffice.com/"
+      ]
+    },
+    {
+      "name": "Juniper Square",
+      "category": "Private-credit administration and investor reporting",
+      "capabilities": "Describes loan administration connected to fund accounting and allocations, access to underlying calculations, and API-based integrations.",
+      "integration": "A potential fund-accounting source or integrated operating alternative, depending on the fund and its chosen services.",
+      "boundary": "The public private-credit offering does not establish this project's consumer-mortgage servicing fit, contracted services, or available account schema.",
+      "sourceIds": [
+        "juniper-credit",
+        "juniper-api"
+      ],
+      "urls": [
+        "https://www.junipersquare.com/who-we-serve/private-credit",
+        "https://www.junipersquare.com/gpx/apis-and-integrations"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "id": "governing-terms",
+      "artifact": "Fund entity and governing terms",
+      "whyItMatters": "Defines what the fund owns, what each investor is entitled to, and which decisions belong to the manager.",
+      "screens": [
+        "Fund overview",
+        "Investor statement",
+        "Allocation basis"
+      ],
+      "calculations": [
+        "Distribution waterfall",
+        "Fees",
+        "Preferred return",
+        "Redemptions"
+      ],
+      "decision": "Replace the explicit sample policy with the approved fund policy and its version."
+    },
+    {
+      "id": "loan-register",
+      "artifact": "Loan tape, acquisition records, and loan terms",
+      "whyItMatters": "Separates borrower principal from the fund's acquisition cost and establishes lien position, contractual dates, and asset identifiers.",
+      "screens": [
+        "Loan register",
+        "Loan detail",
+        "Portfolio composition"
+      ],
+      "calculations": [
+        "UPB roll-forward",
+        "Acquisition basis",
+        "Delinquency",
+        "Concentration"
+      ],
+      "decision": "Map actual loan identifiers and terms while retaining each record's source."
+    },
+    {
+      "id": "servicer-evidence",
+      "artifact": "Servicer sample exports and data dictionary",
+      "whyItMatters": "Defines principal, interest, escrow, unapplied funds, advances, reversals, deductions, and source freshness.",
+      "screens": [
+        "Source records",
+        "Loan history",
+        "Cash bridge",
+        "Exceptions"
+      ],
+      "calculations": [
+        "Receipt classification",
+        "Net remittance",
+        "Duplicate detection",
+        "Effective-date treatment"
+      ],
+      "decision": "Implement and verify a source-specific adapter against real sample records."
+    },
+    {
+      "id": "settlement-evidence",
+      "artifact": "Bank exports and remittance identifiers",
+      "whyItMatters": "Connects recorded servicing activity to cash that actually settled into the fund account.",
+      "screens": [
+        "Reconciliation",
+        "Cash bridge",
+        "Exceptions"
+      ],
+      "calculations": [
+        "Deposit matching",
+        "Timing differences",
+        "Available cash",
+        "Unmatched amounts"
+      ],
+      "decision": "Set the matching rules and timing window from actual payment and bank records."
+    },
+    {
+      "id": "accounting-policy",
+      "artifact": "Accounting, valuation, expense, and reserve policies",
+      "whyItMatters": "Defines the treatment of discounts, gains, accruals, expenses, reserves, and losses.",
+      "screens": [
+        "Fund overview",
+        "Cash bridge",
+        "Statement explanations"
+      ],
+      "calculations": [
+        "Carrying value",
+        "Income versus returned principal",
+        "Expenses",
+        "Reserves",
+        "NAV if supported"
+      ],
+      "decision": "Attach each displayed measure to a dated policy and an explicit calculation basis."
+    },
+    {
+      "id": "investor-positions",
+      "artifact": "Investor register, capital history, classes, and side letters",
+      "whyItMatters": "An investor's economic share can depend on effective dates and contractual class terms.",
+      "screens": [
+        "Investor statement",
+        "Allocation basis",
+        "Capital history"
+      ],
+      "calculations": [
+        "Eligible capital",
+        "Class allocation",
+        "Time weighting",
+        "Distribution rounding"
+      ],
+      "decision": "Use effective-dated positions and the applicable terms rather than a presumed current percentage."
+    },
+    {
+      "id": "publication-policy",
+      "artifact": "Disclosure matrix and publication policy",
+      "whyItMatters": "Defines which records each account can inspect, who approves publication, and how corrections reach investors.",
+      "screens": [
+        "Manager workspace",
+        "Investor statement",
+        "Revision history",
+        "Export"
+      ],
+      "calculations": [
+        "Authorized evidence projection",
+        "Publication eligibility",
+        "Revision comparison"
+      ],
+      "decision": "Configure disclosure, approval, retention, and redaction rules for the actual fund."
+    },
+    {
+      "id": "implementation-context",
+      "artifact": "Existing prototype, deployment configuration, and integration entitlements",
+      "whyItMatters": "Determines the reusable code, available connections, persistent storage, and enforceable identity boundaries.",
+      "screens": [
+        "Import",
+        "Manager workspace",
+        "Investor access",
+        "Export and replay"
+      ],
+      "calculations": [
+        "Mapping versions",
+        "Deterministic replay",
+        "Server-side authorization",
+        "Data freshness"
+      ],
+      "decision": "Connect the reviewed workflow to the actual runtime and verify permission checks at every data boundary."
+    }
+  ],
+  "sources": [
+    {
+      "id": "fci-current",
+      "label": "FCI: client reporting and connectivity",
+      "url": "https://www.trustfci.com/",
+      "date": "Retrieved 2026-12-10",
+      "tier": "Vendor product description",
+      "boundary": "Describes offered portal, export, and connectivity capabilities."
+    },
+    {
+      "id": "fci-api",
+      "label": "FCI: API connectivity",
+      "url": "https://loanservicing.myfci.com/fci-api/",
+      "date": "2022-05-16",
+      "tier": "Vendor technical explanation",
+      "boundary": "Historical API description; current entitlements and field coverage need verification."
+    },
+    {
+      "id": "madison-servicing",
+      "label": "Madison Management: loan servicing",
+      "url": "https://www.madisonmanagement.net/loan-servicing/",
+      "date": "Retrieved 2026-12-10",
+      "tier": "Vendor service description",
+      "boundary": "Lists the portal's loan-activity fields and servicing categories."
+    },
+    {
+      "id": "madison-remittance",
+      "label": "Madison Management: accounting and remittance FAQ",
+      "url": "https://www.madisonmanagement.net/frequently-asked-questions/",
+      "date": "Retrieved 2026-12-10",
+      "tier": "Vendor operating FAQ",
+      "boundary": "Describes separate accounting files, deductions, and remittance detail."
+    },
+    {
+      "id": "sn-reporting",
+      "label": "SN Servicing: investor reporting",
+      "url": "https://www.snsc.com/SpecializedServicing.aspx",
+      "date": "Retrieved 2026-12-10",
+      "tier": "Vendor service description",
+      "boundary": "Lists workbook categories and portal capabilities; no authenticated export was tested."
+    },
+    {
+      "id": "tmo-servicing",
+      "label": "The Mortgage Office: servicing platform",
+      "url": "https://www.themortgageoffice.com/products/loan-servicing-software/",
+      "date": "Retrieved 2026-12-10",
+      "tier": "Vendor product description",
+      "boundary": "Describes offered servicing, accounting, portal, and integration features."
+    },
+    {
+      "id": "tmo-portal",
+      "label": "The Mortgage Office: lender portal",
+      "url": "https://www.themortgageoffice.com/features-hub/lender-portal/",
+      "date": "Retrieved 2026-12-10",
+      "tier": "Vendor feature documentation",
+      "boundary": "Describes loan drilldown, payment splits, and Excel export."
+    },
+    {
+      "id": "tmo-api",
+      "label": "The Mortgage Office: API documentation",
+      "url": "https://developers.themortgageoffice.com/",
+      "date": "Retrieved 2026-12-10",
+      "tier": "Vendor developer documentation",
+      "boundary": "Public API documentation exists; customer credentials and schema behavior were not exercised."
+    },
+    {
+      "id": "juniper-credit",
+      "label": "Juniper Square: private credit",
+      "url": "https://www.junipersquare.com/who-we-serve/private-credit",
+      "date": "Retrieved 2026-12-10",
+      "tier": "Vendor product description",
+      "boundary": "Describes loan administration, fund accounting, investor allocations, and calculation visibility."
+    },
+    {
+      "id": "juniper-api",
+      "label": "Juniper Square: APIs and integrations",
+      "url": "https://www.junipersquare.com/gpx/apis-and-integrations",
+      "date": "Retrieved 2026-12-10",
+      "tier": "Vendor integration description",
+      "boundary": "Describes developer integration surfaces; exact account coverage requires confirmation."
+    }
+  ]
+};
+</script>
+  <script>(function () {
+  'use strict';
+  const M = globalThis.NoteModel;
+  const G = globalThis.NoteGuide || {roles:[],vendors:[],unknowns:[],sources:[]};
+  const app = document.getElementById('app');
+  if (!M) { app.textContent = 'The calculation model could not load. Reload the complete application.'; return; }
+  const KEY = 'axm-note-transparency-v1';
+  let state = M.createBase();
+  let role = 'manager';
+  let view = ['overview','loans','statements','evidence','how-it-works'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'overview';
+  let loanId = state.loans[0].id;
+  let investorId = state.investors[0].id;
+  try { const saved = localStorage.getItem(KEY); if (saved) state = M.importBundle(saved); } catch (_) {}
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const money = value => typeof value === 'number' && Number.isFinite(value) ? new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:value%100===0?0:2,minimumFractionDigits:value%100===0?0:2}).format(value/100) : 'Not supplied';
+  const pct = bps => `${(bps/100).toFixed(bps%100===0?0:2)}%`;
+  const date = value => { if (!value) return 'Not supplied'; const d = new Date(value); return Number.isNaN(d.getTime()) ? esc(value) : new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(d); };
+  const list = value => Array.isArray(value) ? value.join('; ') : value;
+  const badge = (label,tone='') => `<span class="badge ${tone}">${esc(label)}</span>`;
+  const loanTone = status => /return/i.test(status)?'bad':/partial|suspense|late|due/i.test(status)?'warn':/paid/i.test(status)?'neutral':'good';
+  const button = (label,action,extra='') => `<button type="button" class="button" data-action="${action}" ${extra}>${esc(label)}</button>`;
+  const line = (label,value,cls='') => `<div class="line-item ${cls}"><span>${esc(label)}</span><span>${typeof value==='number'?money(value):esc(value)}</span></div>`;
+  const panel = (title,body,subtitle='',foot='') => `<section class="panel"><div class="panel-head"><div><h2>${esc(title)}</h2>${subtitle?`<p>${esc(subtitle)}</p>`:''}</div></div><div class="panel-body">${body}</div>${foot?`<div class="panel-foot">${foot}</div>`:''}</section>`;
+  const latestSnapshot = () => state.snapshots[state.snapshots.length-1];
+  const draft = () => M.calculate(M.selectSnapshot(state,null));
+  const versionLabel = c => c.view.isPublished ? `Published ${c.view.label || 'version '+c.view.version}` : 'Working revision';
+  function toast(message) { const el=document.getElementById('toast'); el.textContent=message; el.hidden=false; clearTimeout(toast.timer); toast.timer=setTimeout(()=>{el.hidden=true;},7000); }
+  function save() { try { const b=M.exportBundle(state); localStorage.setItem(KEY,typeof b==='string'?b:JSON.stringify(b)); } catch (_) {} }
+  function navigate(next) { view=next; location.hash=next; render(); }
+  function metric(label,value,note,cls='') { return `<div class="metric ${cls}"><div class="metric-label">${esc(label)}</div><div class="metric-value">${money(value)}</div><div class="metric-note">${esc(note)}</div></div>`; }
+  function head(title,description,c) { return `<div class="page-head"><div><div class="eyebrow">November 2026 · ${role==='manager'?'Manager workspace':'Investor preview'}</div><h1>${esc(title)}</h1><p>${esc(description)}</p></div>${c?`<div class="head-side">${badge(c.reconciliation.matched?'Cash reconciles':'Cash discrepancy',c.reconciliation.matched?'good':'bad')}<p>${esc(versionLabel(c))}</p></div>`:''}</div>`; }
+  function revisionNotice(c) {
+    const d=draft();
+    const isChanged=state.events.some(e=>e.type==='returned_payment'||/return|reversal/i.test(e.type));
+    if (!c.reconciliation.matched) return `<div class="callout bad"><strong>${money(Math.abs(c.reconciliation.gapCents))} is unresolved between the servicing record and bank evidence.</strong> Revised publication is blocked. The previous published statement remains available.</div>`;
+    if (!c.view.isPublished) return `<div class="callout"><strong>You are inspecting a working revision.</strong> Investor statements retain their published figures until a reconciled revision is saved. ${isChanged?'The returned payment remains linked to its original receipt.':''}</div>`;
+    if (d.totals.profitCents!==c.totals.profitCents || !d.reconciliation.matched) return `<div class="callout warn"><strong>This published record preserves what was issued.</strong> A later working revision ${d.reconciliation.matched?'changes the period economics':'contains a bank discrepancy'}. ${role==='manager'?'<button class="button-link" data-action="draft" type="button">Inspect the working revision</button>':'The issued record stays available while the manager reviews the change.'}</div>`;
+    return '';
+  }
+  function loanTable(c) {
+    return `<div class="table-wrap"><table><thead><tr><th>Loan</th><th>State</th><th class="numeric">Borrower cash</th><th class="numeric">Fund receipt</th></tr></thead><tbody>${c.loans.map(l=>`<tr><td><button type="button" class="button-link loan-id" data-loan="${esc(l.id)}">${esc(l.id)}</button><span class="loan-caption">${esc(l.label)}</span></td><td>${badge(l.status,loanTone(l.status))}</td><td class="numeric">${money(l.borrowerReceivedCents)}</td><td class="numeric">${money(l.fundRemittedCents)}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+  function overview(c) {
+    const t=c.totals;
+    return head('Trace a loan into the investor statement.','Explore the records behind a sample mortgage-note fund, then test how a returned payment changes the close while preserving the original statement.',c)+
+      `<section class="try-path" aria-label="Explore the demonstration"><div><h2>Try the workflow</h2><p>Follow the paid-off loan, inspect the investor result, and test a correction. All loans and amounts are illustrative.</p></div><div class="try-actions"><button class="button" type="button" data-loan="DEMO-C">1. Inspect a loan</button><button class="button" type="button" data-action="investor-preview">2. View the statement</button><button class="button primary" type="button" data-action="review-example">3. Test a correction</button></div></section>`+revisionNotice(c)+
+      `<section class="metrics" aria-label="Period totals">${metric('Borrowers paid',t.borrowerReceivedCents,'Includes unapplied money held by the servicer')}${metric('Fund received',t.fundRemittedCents,'Servicing cash expected in the fund bank')}${metric('Realized economic profit',t.profitCents,'After servicing and fund expenses','strong')}${metric('Cash distributed',t.distributionCents,'Profit and returned capital shown separately')}</section>`+
+      `<div class="grid-main"><div><section class="panel"><div class="panel-head"><div><h2>The loans behind the total</h2><p>Open a loan to inspect its basis, activity and source records.</p></div>${badge('3 synthetic loans')}</div>${loanTable(c)}<div class="panel-foot">Borrower principal, the fund’s purchase cost and investor capital each have their own record.</div></section>`+
+      panel('From collections to fund cash',line('Applied borrower payments',t.appliedPrincipalCents+t.appliedInterestCents)+line('Held in suspense by the servicer',t.suspenseCents)+line('Total borrower receipts',t.borrowerReceivedCents,'total')+'<div class="divider"></div>'+line('Applied payments',t.appliedPrincipalCents+t.appliedInterestCents)+line('Servicing fees withheld',-t.servicingFeesCents)+line('Expected fund remittance',t.fundRemittedCents,'total'), 'Every dollar keeps its classification.', 'The partial payment stays in the servicer’s custody. It contributes neither fund cash nor income in this example.')+'</div><div class="stack">'+
+      panel('What the distribution contains',`<div class="detail-label">Distribution to both investors</div><div class="detail-value">${money(t.distributionCents)}</div><div class="split-bar" role="img" aria-label="Distribution comprises ${money(t.distributionProfitCents)} profit and ${money(t.distributionCapitalCents)} returned capital"><div class="income" style="width:${t.distributionProfitCents/t.distributionCents*100}%"></div><div class="capital" style="width:${t.distributionCapitalCents/t.distributionCents*100}%"></div></div><div class="legend"><span><i></i> Profit</span><span><i class="capital"></i> Capital</span></div><div class="section-gap">${line('Realized profit',t.distributionProfitCents)}${line('Return of capital',t.distributionCapitalCents)}</div>`, 'The payment amount alone does not establish investment return.', 'Illustrative policy: distribute realized profit first, then capital. Actual fund documents determine the rule.')+
+      panel('Closing cash',line('Opening fund cash',t.openingCashCents)+line('Bank receipts',t.bankClosingCashCents-t.openingCashCents+t.fundExpensesCents+t.distributionCents)+line('Fund expenses paid',-t.fundExpensesCents)+line('Investor distributions',-t.distributionCents)+line('Bank cash at close',t.bankClosingCashCents,'total')+line('Designated reserve',t.reserveCents,'subtle')+line('Cash outside reserve',t.unreservedCashCents,'subtle'), 'A reserve designation changes availability, not profit.',`<button type="button" class="button-link" data-go="evidence">Inspect the close and stress the evidence</button>`)+'</div></div>';
+  }
+  function loanView(c) {
+    const l=c.loans.find(x=>x.id===loanId)||c.loans[0];
+    const original=state.loans.find(x=>x.id===l.id);
+    const related=c.events.filter(e=>e.loanId===l.id||e.loan_id===l.id);
+    const sourceIds=l.sourceIds||[];
+    const narrative = l.id===state.loans[0].id ? (/return/i.test(l.status)?'The original interest receipt remains in the record. A later return reverses that receipt, the associated fee and net remittance, while the published original remains available.':'The borrower’s contractual balance and the fund’s investment cost stay distinct. This interest-only receipt does not reduce either principal balance.') : l.id===state.loans[1].id ? 'The servicer received a partial payment and held it unapplied. The record shows the cash and the unresolved installment without treating the receipt as fund income.' : 'The borrower paid the contractual principal balance in full. The fund recovered its purchase cost and realized the remaining discount as a gain under this illustrative policy.';
+    return head('Inspect an individual loan.','Each figure links to a source and retains its place in the fund’s economics.',c)+revisionNotice(c)+
+      `<div class="loan-select" role="group" aria-label="Select a loan">${c.loans.map(x=>`<button type="button" class="loan-tab ${l.id===x.id?'selected':''}" data-loan="${esc(x.id)}">${esc(x.id)}<small>${esc(x.label)}</small></button>`).join('')}</div>`+
+      `<section class="panel"><div class="panel-head"><div><h2>${esc(l.id)} · ${esc(l.label)}</h2><p>${esc(narrative)}</p></div>${badge(l.status,loanTone(l.status))}</div><div class="panel-body"><div class="three-col"><div><div class="detail-label">Opening borrower principal</div><div class="detail-value">${money(original.openingPrincipalCents)}</div><div class="detail-meta">Contractual unpaid balance</div></div><div><div class="detail-label">Fund purchase cost</div><div class="detail-value">${money(original.purchaseCostCents)}</div><div class="detail-meta">Capital paid to acquire the asset</div></div><div><div class="detail-label">Closing borrower principal</div><div class="detail-value">${money(l.closingPrincipalCents)}</div><div class="detail-meta">After applied principal transactions</div></div></div></div></section>`+
+      `<div class="two-col section-gap"><div>${panel('Payment classification',line('Borrower cash received',l.borrowerReceivedCents)+line('Principal applied',l.appliedPrincipalCents)+line('Interest applied',l.appliedInterestCents)+line('Unapplied / suspense',l.suspenseCents)+line('Servicing fees',-l.servicingFeesCents)+line('Fund remittance',l.fundRemittedCents,'total'),'Cash classification comes from the servicing record.')}${panel('Asset economics',line('Realized discount gain',l.realizedGainCents)+line('Applied interest',l.appliedInterestCents)+line('Servicing costs',-l.servicingFeesCents)+line('Contribution before fund expenses',l.realizedGainCents+l.appliedInterestCents-l.servicingFeesCents,'total')+line('Remaining cost basis',l.closingCostCents),'The note coupon and acquisition economics describe different quantities.','This demonstration uses historical cost for the remaining notes and excludes accrued income, fair-value marks and discount accretion. It is not an audited NAV.')}</div><div>${panel('Retained activity',related.length?`<ol class="timeline">${related.map(e=>`<li><div class="date">Effective ${date(e.effectiveAt)} · recorded ${date(e.recordedAt)}</div><h3>${esc(e.label||e.type.replace(/_/g,' '))}</h3><p>${esc(e.description||e.reason||'The source event remains available in the evidence record.')}</p><button type="button" class="button-link ref" data-event="${esc(e.id)}">Inspect ${esc(e.id)}</button></li>`).join('')}</ol>`:'<p class="muted">Source rows are available below.</p>','Effective time and the time the system learned about an event are preserved separately.')}${panel('Supporting source records',sourceIds.length?sourceIds.map(id=>{const s=state.sources.find(x=>x.id===id);return `<div class="document-row"><div><strong>${esc(s?s.label:id)}</strong><p>${esc(id)}${s?' · received '+date(s.receivedAt):''}</p></div><button type="button" class="button small" data-source="${esc(id)}">Inspect</button></div>`}).join(''):'<p class="muted">Inspect all source records in Evidence &amp; review.</p>')}</div></div>`;
+  }
+  function statements(c) {
+    const t=c.totals, inv=c.byInvestor.find(i=>i.id===investorId)||c.byInvestor[0];
+    return head('The investor can follow the result.','A statement retains the issued figures, the calculation policy and the underlying loan evidence.',c)+revisionNotice(c)+
+      `<div class="statement-control"><label>Investor <select id="investor-select">${c.byInvestor.map(i=>`<option value="${esc(i.id)}" ${i.id===inv.id?'selected':''}>${esc(i.label)} · ${pct(i.shareBps)}</option>`).join('')}</select></label><label>Record <select id="snapshot-select">${role==='manager'?`<option value="" ${!state.selectedSnapshotId?'selected':''}>Working revision</option>`:''}${state.snapshots.map(s=>`<option value="${esc(s.id)}" ${state.selectedSnapshotId===s.id?'selected':''}>${esc(s.label||'Version '+s.version)} · ${date(s.publishedAt)}</option>`).join('')}</select></label><button class="button small" type="button" data-action="print">Print statement</button></div>`+
+      `<article class="statement"><div class="statement-header"><div><div class="eyebrow">${esc(inv.label)} · November 2026</div><h2 class="statement-title">Capital &amp; distribution statement</h2><p class="muted small-text" style="margin-top:10px">${pct(inv.shareBps)} of the illustrative pooled equity fund</p></div><div>${badge(c.view.isPublished?'Published record':'Draft record',c.view.isPublished?'good':'warn')}<p class="muted small-text" style="margin-top:10px">${esc(c.view.label)}<br>Basis: illustrative policy v1</p></div></div><div class="two-col"><section><div class="detail-label">Your cash distribution</div><div class="statement-total">${money(inv.distributionCents)}</div>${line('From realized profit',inv.distributionProfitCents)}${line('Return of your capital',inv.distributionCapitalCents)}<div class="split-bar" role="img" aria-label="Profit and returned capital proportions"><div class="income" style="width:${inv.distributionProfitCents/inv.distributionCents*100}%"></div><div class="capital" style="width:${inv.distributionCapitalCents/inv.distributionCents*100}%"></div></div><p class="muted small-text">${pct(inv.shareBps)} × ${money(t.distributionCents)} total fund distribution.</p></section><section><h3>Your capital reconciliation</h3><div class="section-gap">${line('Opening capital',inv.openingCapitalCents)}${line('Allocated period profit',inv.profitCents)}${line('Cash distribution',-inv.distributionCents)}${line('Closing capital',inv.endingCapitalCents,'total')}</div><p class="muted small-text" style="margin-top:16px">A synthetic capital account under the stated cost policy. Tax allocations and valuation adjustments are outside this demonstration.</p></section></div><div class="divider"></div><h3>Where the fund result came from</h3><div class="two-col section-gap"><div>${line('Loan interest applied',t.appliedInterestCents)}${line('Realized gain on paid-off note',t.realizedGainCents)}${line('Servicing fees',-t.servicingFeesCents)}${line('Fund expenses',-t.fundExpensesCents)}${line('Fund economic profit',t.profitCents,'total')}</div><div><div class="callout warn"><strong>${money(t.suspenseCents)} remains unapplied at the servicer.</strong> The amount is disclosed and excluded from fund receipts and income.</div><p class="small-text muted">Your interest is in the pooled fund. Loan-level detail explains the assets supporting that interest; it does not assign you title to an individual mortgage.</p></div></div><div class="divider"></div><h3>Loan evidence available with this statement</h3>${loanTable(c)}<div class="formula">The arithmetic uses integer cents. The manager’s scenario export and self-contained viewer together preserve this demonstration’s fixed sources, policy, correction and published versions.</div></article>`;
+  }
+  function evidence(c) {
+    const t=c.totals,d=draft();
+    const returned=state.events.some(e=>/return|reversal/i.test(e.type));
+    const gap=d.reconciliation.gapCents!==0;
+    return head('Preserve the evidence when it changes.','A returned payment changes the current calculation. The original published statement remains inspectable.',c)+revisionNotice(c)+
+      (role==='manager'?`<section class="panel"><div class="panel-head"><div><h2>Stress this record</h2><p>These controls apply a defined event to the synthetic portfolio. Each change recalculates the close.</p></div>${badge('Local simulation','neutral')}</div><div class="panel-body"><div class="scenario-actions"><button class="button" type="button" data-action="return" ${returned?'disabled':''}>${returned?'Returned payment recorded':'Record a returned $500 payment'}</button><button class="button ${gap?'danger':''}" type="button" data-action="shortfall">${gap?'Clear the test variance':'Introduce a $250 bank shortfall'}</button><button class="button primary" type="button" data-action="publish" ${!d.reconciliation.canPublish?'disabled':''}>Save revised statement</button><button class="button ghost" type="button" data-action="reset">Reset demonstration</button></div><p class="muted small-text">The returned-payment scenario reverses $500 interest, $30 servicing fees and $470 remittance. The bank-shortfall scenario changes bank evidence only and blocks publication until it reconciles.</p></div></section>`:'')+
+      `<div class="two-col section-gap"><div>${panel('Reconciliation checks',`<ul class="checks">${c.reconciliation.checks.map(x=>`<li><span class="check-sign ${x.ok?'':'bad'}" aria-hidden="true">${x.ok?'✓':'!'}</span><div><strong>${esc(x.label)}</strong><br><span class="muted">${x.ok?'Balances to the cent.':`Difference: ${money(x.differenceCents)}`}</span></div></li>`).join('')}</ul>`, 'A cash difference remains visible and blocks a revised release.')}${panel('Reserve and basis',line('Cash in the fund bank',t.bankClosingCashCents)+line('Designated cash reserve',t.reserveCents)+line('Cash outside the reserve',t.unreservedCashCents)+line('Remaining loan cost',t.residualLoanCostCents)+line('Calculated ending equity',t.endingEquityCents,'total'),'A historical-cost teaching model, not a market-value appraisal.',c.reconciliation.matched?'Reserve cash remains an asset. This example does not record reserve designation as an expense.':'The equity calculation is provisional while bank evidence has an unresolved difference. No balancing asset is invented.')}</div><div>${panel('Published versions',state.snapshots.map(s=>`<div class="document-row"><div><strong>${esc(s.label||'Version '+s.version)}</strong><p>${date(s.publishedAt)} · ${s.eventIds.length} retained events</p></div><button class="button small" type="button" data-snapshot="${esc(s.id)}">Inspect</button></div>`).join('')+(role==='manager'?`<div class="document-row"><div><strong>Current working revision</strong><p>Recomputed from all current source events</p></div><button class="button small" type="button" data-action="draft">Inspect</button></div>`:''),'Each published record retains the input set used to calculate it.')}${panel('Take the record with you',`<p class="small-text muted">Export the scenario record and retained statement versions. The self-contained viewer includes the fixed synthetic sources, policy and calculation code needed to replay that record locally.</p><div class="scenario-actions">${button('Export record','export')}${globalThis.NoteOffline?'<span class="badge neutral">Self-contained viewer</span>':'<a class="button" href="offline.html" download="axm-note-transparency-offline.html">Download offline viewer</a>'}</div><p class="small-text muted">Import accepts this demonstration’s schema and fixed synthetic portfolio. It does not accept real loan tapes. Replaying the scenario tests internal consistency within the fixed fixture. Production source authenticity requires an independent custody record.</p>`,'The explanation can survive a portal session.')}</div></div>`+
+      `<section class="panel section-gap"><div class="panel-head"><div><h2>Source register</h2><p>Original records retain their identifiers, as-of dates and receipt times. Dates below use UTC.</p></div></div><div class="table-wrap"><table><thead><tr><th>Source</th><th>Data through</th><th>Received</th><th>Record</th></tr></thead><tbody>${c.sources.filter(s=>role==='manager'||s.type!=='Capital register').map(s=>`<tr><td><strong>${esc(s.label)}</strong><span class="loan-caption">${esc(s.type)}</span></td><td>${date(s.asOf)}</td><td>${date(s.receivedAt)}</td><td><button type="button" class="button-link" data-source="${esc(s.id)}">${esc(s.id)}</button></td></tr>`).join('')}</tbody></table></div></section>`;
+  }
+  function howItWorks() {
+    return head('How the record stays explainable.','The same loan activity supports the fund close, the investor statement and every retained revision.')+
+      `<p class="research-intro">${esc(G.summary)}</p>`+
+      `<section class="panel"><div class="panel-head"><div><h2>Explore the complete workflow</h2><p>${esc(G.scope)}</p></div></div><div class="panel-body"><div class="three-col"><div><h3>1. Inspect the loan</h3><p class="small-text muted section-gap">Open DEMO-C to separate the borrower’s principal payoff, the fund’s acquisition cost and the realized discount gain.</p><div class="scenario-actions"><button class="button" type="button" data-loan="DEMO-C">Open the paid-off loan</button></div></div><div><h3>2. Follow the investor result</h3><p class="small-text muted section-gap">The statement separates allocated profit, cash paid and returned capital, with the underlying loan records available to inspect.</p><div class="scenario-actions"><button class="button" type="button" data-action="investor-preview">View the statement</button></div></div><div><h3>3. Change the evidence</h3><p class="small-text muted section-gap">Record the returned payment, compare the working revision with the original, and save a revised statement. A separate bank shortfall tests the publication gate.</p><div class="scenario-actions"><button class="button primary" type="button" data-action="review-example">Test the correction</button></div></div></div></div></section>`+
+      `<section class="research-section"><h2>Assumptions in this example</h2><div class="panel"><div class="panel-body top"><ul class="assumption-list"><li>Three synthetic loans use a cash and historical-cost illustration. Borrower principal and fund acquisition cost remain separate.</li><li>Two illustrative equity investors share results 60% / 40%. The distribution policy allocates realized profit first, then returned capital.</li><li>The partial payment stays unapplied at the servicer. The cash reserve stays inside the fund’s bank balance.</li><li>Revisions retain their original inputs. Publishing saves a version locally in this browser; it sends no investor communication.</li><li>The manager and investor controls preview the experience. A live service would enforce identity and permissions on the server.</li></ul></div></div></section>`+
+      `<section class="research-section"><h2>Who supplies each part of the result</h2><div class="panel table-wrap"><table><thead><tr><th>Role</th><th>Responsibility</th><th>Evidence</th></tr></thead><tbody>${G.roles.map(r=>`<tr><td><strong>${esc(r.role)}</strong></td><td>${esc(r.responsibility)}</td><td>${esc(r.record)}</td></tr>`).join('')}</tbody></table></div></section>`+
+      `<details class="guide-details"><summary>Existing servicing and fund systems</summary><p class="intro">These vendors describe source records, reporting or integration capabilities that may support a live implementation. The links document their offerings; this demonstration uses synthetic records and has no live vendor connections.</p><div class="panel table-wrap"><table><thead><tr><th>System</th><th>Documented capability</th><th>Integration scope</th></tr></thead><tbody>${G.vendors.map(v=>`<tr><td><strong>${esc(v.name)}</strong><span class="loan-caption">${esc(v.category)}</span></td><td>${esc(list(v.capabilities))}<p class="small-text muted" style="margin-top:8px">${esc(v.integration)}</p></td><td>${esc(v.boundary)}<p class="small-text" style="margin-top:8px">${(v.urls||[]).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Vendor source${v.urls.length>1?' '+(i+1):''}</a>`).join(' · ')}</p></td></tr>`).join('')}</tbody></table></div></details>`+
+      `<details class="guide-details"><summary>Configuration inputs for a live implementation</summary><p class="intro">Servicing exports, governing terms and investor records define the actual calculations, connections and access rules.</p><div class="panel table-wrap"><table><thead><tr><th>Input</th><th>What it determines</th><th>Application behavior</th></tr></thead><tbody>${G.unknowns.map(u=>`<tr><td><strong>${esc(u.artifact)}</strong></td><td>${esc(u.whyItMatters)}</td><td>${esc(u.decision)}<span class="loan-caption">${esc(list(u.screens))}</span></td></tr>`).join('')}</tbody></table></div></details>`+
+      `<details class="guide-details"><summary>Public vendor references</summary><div class="panel"><div class="panel-body top"><ol class="source-list">${G.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a><span>${esc(s.date)} · ${esc(s.tier)}. ${esc(s.boundary)}</span></li>`).join('')}</ol></div></div></details>`;
+  }
+  function render() {
+    if (role==='investor'&&!state.selectedSnapshotId) state=M.selectSnapshot(state,latestSnapshot().id);
+    const c=M.calculate(state);
+    app.innerHTML=({overview,loans:loanView,statements,evidence,'how-it-works':howItWorks}[view]||overview)(c);
+    document.querySelectorAll('[data-view]').forEach(b=>{b.classList.toggle('active',b.dataset.view===view);b.setAttribute('aria-current',b.dataset.view===view?'page':'false');});
+    document.getElementById('role-select').value=role;
+    document.getElementById('export-button').textContent=role==='investor'?'Export statement':'Export demo record';
+    document.getElementById('import-button').hidden=role==='investor';
+    save();
+  }
+  function openRecord(title,record,description) {
+    const body=document.getElementById('dialog-body');
+    body.innerHTML=`<h2 id="dialog-title">${esc(title)}</h2><p>${esc(description||'Retained synthetic source data. The values shown in the application are recalculated from these records.')}</p><pre>${esc(JSON.stringify(record,null,2))}</pre>`;
+    document.getElementById('detail-dialog').showModal();
+  }
+  function download(name,content,type) { const blob=new Blob([content],{type});const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000); }
+  function exportRecord() { if(role==='investor'){ const c=M.calculate(state); const inv=c.byInvestor.find(i=>i.id===investorId)||c.byInvestor[0]; const statement={schema:'synthetic-investor-statement-v1',synthetic:true,period:'2026-11',publishedVersion:c.view,investor:inv,fundTotals:c.totals,loanSummaries:c.loans.map(({events,sourceIds,...summary})=>summary),policies:c.policies,note:'A scoped statement export, not an importable scenario record. Contains only the selected investor account and shared synthetic fund data.'}; download('axm-note-transparency-'+inv.id.toLowerCase()+'-statement.json',JSON.stringify(statement,null,2),'application/json');toast('Exported the selected investor statement. Other investor accounts are excluded.');return; } const b=M.exportBundle(state); download('axm-note-transparency-record.json',typeof b==='string'?b:JSON.stringify(b,null,2),'application/json');toast('Exported the synthetic scenario and retained versions. Open it in this app or the self-contained viewer to replay the calculation.'); }
+  function act(action) {
+    try {
+      if (action==='investor-preview') { role='investor';state=M.selectSnapshot(state,latestSnapshot().id);view='statements';location.hash='statements'; }
+      if (action==='review-example') { role='manager';state=M.selectSnapshot(state,null);view='evidence';location.hash='evidence'; }
+      if (action==='return') { state=M.applyReturnedPayment(state);toast('Returned payment recorded. The current calculation changed; the original statement is preserved.'); }
+      if (action==='shortfall') { state=M.setBankShortfall(state,draft().reconciliation.gapCents===0);toast(draft().reconciliation.matched?'Cleared the test variance. This resets the demonstration scenario.':'A $250 bank difference is visible. Revised publication is blocked.'); }
+      if (action==='publish') { state=M.publishSnapshot(M.selectSnapshot(state,null));toast('Saved a new local published version. Earlier published versions retain their original inputs.'); }
+      if (action==='reset') { state=M.createBase();loanId=state.loans[0].id;investorId=state.investors[0].id;toast('Restored the initial synthetic November close.'); }
+      if (action==='draft') { state=M.selectSnapshot(state,null);role='manager'; }
+      if (action==='export') exportRecord();
+      if (action==='print') { window.print();return; }
+      render();
+    } catch(e) {toast(e.message||'The action could not complete.');}
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button,a');if(!b)return;
+    if(b.dataset.view)navigate(b.dataset.view);
+    if(b.dataset.go)navigate(b.dataset.go);
+    if(b.dataset.loan){loanId=b.dataset.loan;navigate('loans');}
+    if(b.dataset.action)act(b.dataset.action);
+    if(b.dataset.snapshot){state=M.selectSnapshot(state,b.dataset.snapshot);render();}
+    if(b.dataset.source){const s=M.calculate(state).sources.find(x=>x.id===b.dataset.source)||state.sources.find(x=>x.id===b.dataset.source);openRecord(s?s.label:b.dataset.source,s||{missing:b.dataset.source});}
+    if(b.dataset.event){const ev=state.events.find(x=>x.id===b.dataset.event);openRecord(ev?ev.id:b.dataset.event,ev||{});}
+  });
+  document.addEventListener('change',e=>{
+    if(e.target.id==='investor-select'){investorId=e.target.value;render();}
+    if(e.target.id==='snapshot-select'){state=M.selectSnapshot(state,e.target.value||null);render();}
+    if(e.target.id==='role-select'){role=e.target.value;if(role==='investor'){state=M.selectSnapshot(state,latestSnapshot().id);view='statements';location.hash='statements';}render();}
+  });
+  document.getElementById('close-dialog').addEventListener('click',()=>document.getElementById('detail-dialog').close());
+  document.getElementById('export-button').addEventListener('click',exportRecord);
+  document.getElementById('import-button').addEventListener('click',()=>document.getElementById('import-file').click());
+  document.getElementById('import-file').addEventListener('change',async e=>{
+    const file=e.target.files[0];if(!file)return;
+    try {if(file.size>1000000)throw new Error('This demonstration accepts records smaller than 1 MB.');const next=M.importBundle(await file.text());state=next;loanId=state.loans[0].id;investorId=state.investors[0].id;render();toast('Opened and recomputed the synthetic record. Saved totals were not treated as authoritative.');}catch(err){toast('Record rejected: '+err.message);}finally{e.target.value='';}
+  });
+  window.addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['overview','loans','statements','evidence','how-it-works'].includes(v)){view=v;render();}});
+  render();
+})();
+</script>
+</body>
+</html>
