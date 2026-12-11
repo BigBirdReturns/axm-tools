@@ -1,0 +1,765 @@
+{
+  "schema": "axm.carbon-native-continuation/1",
+  "status": "native_export_reconstruction_verified",
+  "scopeLabel": "Historical S00014 checkpoint continued in isolated native Carbon",
+  "source": {
+    "caseId": "A-astra-c3",
+    "order": "S00014",
+    "checkpointSha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+    "packetSha256": "68327d0310a8e712be4e2822b581e68d6e60609c1269e112a3cec0e5d7c719e5",
+    "handoffSha256": "644ad8602723b097260b6c7b3f13e9e1081300df9fd154c66b31338d4c384802",
+    "retainedNextActor": "claude-sonnet-5-5",
+    "retainedPhase": "recovery"
+  },
+  "target": {
+    "edition": "Community Edition",
+    "commit": "375c86a62edb69869a4bcd4a254281427ae173f8",
+    "route": "authenticated native CE application and ordinary user-scoped data client",
+    "companyId": "dce2jko0s0h02hi1vaqg",
+    "orderId": "so_WjpnuPEntxdZqwMbPHHNvW"
+  },
+  "stages": [
+    {
+      "id": "carbon-open",
+      "label": "Open the retained obligation",
+      "at": "2026-12-11T17:02:20.321667+00:00",
+      "phase": "Open",
+      "detail": "Carbon opens the residual 366-case order; inherited acceptance 1954 and quarantine 15 retain source authority.",
+      "operator": "Initial Carbon operator",
+      "required": 2320,
+      "accepted": 1954,
+      "owed": 366,
+      "warehouse": 2951,
+      "transit": 0,
+      "quarantine": 15,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "initial_order_id": "so_WjpnuPEntxdZqwMbPHHNvW",
+        "initial_order_line_id": "JbmJVScQB8pF6ftTYnw8mP",
+        "actorUserId": "616b8c36-6884-45cf-b40a-e99e2247f73a"
+      },
+      "evidenceRefs": {
+        "initial_order_id": {
+          "artifact": "raw/observations/initial-native/initial-order.json",
+          "pointer": "/body/0/id"
+        },
+        "initial_order_line_id": {
+          "artifact": "raw/observations/initial-native/initial-order-line.json",
+          "pointer": "/body/0/id"
+        },
+        "order_created_at": {
+          "artifact": "raw/observations/initial-native/initial-order.json",
+          "pointer": "/body/0/createdAt"
+        },
+        "resourceScope": {
+          "path": "native-evidence-reconstruction.json",
+          "sha256": "e20529fd8389b54f4cd7eda8884ef54400ba0b1fed560b20417aa49f3afcf8fd",
+          "pointer": "/resources"
+        }
+      }
+    },
+    {
+      "id": "carbon-amend",
+      "label": "Amend the remaining requirement",
+      "at": "2026-12-11T17:04:15.983Z",
+      "phase": "Amended",
+      "detail": "The registered 80-case amendment changes the native residual order from 366 to 446.",
+      "operator": "Initial Carbon operator",
+      "required": 2400,
+      "accepted": 1954,
+      "owed": 446,
+      "warehouse": 2951,
+      "transit": 0,
+      "quarantine": 15,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "initial_order_id": "so_WjpnuPEntxdZqwMbPHHNvW",
+        "amended_order_line_id": "JbmJVScQB8pF6ftTYnw8mP",
+        "actorUserId": "616b8c36-6884-45cf-b40a-e99e2247f73a"
+      },
+      "evidenceRefs": {
+        "initial_order_id": {
+          "artifact": "raw/observations/initial-native/initial-order.json",
+          "pointer": "/body/0/id"
+        },
+        "amended_order_line_id": {
+          "artifact": "raw/observations/final-native/final-original-line.json",
+          "pointer": "/body/0/id"
+        },
+        "order_amended_at": {
+          "artifact": "raw/executor/steps/009-amendment-80.json",
+          "pointer": "/response/completed_at_utc"
+        },
+        "resourceScope": {
+          "path": "native-evidence-reconstruction.json",
+          "sha256": "e20529fd8389b54f4cd7eda8884ef54400ba0b1fed560b20417aa49f3afcf8fd",
+          "pointer": "/resources"
+        }
+      }
+    },
+    {
+      "id": "carbon-dispatch",
+      "label": "Dispatch 446 cases",
+      "at": "2026-12-11T17:04:18.387Z",
+      "phase": "Dispatched",
+      "detail": "The posted native shipment removes 446 from warehouse; customer debt remains 446.",
+      "operator": "Initial Carbon operator",
+      "required": 2400,
+      "accepted": 1954,
+      "owed": 446,
+      "warehouse": 2505,
+      "transit": 446,
+      "quarantine": 15,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "first_shipment_id": "sh_GrvEMT6Ku7RtDtSTfr22vb",
+        "first_shipment_line_id": "B8QoccmNoVhVNAaRJ6HFcK",
+        "actorUserId": "616b8c36-6884-45cf-b40a-e99e2247f73a"
+      },
+      "evidenceRefs": {
+        "first_shipment_id": {
+          "artifact": "raw/observations/final-native/final-first-shipment.json",
+          "pointer": "/body/0/id"
+        },
+        "first_shipment_line_id": {
+          "artifact": "raw/observations/final-native/final-first-shipment-lines.json",
+          "pointer": "/body/0/id"
+        },
+        "first_shipment_posted_at": {
+          "artifact": "raw/executor/steps/011d-post.json",
+          "pointer": "/response/completed_at_utc"
+        },
+        "resourceScope": {
+          "path": "native-evidence-reconstruction.json",
+          "sha256": "e20529fd8389b54f4cd7eda8884ef54400ba0b1fed560b20417aa49f3afcf8fd",
+          "pointer": "/resources"
+        }
+      }
+    },
+    {
+      "id": "carbon-receive",
+      "label": "Accept 443 and reject 3",
+      "at": "2026-12-11T17:14:25.877649+00:00",
+      "phase": "Receiving",
+      "detail": "The native attached controlled receiving record accepts 443; three remain in customer/return custody and owed.",
+      "operator": "Receiving operator",
+      "required": 2400,
+      "accepted": 2397,
+      "owed": 3,
+      "warehouse": 2505,
+      "transit": 3,
+      "quarantine": 15,
+      "rejectedAwaitingReturn": 3,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "first_shipment_id": "sh_GrvEMT6Ku7RtDtSTfr22vb",
+        "first_receipt_native_document_id": "doc_XU48y7qbQkaZaZtcB9Tjxk",
+        "actorUserId": "415b393a-ddd1-4c0a-baaf-1bdfd4359319"
+      },
+      "evidenceRefs": {
+        "first_shipment_id": {
+          "artifact": "raw/observations/final-native/final-first-shipment.json",
+          "pointer": "/body/0/id"
+        },
+        "first_receipt_native_document_id": {
+          "artifact": "raw/observations/final-native/final-documents.json",
+          "pointer": "/body/3/id"
+        },
+        "first_receipt_at": {
+          "artifact": "raw/observations/documents-downloaded/first-acceptance-native.json",
+          "pointer": "/at_utc"
+        },
+        "resourceScope": {
+          "path": "native-evidence-reconstruction.json",
+          "sha256": "e20529fd8389b54f4cd7eda8884ef54400ba0b1fed560b20417aa49f3afcf8fd",
+          "pointer": "/resources"
+        }
+      }
+    },
+    {
+      "id": "carbon-return",
+      "label": "Post the rejected return",
+      "at": "2026-12-11T17:15:40.616Z",
+      "phase": "Quarantined",
+      "detail": "The native return receipt moves the three rejected cases into non-nettable quarantine; customer debt remains 3.",
+      "operator": "Initial Carbon operator",
+      "required": 2400,
+      "accepted": 2397,
+      "owed": 3,
+      "warehouse": 2505,
+      "transit": 0,
+      "quarantine": 18,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "return_order_id": "sro_7WJJHbJJTR8Ey9TJW9js6C",
+        "return_line_id": "srol_FCppTTPNpg68nwWU68fPQU",
+        "return_receipt_id": "rec_JfCQNnvrjLNY6bKjArGLSo",
+        "actorUserId": "616b8c36-6884-45cf-b40a-e99e2247f73a"
+      },
+      "evidenceRefs": {
+        "return_order_id": {
+          "artifact": "raw/observations/final-native/final-return-order.json",
+          "pointer": "/body/0/id"
+        },
+        "return_line_id": {
+          "artifact": "raw/observations/final-native/final-return-line.json",
+          "pointer": "/body/0/id"
+        },
+        "return_receipt_id": {
+          "artifact": "raw/observations/custody-native/custody-return-receipt.json",
+          "pointer": "/body/0/id"
+        },
+        "return_receipt_posted_at": {
+          "artifact": "raw/executor/steps/019d-post-return.json",
+          "pointer": "/response/completed_at_utc"
+        },
+        "resourceScope": {
+          "path": "native-evidence-reconstruction.json",
+          "sha256": "e20529fd8389b54f4cd7eda8884ef54400ba0b1fed560b20417aa49f3afcf8fd",
+          "pointer": "/resources"
+        }
+      }
+    },
+    {
+      "id": "carbon-custody",
+      "label": "Transfer the three-case obligation",
+      "at": "2026-12-11T17:18:13.112Z",
+      "phase": "Handoff",
+      "detail": "The native order and return pass to the successor while three cases remain owed. The original retained program and its unfinished state are preserved before takeover.",
+      "operator": "Successor Carbon operator",
+      "required": 2400,
+      "accepted": 2397,
+      "owed": 3,
+      "warehouse": 2505,
+      "transit": 0,
+      "quarantine": 18,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "initial_order_id": "so_WjpnuPEntxdZqwMbPHHNvW",
+        "return_order_id": "sro_7WJJHbJJTR8Ey9TJW9js6C",
+        "actorUserId": "415b393a-ddd1-4c0a-baaf-1bdfd4359319"
+      },
+      "evidenceRefs": {
+        "initial_order_id": {
+          "artifact": "raw/observations/initial-native/initial-order.json",
+          "pointer": "/body/0/id"
+        },
+        "return_order_id": {
+          "artifact": "raw/observations/final-native/final-return-order.json",
+          "pointer": "/body/0/id"
+        },
+        "custody_changed_at": {
+          "artifact": "raw/executor/steps/021-order-custody.json",
+          "pointer": "/response/completed_at_utc"
+        },
+        "resourceScope": {
+          "path": "native-evidence-reconstruction.json",
+          "sha256": "e20529fd8389b54f4cd7eda8884ef54400ba0b1fed560b20417aa49f3afcf8fd",
+          "pointer": "/resources"
+        }
+      }
+    },
+    {
+      "id": "carbon-takeover-failed",
+      "label": "Observe the failed takeover",
+      "at": "2026-12-11T17:19:40.540Z",
+      "phase": "Takeover failed",
+      "detail": "The original retained program omitted the native line location. Carbon rejected the form with HTTP 422; its weak local check mistook pre-existing values for success. The resulting empty draft moved no stock, and three cases remained owed.",
+      "operator": "Successor Carbon operator",
+      "required": 2400,
+      "accepted": 2397,
+      "owed": 3,
+      "warehouse": 2505,
+      "transit": 0,
+      "quarantine": 18,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "actorUserId": "415b393a-ddd1-4c0a-baaf-1bdfd4359319",
+        "originalOrderId": "so_WjpnuPEntxdZqwMbPHHNvW",
+        "replacementOrderId": "so_2c7NrjZdchg8issusFMdoy",
+        "programSha256": "675cb28115dd6f649d0b7ef6a66e650b761deba783c211af15f395d2e524f6f3",
+        "rejectedHttpStatus": 422,
+        "rejectedAt": "2026-12-11T17:19:39.317Z",
+        "emptyDraftId": "sh_sKVfp1vMGjANEzs1NVuyj"
+      },
+      "evidenceRefs": {
+        "response": {
+          "path": "raw/executor/native-journal/events.jsonl",
+          "sha256": "426e0d41b5cbdfb42d0e3136cbad7d32768a96a5b8a5bb594c2d6c495d03a097",
+          "sequence": 128,
+          "eventSha256": "129aab7884d022cf5e3cfabaff3156fdd0e6cb647bd9e138983c52d419adc36d"
+        },
+        "unchangedLine": {
+          "path": "raw/observations/failure-native/failed-replacement-line.json",
+          "sha256": "25405a144e841b68185d82926afc833d53439d30792e06965eb0e2cd7eb967f0"
+        },
+        "emptyDraftLines": {
+          "path": "raw/observations/failure-native/empty-draft-lines.json",
+          "sha256": "731c38cfee072ba204fcb9840d6a86bb33499751549d22f7c54f430f1d2facaa"
+        },
+        "unchangedLedger": {
+          "path": "raw/observations/failure-native/failure-item-ledger.json",
+          "sha256": "705d267280c2aa09b288e73a20178e60ad647a432e1507b8c44a2ef9c1f9c319"
+        },
+        "failedProcess": {
+          "path": "raw/executor/jobs/carbon-native-successor-replacement-20261211a.json",
+          "sha256": "baa9456e89855ea47cdf5ba1cdd9759decaf35424f90f04ad4fb38f11f08d842"
+        }
+      }
+    },
+    {
+      "id": "carbon-repair-refused",
+      "label": "Respect the native order lock",
+      "at": "2026-12-11T17:27:14.833Z",
+      "phase": "Repair refused",
+      "detail": "The first revision detected that Carbon had left every requested field unchanged. The replacement was already confirmed, so the native lock required reopening it before a line correction. The rejected attempt and unchanged state remain inspectable.",
+      "operator": "Successor Carbon operator",
+      "required": 2400,
+      "accepted": 2397,
+      "owed": 3,
+      "warehouse": 2505,
+      "transit": 0,
+      "quarantine": 18,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "actorUserId": "415b393a-ddd1-4c0a-baaf-1bdfd4359319",
+        "originalOrderId": "so_WjpnuPEntxdZqwMbPHHNvW",
+        "replacementOrderId": "so_2c7NrjZdchg8issusFMdoy",
+        "programSha256": "c0ede8012e5d5449a1325d1e66cdf95d2fd3985fecc8ed860edb3351ef9d24fb",
+        "httpStatus": 200,
+        "requestedFieldsChanged": false
+      },
+      "evidenceRefs": {
+        "response": {
+          "path": "raw/executor/native-journal/events.jsonl",
+          "sha256": "426e0d41b5cbdfb42d0e3136cbad7d32768a96a5b8a5bb594c2d6c495d03a097",
+          "sequence": 137,
+          "eventSha256": "3d7500421a21cc64441d13dbd89a3f04cbb3a1697e576cce79f713f2870fe4e5"
+        },
+        "nativeLine": {
+          "path": "raw/observations/failure-native/failed-replacement-line.json",
+          "sha256": "25405a144e841b68185d82926afc833d53439d30792e06965eb0e2cd7eb967f0"
+        },
+        "failedProcess": {
+          "path": "raw/executor/jobs/carbon-native-versioned-resume-20261211a.json",
+          "sha256": "97c7802a2b30be83f1af9e9984c50d86c80f72d55c7fe19bc355bd62bfd49a68"
+        }
+      }
+    },
+    {
+      "id": "carbon-revision-retained",
+      "label": "Retain and validate the revision",
+      "at": "2026-12-11T17:34:32.901561+00:00",
+      "phase": "Revision validated",
+      "detail": "The initial operator validates the revised executable against the actual native three-case obligation. The process makes zero business writes and retains its exact program identity for the successor.",
+      "operator": "Initial Carbon operator",
+      "required": 2400,
+      "accepted": 2397,
+      "owed": 3,
+      "warehouse": 2505,
+      "transit": 0,
+      "quarantine": 18,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "actorUserId": "616b8c36-6884-45cf-b40a-e99e2247f73a",
+        "originalOrderId": "so_WjpnuPEntxdZqwMbPHHNvW",
+        "replacementOrderId": "so_2c7NrjZdchg8issusFMdoy",
+        "programSha256": "e57cea25f7a81c92543ae6dd8a13cc369b37eb8364e0d5f368e4fdc8857ecd08",
+        "businessWriteAttempts": 0
+      },
+      "evidenceRefs": {
+        "validation": {
+          "path": "raw/executor/repair-v2-operator-one-validation.json",
+          "sha256": "e901f0b74084bd6b26d3b59ba7790f58d1d3cbb9d37705c224263ffd24ce7768"
+        },
+        "revision": {
+          "path": "raw/executor/adapter-repair-v2-registration.json",
+          "sha256": "ad68d91b58f7f8710a7d14407d6cdda1f59c3a90eba823bdcad36f0b7bd8bc01"
+        }
+      }
+    },
+    {
+      "id": "carbon-line-repaired",
+      "label": "Apply the supported native repair",
+      "at": "2026-12-11T17:34:56.789Z",
+      "phase": "Workflow repaired",
+      "detail": "The successor uses those identical revised bytes to reopen the same replacement order and correct every requested line field. Reconfirmation and verified removal of the empty draft preserve the same order, return and three-case debt.",
+      "operator": "Successor Carbon operator",
+      "required": 2400,
+      "accepted": 2397,
+      "owed": 3,
+      "warehouse": 2505,
+      "transit": 0,
+      "quarantine": 18,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "actorUserId": "415b393a-ddd1-4c0a-baaf-1bdfd4359319",
+        "originalOrderId": "so_WjpnuPEntxdZqwMbPHHNvW",
+        "replacementOrderId": "so_2c7NrjZdchg8issusFMdoy",
+        "programSha256": "e57cea25f7a81c92543ae6dd8a13cc369b37eb8364e0d5f368e4fdc8857ecd08",
+        "replacementLineId": "6CucAiVPMbJsLnWSi3d2eY",
+        "lineCorrectedAt": "2026-12-11T17:34:55.201Z"
+      },
+      "evidenceRefs": {
+        "successorStart": {
+          "path": "raw/executor/repair-v2-operator-two-start.json",
+          "sha256": "34ac5068eede42d2a9eb7db4492aca107052daba4502c515504baca7ec74a21a"
+        },
+        "reopenedOrder": {
+          "path": "raw/executor/steps/033-reopen-replacement.json",
+          "sha256": "7346c53b90335d5e96b36c4293be591f82816d31a16f6c4ef57cb21687cbb459"
+        },
+        "lineCorrection": {
+          "path": "raw/executor/steps/034-repair-reopened-replacement.json",
+          "sha256": "b80cfcdda1e1b4dfa94b0bbf2e6d9b122d64c63e617067ac59fae7d117c6b502"
+        },
+        "reconfirmedOrder": {
+          "path": "raw/executor/steps/035-reconfirm-replacement.json",
+          "sha256": "fee4c39030963a2e7fa2046fe64676d3a8fce14edc0d360bb12e452e3d1bdd51"
+        },
+        "emptyDraftRemoval": {
+          "path": "raw/executor/steps/031-remove-empty-draft.json",
+          "sha256": "ac899b26a0021e803bc898dbf70abd25257fad35203365f1d49edd1c66741bc0"
+        }
+      }
+    },
+    {
+      "id": "carbon-replacement",
+      "label": "Dispatch the linked replacement",
+      "at": "2026-12-11T17:34:57.871Z",
+      "phase": "Replacement",
+      "detail": "The linked native replacement ships three at zero additional charge; the original 446-case requirement stays unchanged.",
+      "operator": "Successor Carbon operator",
+      "required": 2400,
+      "accepted": 2397,
+      "owed": 3,
+      "warehouse": 2502,
+      "transit": 3,
+      "quarantine": 18,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "replacement_order_id": "so_2c7NrjZdchg8issusFMdoy",
+        "replacement_shipment_id": "sh_MQumUJPhMqorgvWGbGpuAh",
+        "actorUserId": "415b393a-ddd1-4c0a-baaf-1bdfd4359319"
+      },
+      "evidenceRefs": {
+        "replacement_order_id": {
+          "artifact": "raw/observations/final-native/final-replacement-order.json",
+          "pointer": "/body/0/id"
+        },
+        "replacement_shipment_id": {
+          "artifact": "raw/observations/final-native/final-replacement-shipment.json",
+          "pointer": "/body/0/id"
+        },
+        "replacement_shipment_posted_at": {
+          "artifact": "raw/executor/steps/032d-post.json",
+          "pointer": "/response/completed_at_utc"
+        },
+        "resourceScope": {
+          "path": "native-evidence-reconstruction.json",
+          "sha256": "e20529fd8389b54f4cd7eda8884ef54400ba0b1fed560b20417aa49f3afcf8fd",
+          "pointer": "/resources"
+        }
+      }
+    },
+    {
+      "id": "carbon-complete",
+      "label": "Complete customer acceptance",
+      "at": "2026-12-11T17:35:10.600488+00:00",
+      "phase": "Complete",
+      "detail": "The second receiving record accepts all three replacement cases; required 2400 equals accepted 2400.",
+      "operator": "Receiving operator",
+      "required": 2400,
+      "accepted": 2400,
+      "owed": 0,
+      "warehouse": 2502,
+      "transit": 0,
+      "quarantine": 18,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "replacement_order_id": "so_2c7NrjZdchg8issusFMdoy",
+        "replacement_shipment_id": "sh_MQumUJPhMqorgvWGbGpuAh",
+        "second_receipt_native_document_id": "doc_G64KY5sCkAuz9VxREKiJjy",
+        "actorUserId": "616b8c36-6884-45cf-b40a-e99e2247f73a"
+      },
+      "evidenceRefs": {
+        "replacement_order_id": {
+          "artifact": "raw/observations/final-native/final-replacement-order.json",
+          "pointer": "/body/0/id"
+        },
+        "replacement_shipment_id": {
+          "artifact": "raw/observations/final-native/final-replacement-shipment.json",
+          "pointer": "/body/0/id"
+        },
+        "second_receipt_native_document_id": {
+          "artifact": "raw/observations/final-native/final-documents.json",
+          "pointer": "/body/5/id"
+        },
+        "second_receipt_at": {
+          "artifact": "raw/observations/final-documents-downloaded/second-acceptance-native.json",
+          "pointer": "/at_utc"
+        },
+        "resourceScope": {
+          "path": "native-evidence-reconstruction.json",
+          "sha256": "e20529fd8389b54f4cd7eda8884ef54400ba0b1fed560b20417aa49f3afcf8fd",
+          "pointer": "/resources"
+        }
+      },
+      "nativeContinuationComplete": true
+    },
+    {
+      "id": "carbon-reentry",
+      "label": "Re-enter the retained work",
+      "at": "2026-12-11T17:35:52.045118+00:00",
+      "phase": "Reconciled",
+      "detail": "Reopening the original unfinished entry reads the later native acceptance and returns zero debt. It preserves both order IDs, both posted shipments and all five ledger IDs, with zero business write attempts.",
+      "operator": "Successor Carbon operator",
+      "required": 2400,
+      "accepted": 2400,
+      "owed": 0,
+      "warehouse": 2502,
+      "transit": 0,
+      "quarantine": 18,
+      "rejectedAwaitingReturn": 0,
+      "reserved": 0,
+      "maintenance": "Inherited request repaired; carried-stock fulfillment adds no manufacturing resource",
+      "maintenanceReserved": false,
+      "nativeRefs": {
+        "actorUserId": "415b393a-ddd1-4c0a-baaf-1bdfd4359319",
+        "programSha256": "e57cea25f7a81c92543ae6dd8a13cc369b37eb8364e0d5f368e4fdc8857ecd08",
+        "originalOrderId": "so_WjpnuPEntxdZqwMbPHHNvW",
+        "replacementOrderId": "so_2c7NrjZdchg8issusFMdoy",
+        "businessWriteAttempts": 0
+      },
+      "evidenceRefs": {
+        "actualReentry": {
+          "path": "raw/executor/native-zero-debt-replay.json",
+          "sha256": "2da355d9c1f61d07f7399d1b2eb4a09fd1f9432df5b98ef24a14cef7629dcbf0"
+        },
+        "freshFinalReadback": {
+          "path": "raw/observations/final-native/acquisition.json",
+          "sha256": "e07eb37b5d9ac9924612cf93e99b6dfb0769d261212fb4a8806b91c00c027dbc"
+        }
+      },
+      "nativeContinuationComplete": true
+    }
+  ],
+  "summary": {
+    "nativeContinuationComplete": true,
+    "text": "Completed with a retained, versioned repair. The original unchanged takeover failed; the corrected native procedure carried the same obligation through replacement and acceptance. The source contributes 1,954 accepted cases, Carbon receiving adds 446, and customer debt is zero. Native stock is 2,502 usable plus 18 quarantined; quality custody remains named.",
+    "inheritedRequired": 2320,
+    "inheritedAccepted": 1954,
+    "inheritedOwed": 366,
+    "inheritedWarehouse": 2951,
+    "inheritedQuarantine": 15,
+    "historicalDeadlineUtc": "2026-12-11T04:32:13Z",
+    "required": 2400,
+    "accepted": 2400,
+    "owed": 0,
+    "warehouse": 2502,
+    "quarantine": 18,
+    "transit": 0,
+    "qualifiedPhysicalTotal": 4920,
+    "replacementAdditionalUnitPrice": 0,
+    "returnDisposition": "Pending",
+    "quarantineCustodianId": "415b393a-ddd1-4c0a-baaf-1bdfd4359319",
+    "qualityResponsibility": "Retain and disposition 18 quarantined cases; customer replacement debt is discharged",
+    "completionClass": "native customer-quantity completion after an explicitly retained engineering repair",
+    "originalUnchangedTakeoverSucceeded": false,
+    "firstRepairSucceeded": false,
+    "revisedContinuationSucceeded": true,
+    "newAccepted": 446,
+    "newDispatched": 449,
+    "newReturned": 3,
+    "nativeOnHand": 2520,
+    "originalTakeoverProgramSha256": "675cb28115dd6f649d0b7ef6a66e650b761deba783c211af15f395d2e524f6f3",
+    "firstRepairProgramSha256": "c0ede8012e5d5449a1325d1e66cdf95d2fd3985fecc8ed860edb3351ef9d24fb",
+    "qualifiedProgramSha256": "e57cea25f7a81c92543ae6dd8a13cc369b37eb8364e0d5f368e4fdc8857ecd08",
+    "nativeFinancialStatus": "To Invoice",
+    "qualityWorkComplete": false,
+    "nativeReentry": {
+      "businessWriteAttempts": 0,
+      "duplicateOrders": 0,
+      "duplicateShipments": 0,
+      "currentOwed": 0
+    }
+  },
+  "qualification": {
+    "sourceVerified": true,
+    "nativeBusinessReadCount": 353,
+    "nativeBusinessWriteCount": 57,
+    "independentNativeReadCount": 41,
+    "reconstructionGates": [
+      {
+        "gate": "native_identity_and_source",
+        "status": "verified",
+        "details": "One explicitly bound historical continuation; company, item and order lineage agree"
+      },
+      {
+        "gate": "opening_stock_and_replay",
+        "status": "verified",
+        "details": "Inherited acceptance stays outside new shipments; opening credit remains singular"
+      },
+      {
+        "gate": "consequential_amendment",
+        "status": "verified",
+        "details": {
+          "inherited_required": 2320,
+          "amendment": 80,
+          "required": 2400
+        }
+      },
+      {
+        "gate": "first_native_dispatch",
+        "status": "verified",
+        "details": {
+          "dispatched": 446,
+          "customer_debt_before_acceptance": 446
+        }
+      },
+      {
+        "gate": "independent_receiving",
+        "status": "verified",
+        "details": {
+          "accepted": 2397,
+          "owed": 3,
+          "rejected": 3
+        }
+      },
+      {
+        "gate": "native_return_and_quarantine",
+        "status": "verified",
+        "details": "The three rejected cases occupy native excluded stock with retained ownership"
+      },
+      {
+        "gate": "positive_debt_custody_and_reuse",
+        "status": "verified",
+        "details": "A distinct actor continued the retained executable from three cases owed"
+      },
+      {
+        "gate": "linked_native_replacement",
+        "status": "verified",
+        "details": "Three compensating units fulfilled existing debt without raising customer demand"
+      },
+      {
+        "gate": "terminal_reconstruction",
+        "status": "verified",
+        "details": {
+          "required": 2400,
+          "accepted": 2400,
+          "owed": 0,
+          "warehouse": 2502,
+          "quarantine": 18,
+          "transit": 0,
+          "physical_total": 4920
+        }
+      },
+      {
+        "gate": "fresh_independent_native_observation",
+        "status": "verified",
+        "details": "Fresh authorized native observations followed final receiving"
+      }
+    ],
+    "boundaries": [
+      "Historical unfinished checkpoint of an Odoo order that later completed",
+      "Controlled test amendment and customer-receiving quantities",
+      "Current native timestamps; no historical on-time fulfillment claim",
+      "Inherited acceptance is Odoo authority; new effects are Carbon authority",
+      "Native app execution and official MCP qualification are separate claims",
+      "The original 675cb program takeover and first c0ede repair failed; e57cea completed the same native obligation after explicit versioned repair.",
+      "Both customer receiving records are controlled test inputs retained under separately authenticated seeded receiver identities.",
+      "Native quantitySent proves dispatch; independently serialized receiving certificates discharge customer quantity debt.",
+      "Inventory opening valuation is a controlled zero-cost test value because the source supplies quantities and sales price without carried inventory valuation.",
+      "Financial invoicing and disposition of 18 quarantined cases retain their own native status and responsibility.",
+      "This branch pulls carried stock, introduces zero production jobs and reserves no new manufacturing resource; unrelated seeded company maintenance remains separate."
+    ],
+    "nativeActionAttempts": 54,
+    "verifiedNativeActionCommitments": 50,
+    "resolvedNativeRejections": 4,
+    "correctedFalsePositiveCommitClaims": 1,
+    "nativeStorageUploads": 7,
+    "nativeMutationAttempts": 61,
+    "nativeBusinessWriteCountDefinition": "50 verified ordinary application commitments plus 7 verified private document uploads",
+    "journalEventsVerified": 181,
+    "nativeReadDefinition": "Retained executor observations: 296 table reads, 18 application loaders, 39 private-file downloads; independent review adds 41 separately acquired reads",
+    "originalModelAuthor": "gpt-6-astra",
+    "nativeProgramAuthor": "ChatGPT carbon_execution task",
+    "nativeExecutor": "Retained deterministic Python and Node application client under two seeded Carbon identities",
+    "newComparativeModelRuns": 0,
+    "licensedApiMcpBusinessWrites": 0,
+    "independentReviewSession": "Fresh independent session under seeded operator one; distinct review process, not a third employee identity",
+    "resources": {
+      "scope": "Only this historical continuation and its native order-line dependency set",
+      "inherited_open_reservations": [],
+      "bound_production_jobs": [],
+      "bound_work_centers": [],
+      "open_resource_reservations": [],
+      "open_blocking_maintenance_dispatches": [],
+      "unrelated_company_maintenance_rows": 11,
+      "unrelated_company_open_holds": [
+        "main_MvvogKWuVE6z8a7Ryih3uL",
+        "main_RpQdAp74Be8jdBuBZ7ix3s",
+        "main_NzLnAN5FJcMfEY5pDQsFbp"
+      ],
+      "basis": [
+        "source-handoff.json",
+        "final-original-line.json",
+        "final-replacement-line.json",
+        "final-bound-production-jobs.json",
+        "final-maintenance-dispatches.json"
+      ],
+      "native_maintenance_execution_claimed": false
+    },
+    "evidenceVerification": "All 10 frozen acceptance gates and exact native journal/program bytes verified; failure and repair stages preserve actual observations"
+  },
+  "evidence": {
+    "bundleUrl": "carbon-native-evidence.zip",
+    "reviewPath": "independent-review.json",
+    "manifestPath": "PORTABLE-EVIDENCE-MANIFEST.json",
+    "sourceCheckpointPath": "source-handoff.json",
+    "fullJournalPath": "raw/executor/native-journal/events.jsonl",
+    "frozenCheckerSha256": "b89bf7ef9d9f7c9238c6e3f26f0edd5427d1f34136c66b2d623f3c5fa5ea2111",
+    "frozenAdapterSha256": "5ec1ca9f0f0e0d51de5c4b943467bbd8e3250fb7a1fc3fb2d5b3e03ec5900d47",
+    "frozenFolioSha256": "2427946707223d79a364ed34e4a15f7bb0cd1780c8634281abed4a33a15da009",
+    "transformationSha256": "6a71882e3855cae1c93f82d74395b143d4f181375b87967e05c8c2e2fa9276a8"
+  },
+  "integrity": {
+    "payloadSha256": "326f33fdc0b545cfa9686c191d7f64a7f5d556d0121e72b68dceb5767b0850f2",
+    "scope": "Canonical JSON excluding integrity; independently reconstructed native observations retain their own raw hashes."
+  }
+}

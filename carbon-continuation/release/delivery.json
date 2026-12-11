@@ -1,0 +1,62 @@
+{
+  "schema": "axm.carbon-complete-delivery/1",
+  "source_checkpoint_sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+  "site_commit": "8fdfe30866477d95875e204d967b65db2798986d",
+  "native_customer_quantity_complete": true,
+  "connected_experience_verified": true,
+  "actual_portable_continuation_verified": true,
+  "publication_verified": true,
+  "external_recipient_access": "awaiting_authorized_audience_choice",
+  "artifacts": [
+    {
+      "role": "carbon_receipt",
+      "path": "carbon-receipt.json",
+      "sha256": "7fdc33995f5dac79ac6610749a6dfdbec8fd002181336685a9de635e8ef2ba1d"
+    },
+    {
+      "role": "native_qualification",
+      "path": "independent-review.json",
+      "sha256": "4644aad6fa1f6de4bcb793085913af999605c57639321248a1f3dcd4863854a5"
+    },
+    {
+      "role": "browser_review",
+      "path": "browser-review.json",
+      "sha256": "5337155bbb82e757f94cbf324b4921c936d7b888062faaaf7eec864aacead178"
+    },
+    {
+      "role": "portable_html",
+      "path": "AXM_Carbon_Continuation.html",
+      "sha256": "031d5c8fdbf5a5db58f4c789d48bc8bd86c8a15e26c12ebe70c781b131148d48"
+    },
+    {
+      "role": "portable_review",
+      "path": "portable-review.json",
+      "sha256": "42a6a5f9d9646cda68d0be54cda98871cc7a42f16b6e07a9a010e539fbd30b86"
+    },
+    {
+      "role": "publication",
+      "path": "publication.json",
+      "sha256": "181bdaedfa64c0a403d3f79638fc41ea4356ab98ba44fc93104fb49675fc5155"
+    },
+    {
+      "role": "external_access",
+      "path": "external-access.json",
+      "sha256": "2d5dd3cbf4971d3b5b62f9710cbb59f6a65cc7e1b421c59ea6a3c78e28af863e"
+    },
+    {
+      "role": "owner_readback",
+      "path": "owner-publication-readback.json",
+      "sha256": "5efc4a3f2413e5cacbff65013b01e47a702be1cd4a5ca2a4dbd6cdd54a7110db"
+    },
+    {
+      "role": "native_work_and_evidence",
+      "path": "AXM_Carbon_Work_and_Evidence.zip",
+      "sha256": "de1af84418cefd5ccc80de3e2b7571c43487a5cdb637005dba543e3357fd234a"
+    },
+    {
+      "role": "current_handoff",
+      "path": "AXM_Carbon_Handoff.json",
+      "sha256": "d2e58ba5032c8610e920005939eb959f08fd3c6e47995d16a3a858821b118f32"
+    }
+  ]
+}

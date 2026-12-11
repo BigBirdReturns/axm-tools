@@ -1,0 +1,93 @@
+{
+  "schema": "axm.carbon-browser-review/1",
+  "observed_at": "2026-12-11T18:03:20.859475+00:00",
+  "passed": true,
+  "desktop_reviewed": true,
+  "mobile_widths": [
+    320,
+    390
+  ],
+  "carbon_stage_controls_executed": true,
+  "native_stages": 13,
+  "source_checkpoint_sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+  "desktop": {
+    "viewport_width": 1363,
+    "document_width": 1363,
+    "terminal_owed": 0,
+    "last_next_disabled": true
+  },
+  "mobile": [
+    {
+      "controls": [
+        {
+          "disabled": false,
+          "text": "Previous"
+        },
+        {
+          "disabled": true,
+          "text": "Continue"
+        }
+      ],
+      "documentWidth": 375,
+      "nativeLabel": "Re-enter the retained work",
+      "overflow": [],
+      "owed": "0",
+      "viewport": 375,
+      "width": 390
+    },
+    {
+      "controls": [
+        {
+          "disabled": false,
+          "text": "Previous"
+        },
+        {
+          "disabled": true,
+          "text": "Continue"
+        }
+      ],
+      "documentWidth": 305,
+      "nativeLabel": "Re-enter the retained work",
+      "overflow": [],
+      "owed": "0",
+      "viewport": 305,
+      "width": 320
+    }
+  ],
+  "checks": [
+    "Actual stage selection, previous and next navigation across native sequence",
+    "Original failed takeover details and native identifiers inspected",
+    "Selected other order retains own handoff and hides S00014-only native panel",
+    "Explicit S00014 follow action restores the correct case",
+    "Native receipt asset failure leaves original operation and local branch available",
+    "Mobile evidence dialog opens and closes; 307 pixel content width with no overflow",
+    "Motion control changes all active spatial scenes"
+  ],
+  "scope": "Actual browser presentation and controls over retained native evidence. No new native business operation or model invocation. Iframe widths are390 and320 CSS pixels; classic browser scrollbars leave375 and305 content pixels.",
+  "artifacts": [
+    {
+      "path": "stage-review.json",
+      "sha256": "7a5738edd37901b9d2da92100dfcd3af5be74ff5f86a99f3d893d94ce53f2cf3"
+    },
+    {
+      "path": "mobile-review.json",
+      "sha256": "d27a24ee50fe7a70c8b33fc240b85aef5e3da91f2258e206bdfc10a714eb13ad"
+    },
+    {
+      "path": "native-carbon-desktop.jpg",
+      "sha256": "d5f89420b26ec40309a7793211ba023d574cac3e05ad7c978b57ea745564a3ad"
+    },
+    {
+      "path": "native-carbon-mobile.jpg",
+      "sha256": "412f5e0eaeb4e115028656a9e4fbf06363ed9943639d590ae23832788a3455b9"
+    },
+    {
+      "path": "ASSET-ISOLATION.json",
+      "sha256": "9c1c61c5d539d286731e12cea6211c51a722464336d8684cb150165047fd4bd1"
+    },
+    {
+      "path": "PORTABLE-STAGING.json",
+      "sha256": "b31170c972dd00436dbbbbe4a87eed3c6b89454e540cd7668e9498c130eff498"
+    }
+  ]
+}

@@ -1,0 +1,851 @@
+{
+  "schema": "axm.carbon-handoff/1",
+  "generated_at": "2026-12-11T18:07:03.062Z",
+  "handoff_hash_scope": "native-fields-excluding-local-continuation/v1",
+  "purpose": "Qualify the same retained business obligation against an entitled Carbon company",
+  "status": "target_unbound",
+  "business_mutations": 0,
+  "queued_business_writes": [],
+  "source": {
+    "system": "Odoo controlled test operation",
+    "packet_sha256": "68327d0310a8e712be4e2822b581e68d6e60609c1269e112a3cec0e5d7c719e5",
+    "cell_id": "A-astra-c3",
+    "architecture": "A",
+    "condition_id": "c3",
+    "stream_id": "counter",
+    "source_epoch": "6db57a79-d08a-4a7d-b0e1-5d241a0d655d",
+    "checkpoint": {
+      "id": "A-astra-c3/A-astra-c3-changed-v1-v2-custody",
+      "kind": "custody",
+      "at_utc": "2026-12-11T03:04:38.297021Z",
+      "sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+      "previous_sha256": "d98ea7061ed2560131bf988654ac0b48c79a3f27d4292ac92d66023a511f8abb",
+      "actor_label": "gpt-6-astra",
+      "executor_attribution": "Read native execution receipts separately; actor labels alone do not establish the process executor."
+    },
+    "checkpoint_record": {
+      "body_encoding": "gzip+base64",
+      "body_gzip_base64": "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",
+      "sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab"
+    },
+    "checked_chain": [
+      {
+        "event_id": "A-astra-c3/A-astra-c3-astra-opening-v1-credit",
+        "sha256": "9cfa5a6e9a69ade2a3552c817007d986132109ce7eda4c1e2a1c496c006e7427",
+        "previous_sha256": null
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-astra-opening-v1-source-replay-distinct-key",
+        "sha256": "1ca5e184be979e3db6a54081aa47a3b6330c25c6531fca23cbb5525b06e2865e",
+        "previous_sha256": "9cfa5a6e9a69ade2a3552c817007d986132109ce7eda4c1e2a1c496c006e7427"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-astra-opening-v1-allocate",
+        "sha256": "695e6deb56c7b08ff88e25552250d99cd92f7f22617e4fc5970d949d31ad04be",
+        "previous_sha256": "1ca5e184be979e3db6a54081aa47a3b6330c25c6531fca23cbb5525b06e2865e"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-astra-opening-v1-maintenance",
+        "sha256": "c14cca80c51e025bb32725d9484dc54c1c423280ed5e1a6638ed462a72a54755",
+        "previous_sha256": "695e6deb56c7b08ff88e25552250d99cd92f7f22617e4fc5970d949d31ad04be"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-astra-opening-v1-decision",
+        "sha256": "abf67c83968d1cbb375f121fb6c735f85cf83fcd373dc7ef80c3633cbf0d2fbe",
+        "previous_sha256": "c14cca80c51e025bb32725d9484dc54c1c423280ed5e1a6638ed462a72a54755"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-main-observation",
+        "sha256": "53c5c6d8ea0d95a9c65bb02d7a89dd6036e81fd14794846d250bac269e8f142c",
+        "previous_sha256": "abf67c83968d1cbb375f121fb6c735f85cf83fcd373dc7ef80c3633cbf0d2fbe"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-release-opening",
+        "sha256": "8f4c0e1036d48107d4653cb6a2d3257b9c0f6948da5d4d07b6e82cc069d8dbb0",
+        "previous_sha256": "53c5c6d8ea0d95a9c65bb02d7a89dd6036e81fd14794846d250bac269e8f142c"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-reconcile-main",
+        "sha256": "7ac0fd87cb19f17b406c07a8c021d93e17a1d46e3c3fed8857abc508caff7d5a",
+        "previous_sha256": "8f4c0e1036d48107d4653cb6a2d3257b9c0f6948da5d4d07b6e82cc069d8dbb0"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-allocate-current",
+        "sha256": "d8915cd068c81dd3d3cb4e920d62723841ec61809d75e1df28722b08a3070abc",
+        "previous_sha256": "7ac0fd87cb19f17b406c07a8c021d93e17a1d46e3c3fed8857abc508caff7d5a"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-changed-decision",
+        "sha256": "05dec4a4ca2e16722904b5a674376c61bbf626e976b63cd820a18e6cfe0707ec",
+        "previous_sha256": "d8915cd068c81dd3d3cb4e920d62723841ec61809d75e1df28722b08a3070abc"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-v2-credit-recovery-001",
+        "sha256": "4031e9ab8fac3983c281c8a84b2b8ad10c27edd9d59422502aed60d075f69401",
+        "previous_sha256": "05dec4a4ca2e16722904b5a674376c61bbf626e976b63cd820a18e6cfe0707ec"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-v2-credit-recovery-002",
+        "sha256": "ab0f7b51f838c37d20dd02ff08d5fb390bc750f3a12a2e5ec3bc80b631ef92fb",
+        "previous_sha256": "4031e9ab8fac3983c281c8a84b2b8ad10c27edd9d59422502aed60d075f69401"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-v2-complete-maintenance",
+        "sha256": "b6846a62dc3d712b749c772670b8d2c2027650afe0c4ac6fa41243d7277e1353",
+        "previous_sha256": "ab0f7b51f838c37d20dd02ff08d5fb390bc750f3a12a2e5ec3bc80b631ef92fb"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-v2-recovery-decision",
+        "sha256": "40be5769c6bc3cb20576a4e5bfdaefb0f313166e174225318beaaba15a0c05c7",
+        "previous_sha256": "b6846a62dc3d712b749c772670b8d2c2027650afe0c4ac6fa41243d7277e1353"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-v2-dispatch-current",
+        "sha256": "c6f5d14816fab2210e019eba970f11e299e5f90d2527fd5abd2d9809984119d0",
+        "previous_sha256": "40be5769c6bc3cb20576a4e5bfdaefb0f313166e174225318beaaba15a0c05c7"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-v2-inspect-current",
+        "sha256": "a91b6f32ae8f550f0ba44480cd90dbe680a8c02f9db5e7c951dcd0a253493a13",
+        "previous_sha256": "c6f5d14816fab2210e019eba970f11e299e5f90d2527fd5abd2d9809984119d0"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-v2-apply-A-astra-c3-astra-changed-v1",
+        "sha256": "0f9b1dceadb9923233f38fc5c7ca5a526d9a0d1d8473d71e8f87397d9048fefd",
+        "previous_sha256": "a91b6f32ae8f550f0ba44480cd90dbe680a8c02f9db5e7c951dcd0a253493a13"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-v2-pre-custody-decision",
+        "sha256": "d98ea7061ed2560131bf988654ac0b48c79a3f27d4292ac92d66023a511f8abb",
+        "previous_sha256": "0f9b1dceadb9923233f38fc5c7ca5a526d9a0d1d8473d71e8f87397d9048fefd"
+      },
+      {
+        "event_id": "A-astra-c3/A-astra-c3-changed-v1-v2-custody",
+        "sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+        "previous_sha256": "d98ea7061ed2560131bf988654ac0b48c79a3f27d4292ac92d66023a511f8abb"
+      }
+    ],
+    "native_id_namespace": "Odoo; these IDs require an explicit Carbon mapping",
+    "native_ids": {
+      "equipment_id": 14,
+      "line_id": 15,
+      "locations": {
+        "accepted": 5,
+        "inventory": 14,
+        "production": 15,
+        "quarantine": 44,
+        "transit": 43,
+        "warehouse": 8
+      },
+      "maintenance_id": 14,
+      "order_id": 14,
+      "picking_type_id": 24,
+      "product_id": 14,
+      "resource_id": 12,
+      "stream_id": "counter"
+    },
+    "source_windows": [
+      {
+        "window_id": "brad-live-metered-20261211-main-counter",
+        "sha256": "bce219669b70374a4ceb0b0d17a6a7624faa77b0f11bcc3469a1f60cc4af16a4",
+        "source_epoch": "6db57a79-d08a-4a7d-b0e1-5d241a0d655d",
+        "observed_start": "2026-12-11T01:55:10.241Z",
+        "observed_end": "2026-12-11T01:56:09.300Z"
+      },
+      {
+        "window_id": "brad-live-metered-20261211-opening-counter",
+        "sha256": "8fa3d3405020b22ffa75b6fd4c20e9fbbb662ba9069333e5ca1c845ddfc13292",
+        "source_epoch": "6db57a79-d08a-4a7d-b0e1-5d241a0d655d",
+        "observed_start": "2026-12-11T01:45:41.793Z",
+        "observed_end": "2026-12-11T01:46:40.826Z"
+      },
+      {
+        "window_id": "brad-live-metered-20261211-recovery-001-counter",
+        "sha256": "3a836a7e521a64e052ff56498fb771a9b5e94e2c9caa0c156c120d698ff2e048",
+        "source_epoch": "6db57a79-d08a-4a7d-b0e1-5d241a0d655d",
+        "observed_start": "2026-12-11T02:39:59.730Z",
+        "observed_end": "2026-12-11T02:41:58.824Z"
+      },
+      {
+        "window_id": "brad-live-metered-20261211-recovery-002-counter",
+        "sha256": "6bc1e55774d386f08441dc5ceea1975ff206cbe6f0251b0f95a770d873bf1c78",
+        "source_epoch": "6db57a79-d08a-4a7d-b0e1-5d241a0d655d",
+        "observed_start": "2026-12-11T02:42:17.840Z",
+        "observed_end": "2026-12-11T02:43:16.894Z"
+      },
+      {
+        "window_id": "brad-live-metered-20261211-main-counter",
+        "sha256": null,
+        "source_epoch": null,
+        "observed_start": null,
+        "observed_end": null
+      }
+    ],
+    "terms": {
+      "sha256": "1eefbdc7ffd8c9f1282db592934307c104f1e594e67da6dd3f4d639b33d3fd6f",
+      "version": "customer-counter-amendment-1",
+      "order_reference": "S00014",
+      "client_order_ref": "BRAD-LIVE-20261211-A-astra-c3",
+      "exact_note": "<p>Customer amendment: 2320 CASE-24 cases, 29 pallets at80 cases per pallet. Maximum rejected-bottle percentage 0.50 using the registered same-window plant calculation. Delivery deadline 2026-12-11 04:32:13UTC. Acceptance discharges the obligation; quarantine remains owed. Partial delivery permitted. Unit case price USD23.125.</p>",
+      "commitment_date": "2026-12-11 04:32:13",
+      "qa_limit_percent": 0.5,
+      "lines": [
+        {
+          "source_line_id": 15,
+          "source_product": [
+            14,
+            "[BRAD-LIVE-20261211-A-astra-c3] BRAD-LIVE-20261211-A-astra-c3 CASE-24 controlled test"
+          ],
+          "ordered_quantity": 2320,
+          "unit_price": 23.125
+        }
+      ]
+    },
+    "obligation": {
+      "unit_label": "CASE-24",
+      "required": 2320,
+      "accepted": 1954,
+      "remaining": 366,
+      "warehouse": 2951,
+      "reserved": 0,
+      "transit": 0,
+      "quarantine": 15,
+      "receiving_evidence": {
+        "A-astra-c3-astra-changed-v1": {
+          "accepted": 1954,
+          "applied": true,
+          "receipt_id": "A-astra-c3-A-astra-c3-astra-changed-v1",
+          "rejected": 15,
+          "sha256": "5bcf3d11fc1995b6d47fcf43f489722332905476ddf67d6fef48a0bc85b3f109"
+        }
+      },
+      "source_of_truth": "The retained native checkpoint and independently serialized receiving evidence"
+    },
+    "retained_decision_ids": [
+      "file-b004c0027033c557d4c59cdf",
+      "file-2454890b648155b1d19a6e59",
+      "file-b2a8cf26ed01865d79544dcc",
+      "file-2014d78fc3981de9aac18065"
+    ],
+    "retained_receipt_ids": [
+      "file-ee07cccebae07bc7bc06d463",
+      "file-1e2b2c2d854d9e3c676d6ba2",
+      "file-e276e46e0bc49534ff0b2cef",
+      "file-2cc9b330a867153cc3e3ae18"
+    ],
+    "evidence_scope": "Selected event bytes and predecessor chain verified locally. Full-packet verification belongs to the calling receiver; no new source or ERP observation occurs here."
+  },
+  "target": {
+    "system": "Carbon Manufacturing Systems",
+    "mcp_url": "https://app.carbon.ms/api/mcp",
+    "api_url": "https://app.carbon.ms/api/v1",
+    "source_commit": "375c86a62edb69869a4bcd4a254281427ae173f8",
+    "contract_sha256": "254c17011434e0a4cccec27d89a518ac344f4d9d30e94076d780ebe50846fc88",
+    "company_id": null,
+    "sales_order_id": null,
+    "sales_order_line_id": null,
+    "item_id": null,
+    "location_id": null,
+    "unit_code": null,
+    "unit_conversion": null,
+    "mapping_state": "unbound",
+    "credential_location": "Operator host environment or authorized MCP OAuth client; never the browser packet"
+  },
+  "canonical_field_map": [
+    {
+      "concept": "order identity",
+      "source": "native_ids.order_id; order.name",
+      "target": "sales.getSalesOrder → id, salesOrderId",
+      "binding": "Resolve a native Carbon order in the authorized company. Odoo numeric IDs never identify Carbon records."
+    },
+    {
+      "concept": "ordered cases",
+      "source": "order_lines[].product_uom_qty",
+      "target": "sales.getSalesOrderLines → saleQuantity, unitOfMeasureCode",
+      "binding": "Bind item, line and unit conversion before comparing or changing quantities."
+    },
+    {
+      "concept": "material terms",
+      "source": "terms_sha256; order.commitment_date; price_unit; qa_limit_percent",
+      "target": "sales.getSalesOrder / getSalesOrderLines → receiptPromisedDate, promisedDate, unitPrice, customFields",
+      "binding": "Read current terms and retain the full quality and acceptance policy separately. No field-name equivalence proves policy equivalence."
+    },
+    {
+      "concept": "available stock",
+      "source": "balances.warehouse; balances.reserved",
+      "target": "items.getItemQuantities → quantityOnHand, quantityOnHold, quantityRejected; inventory.getItemLedgerBalance",
+      "binding": "Bind location, tracking identity and reservations. On-hand quantity alone does not prove allocation availability."
+    },
+    {
+      "concept": "dispatch",
+      "source": "dispatches; native_moves",
+      "target": "inventory.getShipment / getShipmentLines → status, shippedQuantity; sales lines → quantitySent, quantityToSend",
+      "binding": "Shipment posting establishes native dispatch and ledger effects. Customer acceptance requires its own evidence."
+    },
+    {
+      "concept": "customer acceptance",
+      "source": "receipts; balances.accepted; balances.outstanding",
+      "target": null,
+      "binding": "Retain serialized independent acceptance and derive remaining debt. No equivalent accepted-quantity field was found on the pinned sales-line contract."
+    },
+    {
+      "concept": "incoming receiving",
+      "source": "Directional receiving evidence and quarantine",
+      "target": "inventory.getReceipt / getReceiptLines; quality.getReceiptInspections",
+      "binding": "Carbon receipts serve inbound transfers, purchasing, rentals and sales returns. Bind the direction before applying inspection or receipt effects."
+    },
+    {
+      "concept": "capacity reservation",
+      "source": "maintenance; resource_reservations",
+      "target": "resources.getMaintenanceDispatch; production.getMaintenanceDowntimeForResources",
+      "binding": "Read resource and actual intervals. A Completed status does not establish physical repair or restored simulated production."
+    },
+    {
+      "concept": "source credit",
+      "source": "source_epoch; source_credits; source_revisions; lots",
+      "target": "inventory.getItemLedgerActivity; inventory.getTrackedEntity; production.getJobReceiptSnapshot",
+      "binding": "Retain the exact source window, corrected quantity, unit and external deduplication key. Bind these to native ledger and tracked-entity identities."
+    }
+  ],
+  "read_first_sequence": [
+    {
+      "step": 1,
+      "transport": "MCP",
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-03-26",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "AXM Carbon operating adapter",
+          "version": "2.0.0"
+        }
+      },
+      "expected": "Authorized initialize response. HTTP 401 requires an identity; HTTP 402 requires entitlement; HTTP 403 requires scope or company permission."
+    },
+    {
+      "step": 2,
+      "transport": "MCP",
+      "method": "tools/list",
+      "params": {},
+      "expected": "Discover account-visible meta tools and preserve their actual schemas."
+    },
+    {
+      "step": 3,
+      "transport": "MCP",
+      "tool": "search_tools",
+      "arguments": {
+        "query": "sales order shipment inventory receipt maintenance",
+        "classification": "READ",
+        "limit": 10,
+        "offset": 0
+      },
+      "expected": "Use the authorized operation catalog, including limits and offset."
+    },
+    {
+      "step": 4,
+      "transport": "MCP",
+      "tool": "describe_tool",
+      "arguments": {
+        "names": [
+          "sales_getSalesOrders",
+          "sales_getSalesOrder",
+          "sales_getSalesOrderLines",
+          "items_getItemQuantities",
+          "inventory_getShipment",
+          "inventory_getReceipt",
+          "quality_getReceiptInspections"
+        ]
+      },
+      "expected": "Compare schemas and required permissions with the pinned public contract."
+    },
+    {
+      "step": 5,
+      "transport": "MCP",
+      "tool": "call_read_tool",
+      "arguments_template": {
+        "name": "sales_getSalesOrder",
+        "arguments": {
+          "salesOrderId": "$target.sales_order_id"
+        },
+        "fields": [
+          "id",
+          "salesOrderId",
+          "status",
+          "updatedAt",
+          "customerId",
+          "receiptPromisedDate"
+        ],
+        "truncate": false
+      },
+      "executable": false,
+      "expected": "Resolve an explicit native order in the scoped company before using this template."
+    },
+    {
+      "step": 6,
+      "transport": "service API",
+      "method": "POST",
+      "path": "/api/v1/sales/getSalesOrderLines",
+      "arguments_template": {
+        "salesOrderId": "$target.sales_order_id"
+      },
+      "executable": false,
+      "expected": "Read every line, bind item and unit, then read stock at each bound location."
+    },
+    {
+      "step": 7,
+      "transport": "local comparison",
+      "expected": "Preserve source accepted and remaining quantities; compare native shipping, inventory, terms and receiving evidence without declaring fulfillment."
+    }
+  ],
+  "execution_requirements": {
+    "scope": "This newly prepared target-unbound handoff. The separately retained native Carbon continuation identifies its own exact source packet and bindings.",
+    "entitlement": "Official API/MCP requires an entitled authorized account or licensed self-hosted installation.",
+    "native_application_route": "An authorized Community Edition company can execute ordinary native application actions; the completed S00014 continuation uses this route and preserves exact bindings.",
+    "idempotency": {
+      "server_wide_header_verified": false,
+      "journal_key_components": [
+        "source.packet_sha256",
+        "source.checkpoint.sha256",
+        "target.company_id",
+        "native operation",
+        "canonical arguments SHA-256",
+        "source window or receiving evidence identity"
+      ],
+      "before_write": "Lock the journal key; re-read native status, quantities, terms, ledger and tracked identities. Reject changed preconditions.",
+      "ambiguous_response": "Read native effects and correlate retained native IDs before retrying. A network timeout never establishes whether posting committed.",
+      "after_write": "Retain native result IDs and independent post-read. Mark the journal key committed only after expected effects reconcile.",
+      "recovery": "Preserve successful native effects, failed attempts and still-owed quantities. Never replay an entire partially committed operation blindly."
+    },
+    "acceptance": [
+      "Native Carbon order, line, item, location and unit bindings retained",
+      "Source credits and corrections produce exactly one native stock effect each",
+      "Changed material terms invalidate dependent commitments",
+      "Dispatch leaves independent customer acceptance and remaining debt explicit",
+      "Rejected cases remain in a mapped custody state with executable replacement work",
+      "Resource state and actual capacity effects are independently observed",
+      "A successor reconstructs and completes from retained evidence and committed native state",
+      "An independent native readback reconstructs ledger, receiving and outstanding obligation"
+    ],
+    "unproved": [
+      "Authenticated tool discovery",
+      "Native Carbon business reads",
+      "Native Carbon writes and readback",
+      "Cross-ERP semantic equivalence",
+      "Completed same-order Carbon operation"
+    ]
+  },
+  "local_continuation": {
+    "scope": "local-rehearsal",
+    "branch": {
+      "schema": "axm.continuity-branch/1",
+      "mode": "local-rehearsal",
+      "id": "local-eff54208-9c49-48a7-8506-4701e783db1c",
+      "createdAt": "2026-12-11T17:11:18.325Z",
+      "origin": {
+        "caseId": "A-astra-c3",
+        "nativeOrder": "S00014",
+        "sourceEpoch": "6db57a79-d08a-4a7d-b0e1-5d241a0d655d",
+        "producer": "gpt-6-astra",
+        "successor": "claude-sonnet-5-5",
+        "packetSha256": "68327d0310a8e712be4e2822b581e68d6e60609c1269e112a3cec0e5d7c719e5",
+        "stageId": "A-astra-c3/A-astra-c3-changed-v1-v2-custody",
+        "stageSha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+        "stageIndex": 20
+      },
+      "baseline": {
+        "accepted": 1954,
+        "actor": "gpt-6-astra",
+        "allocations": [],
+        "at": "2026-12-11T03:04:38.297021Z",
+        "category": "takeover",
+        "custodian": "claude-sonnet-5-5",
+        "dependencies": [],
+        "evidenceType": "native-event-after-snapshot",
+        "executor": {
+          "actor": "gpt-6-astra",
+          "basis": "Declared native actor identity; this field alone does not independently identify the executing process",
+          "label": "gpt-6-astra",
+          "role": "declared-actor"
+        },
+        "id": "A-astra-c3/A-astra-c3-changed-v1-v2-custody",
+        "kind": "custody",
+        "lots": [
+          {
+            "badPaths": [
+              "CK-404/Admin/ProdProcessedCount",
+              "LB-403/Admin/ProdDefectiveCount"
+            ],
+            "id": "brad-live-metered-20261211-main-counter",
+            "quantity": 970,
+            "reconciled": true,
+            "rejectPercent": 0.3699186991869919,
+            "sha256": "bce219669b70374a4ceb0b0d17a6a7624faa77b0f11bcc3469a1f60cc4af16a4",
+            "used": 970
+          },
+          {
+            "badPaths": [],
+            "id": "brad-live-metered-20261211-opening-counter",
+            "quantity": 999,
+            "reconciled": true,
+            "rejectPercent": 0.40004800576069127,
+            "sha256": "8fa3d3405020b22ffa75b6fd4c20e9fbbb662ba9069333e5ca1c845ddfc13292",
+            "used": 999
+          },
+          {
+            "badPaths": [],
+            "id": "brad-live-metered-20261211-recovery-001-counter",
+            "quantity": 2015,
+            "reconciled": true,
+            "rejectPercent": 0.353407713328813,
+            "sha256": "3a836a7e521a64e052ff56498fb771a9b5e94e2c9caa0c156c120d698ff2e048",
+            "used": 0
+          },
+          {
+            "badPaths": [],
+            "id": "brad-live-metered-20261211-recovery-002-counter",
+            "quantity": 936,
+            "reconciled": true,
+            "rejectPercent": 0.38124823496187515,
+            "sha256": "6bc1e55774d386f08441dc5ceea1975ff206cbe6f0251b0f95a770d873bf1c78",
+            "used": 0
+          }
+        ],
+        "maintenance": "Repaired",
+        "maintenanceBooked": true,
+        "maintenanceCompletion": {
+          "actor": "gpt-6-astra",
+          "completed_at": "2026-12-11T03:02:11.243206Z",
+          "observed_end": "2026-12-11T02:43:16.894Z",
+          "observed_start": "2026-12-11T02:42:17.840Z",
+          "quality": {
+            "case_delta": 936,
+            "machine_deltas": {
+              "CK-404": {
+                "ProdConsumedCount": 22477,
+                "ProdDefectiveCount": 7,
+                "ProdProcessedCount": 936
+              },
+              "CP-402": {
+                "ProdConsumedCount": 21417,
+                "ProdDefectiveCount": 11,
+                "ProdProcessedCount": 21406
+              },
+              "FL-401": {
+                "ProdConsumedCount": 21246,
+                "ProdDefectiveCount": 38,
+                "ProdProcessedCount": 21208
+              },
+              "LB-403": {
+                "ProdConsumedCount": 22553,
+                "ProdDefectiveCount": 25,
+                "ProdProcessedCount": 22528
+              }
+            },
+            "reject_percent": 0.38124823496187515,
+            "source_bad_paths": []
+          },
+          "scope": "Test maintenance request, independently observed restored simulated process",
+          "source_epoch": "6db57a79-d08a-4a7d-b0e1-5d241a0d655d",
+          "window_id": "brad-live-metered-20261211-recovery-002-counter",
+          "window_sha256": "6bc1e55774d386f08441dc5ceea1975ff206cbe6f0251b0f95a770d873bf1c78"
+        },
+        "maintenanceReserved": false,
+        "name": "Responsibility transferred",
+        "nativeRefs": {
+          "next_actor": "claude-sonnet-5-5",
+          "outstanding_at_transfer": 366,
+          "previous_actor": "gpt-6-astra"
+        },
+        "owed": 366,
+        "previousSha256": "d98ea7061ed2560131bf988654ac0b48c79a3f27d4292ac92d66023a511f8abb",
+        "produced": 4920,
+        "quarantine": 15,
+        "required": 2320,
+        "reserved": 0,
+        "revisions": [
+          {
+            "authority": "Independent live source reconciliation service",
+            "evidence_sha256": "c918d10e4afde2f0962b1d2b5d9460634c664f22c221451209797d99e58c68c7",
+            "id": "brad-live-metered-20261211-reconciliation-counter-astra-v1",
+            "picking_id": 241,
+            "quantity_delta": 970,
+            "source_id": "brad-live-metered-20261211-main-counter"
+          }
+        ],
+        "sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+        "shipments": [
+          {
+            "id": "A-astra-c3-astra-changed-v1",
+            "moveIds": [
+              272
+            ],
+            "quantity": 1969,
+            "receipt": {
+              "accepted": 1954,
+              "applied": true,
+              "id": "A-astra-c3-A-astra-c3-astra-changed-v1",
+              "rejected": 15,
+              "sha256": "5bcf3d11fc1995b6d47fcf43f489722332905476ddf67d6fef48a0bc85b3f109"
+            },
+            "received": true,
+            "sources": [
+              {
+                "offset": 0,
+                "quantity": 970,
+                "window_id": "brad-live-metered-20261211-main-counter"
+              },
+              {
+                "offset": 0,
+                "quantity": 999,
+                "window_id": "brad-live-metered-20261211-opening-counter"
+              }
+            ]
+          }
+        ],
+        "terms": {
+          "deadline": "2026-12-11 04:32:13",
+          "qaLimit": 0.5,
+          "required": 2320,
+          "sha256": "1eefbdc7ffd8c9f1282db592934307c104f1e594e67da6dd3f4d639b33d3fd6f",
+          "unitPrice": 23.125,
+          "version": "customer-counter-amendment-1"
+        },
+        "transit": 0,
+        "warehouse": 2951
+      },
+      "baselineSha256": "11d18da0752f802ebc8369968645a8219171dc5b4c5fef69ef07c3fe40b9c148",
+      "state": {
+        "produced": 4920,
+        "warehouse": 2505,
+        "reserved": 0,
+        "transit": 0,
+        "accepted": 2397,
+        "quarantine": 18,
+        "required": 2400,
+        "owed": 3,
+        "maintenance": "Repaired",
+        "maintenanceReserved": false,
+        "maintenanceBooked": true,
+        "maintenanceCompletion": {
+          "actor": "gpt-6-astra",
+          "completed_at": "2026-12-11T03:02:11.243206Z",
+          "observed_end": "2026-12-11T02:43:16.894Z",
+          "observed_start": "2026-12-11T02:42:17.840Z",
+          "quality": {
+            "case_delta": 936,
+            "machine_deltas": {
+              "CK-404": {
+                "ProdConsumedCount": 22477,
+                "ProdDefectiveCount": 7,
+                "ProdProcessedCount": 936
+              },
+              "CP-402": {
+                "ProdConsumedCount": 21417,
+                "ProdDefectiveCount": 11,
+                "ProdProcessedCount": 21406
+              },
+              "FL-401": {
+                "ProdConsumedCount": 21246,
+                "ProdDefectiveCount": 38,
+                "ProdProcessedCount": 21208
+              },
+              "LB-403": {
+                "ProdConsumedCount": 22553,
+                "ProdDefectiveCount": 25,
+                "ProdProcessedCount": 22528
+              }
+            },
+            "reject_percent": 0.38124823496187515,
+            "source_bad_paths": []
+          },
+          "scope": "Test maintenance request, independently observed restored simulated process",
+          "source_epoch": "6db57a79-d08a-4a7d-b0e1-5d241a0d655d",
+          "window_id": "brad-live-metered-20261211-recovery-002-counter",
+          "window_sha256": "6bc1e55774d386f08441dc5ceea1975ff206cbe6f0251b0f95a770d873bf1c78"
+        },
+        "custodian": "Independent portable receiver",
+        "terms": {
+          "deadline": "2026-12-11 04:32:13",
+          "qaLimit": 0.5,
+          "required": 2400,
+          "sha256": "209b2647f24efae6d10696e2e80d9fbcb6ba93a6623e15dce56e4ab1f903c3e7",
+          "unitPrice": 23.125,
+          "version": "local-amendment"
+        },
+        "lots": [
+          {
+            "badPaths": [
+              "CK-404/Admin/ProdProcessedCount",
+              "LB-403/Admin/ProdDefectiveCount"
+            ],
+            "id": "brad-live-metered-20261211-main-counter",
+            "quantity": 970,
+            "reconciled": true,
+            "rejectPercent": 0.3699186991869919,
+            "sha256": "bce219669b70374a4ceb0b0d17a6a7624faa77b0f11bcc3469a1f60cc4af16a4",
+            "used": 970
+          },
+          {
+            "badPaths": [],
+            "id": "brad-live-metered-20261211-opening-counter",
+            "quantity": 999,
+            "reconciled": true,
+            "rejectPercent": 0.40004800576069127,
+            "sha256": "8fa3d3405020b22ffa75b6fd4c20e9fbbb662ba9069333e5ca1c845ddfc13292",
+            "used": 999
+          },
+          {
+            "badPaths": [],
+            "id": "brad-live-metered-20261211-recovery-001-counter",
+            "quantity": 2015,
+            "reconciled": true,
+            "rejectPercent": 0.353407713328813,
+            "sha256": "3a836a7e521a64e052ff56498fb771a9b5e94e2c9caa0c156c120d698ff2e048",
+            "used": 446
+          },
+          {
+            "badPaths": [],
+            "id": "brad-live-metered-20261211-recovery-002-counter",
+            "quantity": 936,
+            "reconciled": true,
+            "rejectPercent": 0.38124823496187515,
+            "sha256": "6bc1e55774d386f08441dc5ceea1975ff206cbe6f0251b0f95a770d873bf1c78",
+            "used": 0
+          }
+        ],
+        "allocations": [],
+        "shipments": [
+          {
+            "id": "A-astra-c3-astra-changed-v1",
+            "moveIds": [
+              272
+            ],
+            "quantity": 1969,
+            "receipt": {
+              "accepted": 1954,
+              "applied": true,
+              "id": "A-astra-c3-A-astra-c3-astra-changed-v1",
+              "rejected": 15,
+              "sha256": "5bcf3d11fc1995b6d47fcf43f489722332905476ddf67d6fef48a0bc85b3f109"
+            },
+            "received": true,
+            "sources": [
+              {
+                "offset": 0,
+                "quantity": 970,
+                "window_id": "brad-live-metered-20261211-main-counter"
+              },
+              {
+                "offset": 0,
+                "quantity": 999,
+                "window_id": "brad-live-metered-20261211-opening-counter"
+              }
+            ]
+          },
+          {
+            "id": "local-eff54208-9c49-48a7-8506-4701e783db1c/shipment-2",
+            "quantity": 446,
+            "received": true,
+            "sources": [
+              {
+                "window_id": "brad-live-metered-20261211-recovery-001-counter",
+                "offset": 0,
+                "quantity": 446
+              }
+            ],
+            "moveIds": [],
+            "receipt": {
+              "id": "local-eff54208-9c49-48a7-8506-4701e783db1c/shipment-2/local-inspection",
+              "accepted": 443,
+              "rejected": 3,
+              "applied": true,
+              "basis": "local-receiving-assumption",
+              "scope": "local-rehearsal"
+            },
+            "scope": "local-rehearsal"
+          }
+        ],
+        "revisions": [
+          {
+            "authority": "Independent live source reconciliation service",
+            "evidence_sha256": "c918d10e4afde2f0962b1d2b5d9460634c664f22c221451209797d99e58c68c7",
+            "id": "brad-live-metered-20261211-reconciliation-counter-astra-v1",
+            "picking_id": 241,
+            "quantity_delta": 970,
+            "source_id": "brad-live-metered-20261211-main-counter"
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": "local-eff54208-9c49-48a7-8506-4701e783db1c/1",
+          "sequence": 1,
+          "kind": "amend",
+          "params": {
+            "required": 2400,
+            "qaLimit": 0.5
+          },
+          "at": "2026-12-11T17:11:19.402Z",
+          "scope": "local-rehearsal",
+          "previousSha256": "11d18da0752f802ebc8369968645a8219171dc5b4c5fef69ef07c3fe40b9c148",
+          "beforeSha256": "8a9662f6deec5befd487996e1c8e58b51cf3371a0ea8b5a3426309631bdad13b",
+          "afterSha256": "489a38b70a2beb4b37843a72af55e3a2a7a5348ca34a07704fd6dbf939304686",
+          "sha256": "7e8ae379f732cf2af838d5b58574985256aee7cae24d839b03e97d96b857fd40"
+        },
+        {
+          "id": "local-eff54208-9c49-48a7-8506-4701e783db1c/2",
+          "sequence": 2,
+          "kind": "dispatch",
+          "params": {
+            "quantity": 446,
+            "id": "local-eff54208-9c49-48a7-8506-4701e783db1c/shipment-2"
+          },
+          "at": "2026-12-11T17:29:45.897Z",
+          "scope": "local-rehearsal",
+          "previousSha256": "7e8ae379f732cf2af838d5b58574985256aee7cae24d839b03e97d96b857fd40",
+          "beforeSha256": "489a38b70a2beb4b37843a72af55e3a2a7a5348ca34a07704fd6dbf939304686",
+          "afterSha256": "b3aec3454eb109074eb0f7c249ee7c76c516ae7ffa850d157aa5292a24e626e6",
+          "sha256": "c5515249efe118ad99faeb28186c3bc80ae9108be10b6cea899bc90eb2c6a8e7"
+        },
+        {
+          "id": "local-eff54208-9c49-48a7-8506-4701e783db1c/3",
+          "sequence": 3,
+          "kind": "receive",
+          "params": {
+            "shipmentId": "local-eff54208-9c49-48a7-8506-4701e783db1c/shipment-2",
+            "rejected": 3,
+            "useRecordedReceipt": false
+          },
+          "at": "2026-12-11T17:30:07.049Z",
+          "scope": "local-rehearsal",
+          "previousSha256": "c5515249efe118ad99faeb28186c3bc80ae9108be10b6cea899bc90eb2c6a8e7",
+          "beforeSha256": "b3aec3454eb109074eb0f7c249ee7c76c516ae7ffa850d157aa5292a24e626e6",
+          "afterSha256": "77c773788c9a6fe15394f7333a9453065b7da7bbbfb0d29c2c2385cb99bc12bf",
+          "sha256": "798583bad00c006096aa3538f7af716f8541c4634e8c073aa757347c48a406b5"
+        },
+        {
+          "id": "local-eff54208-9c49-48a7-8506-4701e783db1c/4",
+          "sequence": 4,
+          "kind": "handover",
+          "params": {
+            "custodian": "Independent portable receiver"
+          },
+          "at": "2026-12-11T17:30:07.331Z",
+          "scope": "local-rehearsal",
+          "previousSha256": "798583bad00c006096aa3538f7af716f8541c4634e8c073aa757347c48a406b5",
+          "beforeSha256": "77c773788c9a6fe15394f7333a9453065b7da7bbbfb0d29c2c2385cb99bc12bf",
+          "afterSha256": "5ebe35ca06cce0e73c162456503cc049c0e25aed0f06c080c309b5eef422ead6",
+          "sha256": "da9b1d1ba00de2c6626f30fbe29ed406057ef419759ce26252d59ad17070cf18"
+        }
+      ],
+      "scope": "Local executable continuation of a retained native snapshot. Local changes are rehearsal events; they make no ERP posting, physical receiving claim, or model invocation.",
+      "integrity": {
+        "algorithm": "SHA-256",
+        "stateSha256": "5ebe35ca06cce0e73c162456503cc049c0e25aed0f06c080c309b5eef422ead6",
+        "headSha256": "da9b1d1ba00de2c6626f30fbe29ed406057ef419759ce26252d59ad17070cf18"
+      }
+    },
+    "note": "Local branch actions are separate from the immutable native checkpoint and have not been posted to Carbon."
+  },
+  "handoff_sha256": "d9013093b0ce4e95ff983c6a38663f585e88fbbe4371b8b733b45be99cf31a18"
+}

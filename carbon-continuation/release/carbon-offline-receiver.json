@@ -1,0 +1,20 @@
+{
+  "schema": "axm.carbon-portable-record-qualification/1",
+  "passed": true,
+  "observed_at": "2026-12-11T18:07:15.995Z",
+  "scope": "Exact native Carbon receipt retained in the actual browser download, bound to the original source and separate unfinished local continuation. Native server effects are established by the independent review bundled with that receipt.",
+  "artifact_sha256": "031d5c8fdbf5a5db58f4c789d48bc8bd86c8a15e26c12ebe70c781b131148d48",
+  "carbon_payload_sha256": "326f33fdc0b545cfa9686c191d7f64a7f5d556d0121e72b68dceb5767b0850f2",
+  "source_checkpoint_sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+  "states": 13,
+  "terminal": {
+    "required": 2400,
+    "accepted": 2400,
+    "warehouse": 2502,
+    "quarantine": 18,
+    "transit": 0,
+    "owed": 0
+  },
+  "local_owed_at_export": 3,
+  "network_policy": "Linux seccomp: network syscalls denied; socket denial observed before receiver exec"
+}

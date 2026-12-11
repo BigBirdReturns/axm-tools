@@ -1,0 +1,14 @@
+{
+  "schema": "axm.carbon-portable-browser/1",
+  "passed": true,
+  "actualBrowserDownload": true,
+  "artifactSha256": "031d5c8fdbf5a5db58f4c789d48bc8bd86c8a15e26c12ebe70c781b131148d48",
+  "observedAt": "2026-12-11T18:07:40.483Z",
+  "initial": "2,505\nIn warehouse\n0\nIn transit\n2,397\nAccepted\n18\nQuarantined\n3\nStill owed",
+  "afterDispatch": "2,502\nIn warehouse\n3\nIn transit\n2,397\nAccepted\n18\nQuarantined\n3\nStill owed",
+  "terminal": "2,502\nIn warehouse\n0\nIn transit\n2,400\nAccepted\n18\nQuarantined\n0\nStill owed",
+  "proof": "Reconstructed and conserved\n4,920 credited = 2,502 warehouse + 0 transit + 2,400 accepted + 18 quarantined. 6 local actions replayed. Next responsibility: Independent portable receiver.",
+  "nativeTerminal": "2,502\nIn warehouse\n0\nIn transit\n2,400\nAccepted, cumulative\n18\nQuarantined\n0\nStill owed",
+  "nativeStages": 13,
+  "scope": "Fresh document tab running the exact browser-downloaded bytes, served through the managed preview; actual local dispatch and receiving controls. Native Carbon receipt retained separately. Network-denied execution has its own software-receiver receipt."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "axm.continuity-portable-qualification/1",
+  "status": "passed",
+  "observedAt": "2026-12-11T18:07:16.192Z",
+  "scope": "Fresh deterministic software receiver executing the engine embedded in the actual browser-downloaded document; separate from browser rendering and native ERP execution",
+  "input": {
+    "path": "/workspace/scratch/41fc65ed3ed8/axm_carbon_release/AXM_Carbon_Continuation.html",
+    "bytes": 3594010,
+    "sha256": "031d5c8fdbf5a5db58f4c789d48bc8bd86c8a15e26c12ebe70c781b131148d48"
+  },
+  "engineSha256": "0c39bc01ccb3fa98d82b1da957e6ced36c19c29115066c2ad22381d1663d44b8",
+  "projectionSha256": "7a6befb62b7508d35c46ec86499515e8998cb4cf09fb71a163251462265ec269",
+  "sourcePacketSha256": "68327d0310a8e712be4e2822b581e68d6e60609c1269e112a3cec0e5d7c719e5",
+  "network": {
+    "kernelPolicy": "Linux seccomp: network syscalls denied; socket denial observed before receiver exec",
+    "applicationAttempts": 0
+  },
+  "initial": {
+    "events": 4,
+    "required": 2400,
+    "accepted": 2397,
+    "owed": 3,
+    "warehouse": 2505,
+    "transit": 0,
+    "quarantine": 18
+  },
+  "terminal": {
+    "events": 7,
+    "required": 2400,
+    "accepted": 2400,
+    "owed": 0,
+    "warehouse": 2502,
+    "transit": 0,
+    "quarantine": 18,
+    "reserved": 0,
+    "maintenanceReserved": false,
+    "maintenance": "Repaired",
+    "custodian": "Fresh offline receiver"
+  },
+  "roundTrip": true,
+  "fullOperationalTerminal": true
+}

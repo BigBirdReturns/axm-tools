@@ -1,0 +1,84 @@
+{
+  "schema": "axm.carbon-portable-release-review/1",
+  "passed": true,
+  "actual_browser_download": true,
+  "artifact_sha256": "031d5c8fdbf5a5db58f4c789d48bc8bd86c8a15e26c12ebe70c781b131148d48",
+  "bytes": 3594010,
+  "observed_at": "2026-12-11T18:08:06.161388+00:00",
+  "browser": {
+    "schema": "axm.carbon-portable-browser/1",
+    "passed": true,
+    "actualBrowserDownload": true,
+    "artifactSha256": "031d5c8fdbf5a5db58f4c789d48bc8bd86c8a15e26c12ebe70c781b131148d48",
+    "observedAt": "2026-12-11T18:07:40.483Z",
+    "initial": "2,505\nIn warehouse\n0\nIn transit\n2,397\nAccepted\n18\nQuarantined\n3\nStill owed",
+    "afterDispatch": "2,502\nIn warehouse\n3\nIn transit\n2,397\nAccepted\n18\nQuarantined\n3\nStill owed",
+    "terminal": "2,502\nIn warehouse\n0\nIn transit\n2,400\nAccepted\n18\nQuarantined\n0\nStill owed",
+    "proof": "Reconstructed and conserved\n4,920 credited = 2,502 warehouse + 0 transit + 2,400 accepted + 18 quarantined. 6 local actions replayed. Next responsibility: Independent portable receiver.",
+    "nativeTerminal": "2,502\nIn warehouse\n0\nIn transit\n2,400\nAccepted, cumulative\n18\nQuarantined\n0\nStill owed",
+    "nativeStages": 13,
+    "scope": "Fresh document tab running the exact browser-downloaded bytes, served through the managed preview; actual local dispatch and receiving controls. Native Carbon receipt retained separately. Network-denied execution has its own software-receiver receipt."
+  },
+  "local_software_receiver": {
+    "schema": "axm.continuity-portable-qualification/1",
+    "status": "passed",
+    "observedAt": "2026-12-11T18:07:16.192Z",
+    "scope": "Fresh deterministic software receiver executing the engine embedded in the actual browser-downloaded document; separate from browser rendering and native ERP execution",
+    "input": {
+      "path": "/workspace/scratch/41fc65ed3ed8/axm_carbon_release/AXM_Carbon_Continuation.html",
+      "bytes": 3594010,
+      "sha256": "031d5c8fdbf5a5db58f4c789d48bc8bd86c8a15e26c12ebe70c781b131148d48"
+    },
+    "engineSha256": "0c39bc01ccb3fa98d82b1da957e6ced36c19c29115066c2ad22381d1663d44b8",
+    "projectionSha256": "7a6befb62b7508d35c46ec86499515e8998cb4cf09fb71a163251462265ec269",
+    "sourcePacketSha256": "68327d0310a8e712be4e2822b581e68d6e60609c1269e112a3cec0e5d7c719e5",
+    "network": {
+      "kernelPolicy": "Linux seccomp: network syscalls denied; socket denial observed before receiver exec",
+      "applicationAttempts": 0
+    },
+    "initial": {
+      "events": 4,
+      "required": 2400,
+      "accepted": 2397,
+      "owed": 3,
+      "warehouse": 2505,
+      "transit": 0,
+      "quarantine": 18
+    },
+    "terminal": {
+      "events": 7,
+      "required": 2400,
+      "accepted": 2400,
+      "owed": 0,
+      "warehouse": 2502,
+      "transit": 0,
+      "quarantine": 18,
+      "reserved": 0,
+      "maintenanceReserved": false,
+      "maintenance": "Repaired",
+      "custodian": "Fresh offline receiver"
+    },
+    "roundTrip": true,
+    "fullOperationalTerminal": true
+  },
+  "native_record_receiver": {
+    "schema": "axm.carbon-portable-record-qualification/1",
+    "passed": true,
+    "observed_at": "2026-12-11T18:07:15.995Z",
+    "scope": "Exact native Carbon receipt retained in the actual browser download, bound to the original source and separate unfinished local continuation. Native server effects are established by the independent review bundled with that receipt.",
+    "artifact_sha256": "031d5c8fdbf5a5db58f4c789d48bc8bd86c8a15e26c12ebe70c781b131148d48",
+    "carbon_payload_sha256": "326f33fdc0b545cfa9686c191d7f64a7f5d556d0121e72b68dceb5767b0850f2",
+    "source_checkpoint_sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+    "states": 13,
+    "terminal": {
+      "required": 2400,
+      "accepted": 2400,
+      "warehouse": 2502,
+      "quarantine": 18,
+      "transit": 0,
+      "owed": 0
+    },
+    "local_owed_at_export": 3,
+    "network_policy": "Linux seccomp: network syscalls denied; socket denial observed before receiver exec"
+  }
+}

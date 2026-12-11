@@ -1,0 +1,134 @@
+{
+  "schema": "axm.carbon-independent-review/1",
+  "checked_at_utc": "2026-12-11T17:46:30.200128+00:00",
+  "proof_boundary": "Offline reconstruction of hashed exports; fresh authorized native observation is a separate evidence acquisition step",
+  "native_execution_proven_by_source_handoff": false,
+  "source": {
+    "status": "verified",
+    "file_sha256": "f841ea798dd385efa2fdc6e962c17ab40f7ea5c8cd83eaa66542762e8b9521ee",
+    "native_handoff_sha256": "644ad8602723b097260b6c7b3f13e9e1081300df9fd154c66b31338d4c384802",
+    "selected_event_sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+    "source_packet_sha256": "68327d0310a8e712be4e2822b581e68d6e60609c1269e112a3cec0e5d7c719e5",
+    "starting_balances": {
+      "required": 2320,
+      "accepted": 1954,
+      "remaining": 366,
+      "warehouse": 2951,
+      "quarantine": 15,
+      "reserved": 0,
+      "transit": 0
+    },
+    "qualified_source_total": 4920,
+    "local_branch_present": true,
+    "local_branch_applied": false,
+    "full_predecessor_event_bodies_verified": false,
+    "historical_deadline_utc": "2026-12-11T04:32:13Z"
+  },
+  "gates": [
+    {
+      "gate": "native_identity_and_source",
+      "status": "verified",
+      "details": "One explicitly bound historical continuation; company, item and order lineage agree"
+    },
+    {
+      "gate": "opening_stock_and_replay",
+      "status": "verified",
+      "details": "Inherited acceptance stays outside new shipments; opening credit remains singular"
+    },
+    {
+      "gate": "consequential_amendment",
+      "status": "verified",
+      "details": {
+        "inherited_required": 2320,
+        "amendment": 80,
+        "required": 2400
+      }
+    },
+    {
+      "gate": "first_native_dispatch",
+      "status": "verified",
+      "details": {
+        "dispatched": 446,
+        "customer_debt_before_acceptance": 446
+      }
+    },
+    {
+      "gate": "independent_receiving",
+      "status": "verified",
+      "details": {
+        "accepted": 2397,
+        "owed": 3,
+        "rejected": 3
+      }
+    },
+    {
+      "gate": "native_return_and_quarantine",
+      "status": "verified",
+      "details": "The three rejected cases occupy native excluded stock with retained ownership"
+    },
+    {
+      "gate": "positive_debt_custody_and_reuse",
+      "status": "verified",
+      "details": "A distinct actor continued the retained executable from three cases owed"
+    },
+    {
+      "gate": "linked_native_replacement",
+      "status": "verified",
+      "details": "Three compensating units fulfilled existing debt without raising customer demand"
+    },
+    {
+      "gate": "terminal_reconstruction",
+      "status": "verified",
+      "details": {
+        "required": 2400,
+        "accepted": 2400,
+        "owed": 0,
+        "warehouse": 2502,
+        "quarantine": 18,
+        "transit": 0,
+        "physical_total": 4920
+      }
+    },
+    {
+      "gate": "fresh_independent_native_observation",
+      "status": "verified",
+      "details": "Fresh authorized native observations followed final receiving"
+    }
+  ],
+  "used_artifacts": [
+    "native-evidence-reconstruction.json",
+    "raw/executor/native-zero-debt-replay.json",
+    "raw/executor/repair-v2-operator-one-validation.json",
+    "raw/executor/repair-v2-operator-two-start.json",
+    "raw/executor/steps/009-amendment-80.json",
+    "raw/executor/steps/011d-post.json",
+    "raw/executor/steps/012a-first-native-owner.json",
+    "raw/executor/steps/021-order-custody.json",
+    "raw/executor/steps/032d-post.json",
+    "raw/observations/custody-native/custody-order.json",
+    "raw/observations/custody-native/custody-return-receipt.json",
+    "raw/observations/documents-downloaded/first-acceptance-native.json",
+    "raw/observations/documents-downloaded/original-custody-native.json",
+    "raw/observations/documents-downloaded/registered-continuation-native.json",
+    "raw/observations/documents-downloaded/unit-binding-native.json",
+    "raw/observations/final-documents-downloaded/completion-native.json",
+    "raw/observations/final-documents-downloaded/second-acceptance-native.json",
+    "raw/observations/final-native/final-first-shipment-lines.json",
+    "raw/observations/final-native/final-first-shipment.json",
+    "raw/observations/final-native/final-item-ledger.json",
+    "raw/observations/final-native/final-opening-ledger.json",
+    "raw/observations/final-native/final-original-line.json",
+    "raw/observations/final-native/final-original-order.json",
+    "raw/observations/final-native/final-replacement-line.json",
+    "raw/observations/final-native/final-replacement-order.json",
+    "raw/observations/final-native/final-replacement-shipment-lines.json",
+    "raw/observations/final-native/final-replacement-shipment.json",
+    "raw/observations/final-native/final-return-line.json",
+    "raw/observations/final-native/final-return-order.json",
+    "raw/observations/final-native/final-storage.json",
+    "raw/observations/initial-native/initial-item-ledger.json",
+    "raw/observations/initial-native/initial-order-line.json",
+    "raw/observations/initial-native/initial-order.json"
+  ],
+  "status": "native_export_reconstruction_verified"
+}

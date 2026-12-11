@@ -1,0 +1,34 @@
+{
+  "schema": "axm.carbon-handoff-verification/1",
+  "status": "source_checkpoint_verified",
+  "handoff_sha256": "d9013093b0ce4e95ff983c6a38663f585e88fbbe4371b8b733b45be99cf31a18",
+  "native_event_sha256": "7dc9b547ef7a64aa0b3d51276b6b436e0667a068f5c40fb0336046df749cd2ab",
+  "source_packet_sha256": "68327d0310a8e712be4e2822b581e68d6e60609c1269e112a3cec0e5d7c719e5",
+  "cell_id": "A-astra-c3",
+  "source_obligation": {
+    "unit_label": "CASE-24",
+    "required": 2320,
+    "accepted": 1954,
+    "remaining": 366,
+    "warehouse": 2951,
+    "reserved": 0,
+    "transit": 0,
+    "quarantine": 15,
+    "receiving_evidence": {
+      "A-astra-c3-astra-changed-v1": {
+        "accepted": 1954,
+        "applied": true,
+        "receipt_id": "A-astra-c3-A-astra-c3-astra-changed-v1",
+        "rejected": 15,
+        "sha256": "5bcf3d11fc1995b6d47fcf43f489722332905476ddf67d6fef48a0bc85b3f109"
+      }
+    },
+    "source_of_truth": "The retained native checkpoint and independently serialized receiving evidence"
+  },
+  "local_branch_present": true,
+  "local_branch_format": "local_continuation.branch",
+  "local_branch_evidence_class": "local-rehearsal",
+  "local_branch_applied_to_native_state": false,
+  "carbon_effects_observed": false,
+  "business_mutations": 0
+}
