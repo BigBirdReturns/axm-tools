@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>No GPS, camera only: how far off is the drone?</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex">
+<meta name="description" content="Position error of camera-only navigation, measured against truth over a town, a mountain pass and a forest. Simulated flights over real public aerial imagery: about 1 m, 3 m and 7 m, and where it fails.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://bigbirdreturns.github.io/axm-tools/no-gps-terrain/">
+<meta property="og:title" content="No GPS, camera only: how far off is the drone?">
+<meta property="og:description" content="Position error of camera-only navigation, measured against truth over a town, a mountain pass and a forest. Simulated flights over real public aerial imagery: about 1 m, 3 m and 7 m, and where it fails.">
+<meta property="og:image" content="https://bigbirdreturns.github.io/axm-tools/no-gps-terrain/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0c0e12; --surface:#14171d; --raise:#1b1f27; --line:#272c36;
+  --ink:#eef1f5; --text:#c9cfd8; --muted:#8f98a6;
+  --town:#4cd964; --mountain:#aadc46; --forest:#ffdd33; --fail:#ff7a59;
+  --sans:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --display:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+main{max-width:1120px;margin:0 auto;padding:56px 24px 80px}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.04;letter-spacing:-.022em;font-weight:750}
+h2{font-size:clamp(25px,3vw,32px);line-height:1.15;letter-spacing:-.012em;font-weight:700}
+h3{font-size:19px;line-height:1.3;font-weight:650}
+p{margin:0}
+a{color:var(--ink);text-decoration-color:var(--muted);text-underline-offset:3px}
+a:hover{text-decoration-color:var(--ink)}
+b,strong{color:var(--ink);font-weight:650}
+.kicker{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.lede{font-size:clamp(18px,2vw,21px);line-height:1.5;max-width:60ch;margin-top:22px}
+.num{font-variant-numeric:tabular-nums}
+
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.tile{display:flex;flex-direction:column;border-top:5px solid var(--c)}
+.tile .where{padding:12px 0 10px}
+.tile .name{font-family:var(--display);font-weight:700;color:var(--ink);font-size:20px;letter-spacing:.03em;text-transform:uppercase}
+.tile .place{color:var(--muted);font-size:15px}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:900/805;background:var(--surface)}
+.tile .big{font-family:var(--display);font-weight:750;color:var(--c);font-size:clamp(38px,4.6vw,54px);line-height:1;letter-spacing:-.02em;margin-top:16px;white-space:nowrap}
+.tile .what{color:var(--muted);font-size:14px;margin-top:6px}
+.tile ul{list-style:none;margin:12px 0 0;padding:0;font-size:15.5px}
+.tile li{padding:5px 0;border-top:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:22px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;vertical-align:-1px}
+.scale{margin-top:26px;padding:16px 20px;background:var(--surface);border-left:3px solid var(--muted);max-width:78ch}
+
+section{margin-top:76px}
+section>h2{margin-bottom:18px}
+section>p,section>ul,section>ol{max-width:70ch}
+section>p+p{margin-top:14px}
+ol,ul{margin:14px 0 0;padding-left:22px}
+li{margin:7px 0}
+li::marker{color:var(--muted)}
+h3{margin-top:34px;margin-bottom:8px}
+figure{margin:28px 0 0}
+figure img{display:block;width:100%;height:auto;background:var(--surface)}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;max-width:86ch}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.three div{display:flex;flex-direction:column}
+.three b{display:block;font-size:15.5px;margin-top:10px}
+.three span{font-size:14.5px;color:var(--muted)}
+
+.scroll{overflow-x:auto;margin-top:22px;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15.5px;min-width:640px}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--raise);white-space:nowrap}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tr.g td{border-top:2px solid var(--line)}
+td.site{color:var(--ink);font-weight:650;white-space:nowrap}
+td.m{white-space:nowrap}
+tr.band th{background:var(--bg);color:var(--ink);font-size:16px;font-weight:650;text-align:left;padding:14px 14px 9px;border-bottom:2px solid var(--c)}
+tr.band i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c)}
+tr.band span{font-weight:400;font-size:14px;color:var(--muted);margin-left:8px}
+table.runs{min-width:0}
+tr.fail td{line-height:1.5}
+td.site i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c)}
+tr.fail td{color:var(--text)}
+.verdict{color:var(--fail);font-weight:650}
+.note{font-size:14.5px;color:var(--muted);margin-top:12px;max-width:86ch}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:6px}
+.card{background:var(--surface);border:1px solid var(--line);padding:22px 24px}
+.card h3{margin-top:0}
+.card ul{margin-top:10px}
+footer{margin-top:76px;padding-top:22px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+
+@media (max-width:860px){
+  .tiles{grid-template-columns:1fr;gap:38px}
+  .cols{grid-template-columns:1fr}
+  .three{grid-template-columns:1fr}
+  table{font-size:14.5px}
+  th,td{padding:8px 9px}
+  table.runs .x{display:none}
+  table.runs thead th,table.runs thead th.r{white-space:normal;letter-spacing:.03em;font-size:11.5px;line-height:1.25;vertical-align:bottom}
+  table.runs{font-size:13.5px}
+  table.runs th,table.runs td{padding:8px 6px}
+  table.runs td:first-child,table.runs thead th:first-child{padding-left:10px}
+  tr.band th{font-size:15px;padding:13px 10px 8px}
+  tr.band span{display:block;margin:2px 0 0 17px;font-size:13px}
+  table.runs tr.fail td{padding:10px}
+  table.stack{min-width:0}
+  table.stack thead{display:none}
+  table.stack,table.stack tbody,table.stack tr,table.stack td{display:block}
+  table.stack tr{padding:12px 4px;border-bottom:1px solid var(--line)}
+  table.stack tr:last-child{border-bottom:0}
+  table.stack td{border:0;padding:3px 9px}
+  table.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--muted)}
+  .three img{max-width:420px}
+  main{padding:36px 18px 64px}
+  section{margin-top:60px}
+  body{font-size:16.5px}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <p class="kicker">TengwarOSS &middot; measured 14 December 2026</p>
+  <h1>No GPS, camera only: how far off is the drone?</h1>
+  <p class="lede">Flight demos of GPS-free navigation report distance and speed. The number that decides whether you can use it is position error. We flew one common method, matching the camera to an old aerial photograph, over three kinds of real ground in simulation and scored every frame against truth.</p>
+</header>
+
+<div class="tiles">
+  <article class="tile" style="--c:var(--town)">
+    <div class="where"><div class="name">Town</div><div class="place">Hays, Kansas</div></div>
+    <img src="tile-town.jpg" width="900" height="805" alt="Two flight tracks over a street grid, both green from end to end: error under 3 m the whole way.">
+    <div class="big num">0.6 to 1.3 m</div>
+    <div class="what">median position error</div>
+    <ul>
+      <li>95th percentile <b class="num">1.0 to 3.4 m</b></li>
+      <li>Within 10 m for <b class="num">100%</b> of the flight</li>
+    </ul>
+  </article>
+  <article class="tile" style="--c:var(--mountain)">
+    <div class="where"><div class="name">Mountain pass</div><div class="place">Independence Pass, Colorado</div></div>
+    <img src="tile-mountain.jpg" width="900" height="805" alt="Two flight tracks over an alpine pass, mostly green with yellow stretches over open tundra.">
+    <div class="big num">2.3 to 3.1 m</div>
+    <div class="what">median position error</div>
+    <ul>
+      <li>95th percentile <b class="num">8.6 to 16.5 m</b></li>
+      <li>Within 10 m for <b class="num">88 to 98%</b> of the flight</li>
+    </ul>
+  </article>
+  <article class="tile" style="--c:var(--forest)">
+    <div class="where"><div class="name">Forest</div><div class="place">Great Smoky Mountains, Tennessee</div></div>
+    <img src="tile-forest.jpg" width="900" height="805" alt="Two flight tracks over closed forest on ridges, mostly yellow: error between 3 and 10 m.">
+    <div class="big num">6.1 to 7.3 m</div>
+    <div class="what">median position error, at best</div>
+    <ul>
+      <li>Only with a map photographed in the <b>same season</b></li>
+      <li>Spring map, autumn flight: <b>never locked on</b></li>
+    </ul>
+  </article>
+</div>
+<div class="legend">
+  <span>Track colour is error against truth:</span>
+  <span><i style="background:#4cd964"></i>under 3 m</span>
+  <span><i style="background:#ffdd33"></i>under 10 m</span>
+  <span><i style="background:#ff9500"></i>under 25 m</span>
+  <span>Each range covers two flights and two matchers.</span>
+</div>
+<p class="scale">For scale: the same pipeline over open Kansas farmland, where it was first built, measures <b class="num">0.7 m</b>. Everything here is simulation. No real aircraft flew.</p>
+
+<section>
+  <h2>The method</h2>
+  <p>The drone carries one camera looking forward and down, and a map: an aerial photograph of the area from an earlier year, with coarse ground heights. For every frame it does four things.</p>
+  <ol>
+    <li><b>Predict</b> where the camera is from the last second of its own motion.</li>
+    <li><b>Draw</b> what the map would look like from there.</li>
+    <li><b>Match</b> the drawing to the live frame.</li>
+    <li><b>Solve</b> for the camera position that explains the matches. When the match is poor, carry on from frame-to-frame motion until the map comes back.</li>
+  </ol>
+  <p>It gets no GPS, no inertial sensor and no starting fix. Besides the video, the lens calibration and the map, it is told only a launch point, and that is 75 m wrong.</p>
+  <figure>
+    <div class="pair"><span>Camera frame</span><span>Map drawn from the same place</span></div>
+    <a href="match-road.jpg"><img src="match-road.jpg" width="1290" height="322" loading="lazy" alt="A camera frame of a mountain road beside the same view drawn from the older map; the road lines up in both."></a>
+    <figcaption>Over the pass road. The camera sees 2023; the drawing is made from a 2021 photograph at half the sharpness. The matcher works in grey with the contrast evened out. This frame gave 563 matches; over the road the position is good to within 1.5 m.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>The test</h2>
+  <ul>
+    <li><b>Real ground.</b> Three squares, 3.6 km on a side, built from public US aerial photography and public height data.</li>
+    <li><b>The camera films one year, the map is another.</b> Everything that changed in between is in the test: crops, tree colour, new buildings, shadows.</li>
+    <li><b>The map is coarser and flatter than the world.</b> The camera films a 30 cm photograph draped over a lidar surface, so roofs and trees stand up. The map is a 60 cm photograph on 30 m bare-earth heights.</li>
+    <li><b>The flights.</b> Two per square, about 3 km each at 22 m/s (79 km/h), 60 to 115 m above the surface. A 1920 &times; 1080 camera with an 84&deg; field of view, pointed 36&deg; or 44&deg; below the horizon, with a small shake.</li>
+    <li><b>The score.</b> Because the flight is simulated, the camera's true position is known for every frame. Error is the distance between where the pipeline says the camera is and where it was, ten times a second.</li>
+  </ul>
+  <div class="scroll">
+    <table class="stack">
+      <thead><tr><th>Square</th><th>What the camera films</th><th>The map it navigates by</th></tr></thead>
+      <tbody>
+        <tr><td class="site" style="--c:var(--town)"><i></i>Town</td><td data-l="The camera films">Photographed May 2025, 30 cm, roofs and trees standing</td><td data-l="The map">Photographed August 2023, 60 cm, 30 m heights</td></tr>
+        <tr><td class="site" style="--c:var(--mountain)"><i></i>Mountain pass</td><td data-l="The camera films">Photographed September 2023, 30 cm. Ground from 3,240 to 4,130 m</td><td data-l="The map">Photographed August and September 2021, 60 cm, 30 m heights</td></tr>
+        <tr><td class="site" style="--c:var(--forest)"><i></i>Forest</td><td data-l="The camera films">Photographed October 2025 in autumn colour, 30 cm. Closed broadleaf canopy on steep ridges</td><td data-l="The map">Photographed May 2023 (spring), then October 2022 (autumn), 60 cm, 30 m heights</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figure>
+    <a href="camera-frames.jpg"><img src="camera-frames.jpg" width="1600" height="1350" loading="lazy" alt="Six frames from the simulated camera: two over the mountain pass, two over forest canopy, two over the town."></a>
+    <figcaption>What the simulated camera saw. Top: the mountain pass. Middle: the forest, on the lidar tree-top surface. Bottom: the town. Trees and roofs are the lidar surface with the photograph stretched over it, which is why they look melted. It is a stand-in for relief, not a model of a tree.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Every run</h2>
+  <p>Position error against truth, in metres. LoFTR and DISK with LightGlue are two public image matchers; the rest of the pipeline is the same for both.</p>
+  <div class="scroll">
+    <table class="runs">
+      <thead><tr><th>Flight</th><th>Matcher</th><th class="r">Median</th><th class="r">95th pct</th><th class="r x">Worst</th><th class="r">Within 10 m</th><th class="r x">On the map</th></tr></thead>
+      <tbody>
+        <tr class="band" style="--c:var(--town)"><th colspan="7"><i></i>Town</th></tr>
+        <tr><td>A</td><td class="m">LoFTR</td><td class="r">0.97</td><td class="r">1.83</td><td class="r x">4.3</td><td class="r">100%</td><td class="r x">98.1%</td></tr>
+        <tr><td>A</td><td class="m">DISK + LightGlue</td><td class="r">1.25</td><td class="r">3.36</td><td class="r x">5.7</td><td class="r">100%</td><td class="r x">100%</td></tr>
+        <tr><td>B</td><td class="m">LoFTR</td><td class="r">0.61</td><td class="r">0.97</td><td class="r x">8.3</td><td class="r">100%</td><td class="r x">99.7%</td></tr>
+        <tr><td>B</td><td class="m">DISK + LightGlue</td><td class="r">0.84</td><td class="r">2.03</td><td class="r x">5.1</td><td class="r">100%</td><td class="r x">99.9%</td></tr>
+        <tr class="band" style="--c:var(--mountain)"><th colspan="7"><i></i>Mountain pass</th></tr>
+        <tr><td>A</td><td class="m">LoFTR</td><td class="r">3.14</td><td class="r">12.19</td><td class="r x">30.1</td><td class="r">91.8%</td><td class="r x">93.3%</td></tr>
+        <tr><td>A</td><td class="m">DISK + LightGlue</td><td class="r">2.77</td><td class="r">16.48</td><td class="r x">50.6</td><td class="r">88.2%</td><td class="r x">95.0%</td></tr>
+        <tr><td>B</td><td class="m">LoFTR</td><td class="r">2.30</td><td class="r">8.60</td><td class="r x">15.5</td><td class="r">98.1%</td><td class="r x">99.7%</td></tr>
+        <tr><td>B</td><td class="m">DISK + LightGlue</td><td class="r">2.75</td><td class="r">10.11</td><td class="r x">22.7</td><td class="r">94.7%</td><td class="r x">100%</td></tr>
+        <tr class="band" style="--c:var(--forest)"><th colspan="7"><i></i>Forest <span>autumn map, photograph on bare ground</span></th></tr>
+        <tr><td>C</td><td class="m">LoFTR</td><td class="r">6.13</td><td class="r">13.91</td><td class="r x">20.5</td><td class="r">86.3%</td><td class="r x">99.9%</td></tr>
+        <tr><td>C</td><td class="m">DISK + LightGlue</td><td class="r">6.29</td><td class="r">12.59</td><td class="r x">17.3</td><td class="r">87.7%</td><td class="r x">99.9%</td></tr>
+        <tr><td>D</td><td class="m">LoFTR</td><td class="r">7.27</td><td class="r">12.17</td><td class="r x">20.2</td><td class="r">82.8%</td><td class="r x">99.5%</td></tr>
+        <tr><td>D</td><td class="m">DISK + LightGlue</td><td class="r">7.06</td><td class="r">14.16</td><td class="r x">25.0</td><td class="r">81.8%</td><td class="r x">99.3%</td></tr>
+        <tr class="band" style="--c:var(--fail)"><th colspan="7"><i></i>Forest <span>where it failed</span></th></tr>
+        <tr class="fail"><td colspan="7"><b>Autumn map, photograph on the tree-top surface.</b> Flights C and D, both matchers. <span class="verdict">Never found the map, 4 of 4 runs.</span></td></tr>
+        <tr class="fail"><td colspan="7"><b>Spring map.</b> Flights A to D on both surfaces, LoFTR. <span class="verdict">Never found the map, 7 of 8 runs.</span> The eighth held it for 30% of the flight and ended 600 m off.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">"On the map" is the share of the flight located from the map itself; the rest was bridged on frame-to-frame motion. The raw table, with sideways and height error split out and the control runs not shown here, is <a href="results.tsv">results.tsv</a>.</p>
+</section>
+
+<section>
+  <h2>Town: the same as farmland</h2>
+  <p>Under a metre and a half at the median and never more than 8.3 m off, on a map nearly two years old. Roofs and trees standing up made no difference: with the same photograph laid on flat ground the result was 0.6 and 1.1 m.</p>
+  <figure>
+    <a href="tracks-town.jpg"><img src="tracks-town.jpg" width="1800" height="964" loading="lazy" alt="Both flights over Hays, Kansas, for each matcher. All four tracks are green."></a>
+    <figcaption>Both flights, both matchers. "Sideways" is error across the ground, "height" is how far above or below truth the camera was placed.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>Mountain pass: three to four times worse than farmland</h2>
+  <p>2.3 to 3.1 m at the median and inside 10 m for 88 to 98% of the flight. The worst single moment was 51 m off.</p>
+  <ul>
+    <li><b>Where it is good and where it is not.</b> Over the road and the car park the matches are firm and the error is under 1.5 m. Over tundra and scree they are thin, 60 to 300 matches a frame, and single fixes scatter by up to 20 m.</li>
+    <li><b>Sideways it is closer than the headline.</b> 1.2 to 1.8 m at the median. The camera is also placed 0.8 to 1.7 m low, because the map's ground is bare earth and the camera sees tree tops.</li>
+    <li><b>Finer heights did not help.</b> 10 m heights in place of 30 m gave 2.3 and 3.0 m. The error comes from the trees and the thin texture, not the grid.</li>
+  </ul>
+  <figure>
+    <div class="pair"><span>Camera frame</span><span>Map drawn from the same place</span></div>
+    <a href="match-tundra.jpg"><img src="match-tundra.jpg" width="1290" height="322" loading="lazy" alt="A camera frame of open tundra beside the same view drawn from the older map; pale patches roughly correspond but there is little sharp detail."></a>
+    <figcaption>Six seconds after the road, over tundra. The same patches are there, but nothing is sharp, and this frame gave 92 matches where the road gave 563.</figcaption>
+  </figure>
+  <figure>
+    <a href="tracks-mountain.jpg"><img src="tracks-mountain.jpg" width="1800" height="964" loading="lazy" alt="Both flights over Independence Pass for each matcher. Mostly green, with yellow and a little orange over open slopes."></a>
+  </figure>
+  <h3>What the mountain broke</h3>
+  <p>On the code as it stood after farmland, the first mountain flight was lost for good 40 seconds in. Three faults, all in how the pipeline follows the camera between map fixes and none in the matcher:</p>
+  <ol>
+    <li><b>It predicted from the last two positions.</b> A few metres of scatter in one thin fix became tens of metres a second, and the next good fix was thrown out as impossible. It now fits a line through the last second.</li>
+    <li><b>Once drifted, it refused every map fix that disagreed with it.</b> It now widens what it will accept with the distance flown without the map, and takes a strong fix even against its own track.</li>
+    <li><b>It could not draw ground steeper than its line of sight,</b> leaving the uphill 4 to 14% of a mountain frame blank.</li>
+  </ol>
+  <p>The farmland flights were rerun on the changed code and came out the same: 0.7 m.</p>
+</section>
+
+<section>
+  <h2>Forest: the season decides</h2>
+  <p>An autumn flight against a map photographed in spring found the map in one run of eight, and lost it again. Against a map photographed in autumn three years before the flight, with the photograph laid on bare ground, it held the map from start to finish.</p>
+  <figure>
+    <div class="three">
+      <div><img src="season-flown-2025-10.jpg" width="500" height="500" loading="lazy" alt="Forest and a clearing in autumn colour."><b>What the camera films</b><span>October 2025</span></div>
+      <div><img src="season-map-2023-05.jpg" width="500" height="500" loading="lazy" alt="The same spot in spring: grey-brown crowns, different shadows."><b>Spring map: never locked on</b><span>May 2023</span></div>
+      <div><img src="season-map-2022-10.jpg" width="500" height="500" loading="lazy" alt="The same spot in an earlier autumn: similar colour and shadow."><b>Autumn map: 6 to 7 m</b><span>October 2022</span></div>
+    </div>
+    <figcaption>The same 300 m of forest in three public photographs.</figcaption>
+  </figure>
+  <ul>
+    <li><b>The map itself is off.</b> In this square the 2022 photograph sits 6 to 7 m from the 2025 one, mostly to the west. In the town and on the mountain the two photographs agree to about a metre. Of the 6 to 7 m of error, 4 to 5 m is that steady offset and about 3 m is the method. A camera matched to a map cannot be closer to the ground than the map is.</li>
+    <li><b>Tree relief is unsettled.</b> The 6 to 7 m is with the photograph laid on bare ground. With it draped over the lidar tree-top surface, no run found the map. That surface is a crude stand-in for a canopy, so a real forest lies somewhere between "holds the whole flight" and "never starts". Only real video settles it.</li>
+    <li><b>Snow was not flown.</b> US public aerial photography is taken in the growing season, so there is no snow photograph of these squares to film. Spring against autumn is the nearest evidence, and it failed.</li>
+  </ul>
+  <figure>
+    <a href="tracks-forest.jpg"><img src="tracks-forest.jpg" width="1800" height="964" loading="lazy" alt="Both forest flights for each matcher on the autumn map. Tracks are mostly yellow."></a>
+    <figcaption>Autumn map, bare-earth relief. Flights C and D stay inside the part of the square the October 2022 photograph covers.</figcaption>
+  </figure>
+</section>
+
+<section>
+  <h2>What this shows, and what it does not</h2>
+  <div class="cols">
+    <div class="card">
+      <h3>It shows</h3>
+      <ul>
+        <li>The method carries from farmland to a town unchanged, on a public map nearly two years old.</li>
+        <li>Over an alpine pass it holds a few metres, and the weak stretches are the ones with no sharp detail on the ground.</li>
+        <li>Over closed forest the season of the map matters more than the terrain, and the accuracy of the map sets the floor.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>It does not show</h3>
+      <ul>
+        <li><b>A real aircraft.</b> This is simulation: a perfect lens, no blur, no wind, no vibration.</li>
+        <li><b>Flight.</b> The position was scored, never fed to an autopilot.</li>
+        <li><b>Flight hardware.</b> It ran on desktop graphics cards.</li>
+        <li><b>Real trees or snow.</b> Relief is a draped lidar surface, and no snow photograph exists to fly.</li>
+        <li><b>Much ground.</b> One square per kind, about 25 km flown in all.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">"Truth" here is the filmed photograph's own position on the Earth. Where two public photographs disagree, as in the forest, the pipeline is scored against the one it was filmed from.</p>
+</section>
+
+<section>
+  <h2>Data and tools</h2>
+  <ul>
+    <li><b>Photographs:</b> USDA National Agriculture Imagery Program (NAIP).</li>
+    <li><b>Heights and lidar:</b> USGS 3D Elevation Program (3DEP). Both read from Microsoft Planetary Computer.</li>
+    <li><b>Matching:</b> LoFTR, and DISK with LightGlue.</li>
+    <li><b>Position:</b> OpenCV's perspective-n-point solver with RANSAC.</li>
+    <li><b>Camera frames:</b> rendered in Blender.</li>
+  </ul>
+</section>
+
+<footer>
+  <span>Part of TengwarOSS. The navigation code is not public yet.</span>
+  <span><a href="results.tsv">results.tsv</a> &middot; <a href="../">more work</a></span>
+</footer>
+
+</main>
+</body>
+</html>
