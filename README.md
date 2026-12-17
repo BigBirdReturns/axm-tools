@@ -14,6 +14,7 @@ Old HTML addresses under the seven migrated directories redirect to the matching
 
 | Tool | What it does | Interface |
 |------|--------------|-----------|
+| [`playback/`](playback/) | Retained purchase-order replay from the public BPI 2019 log: 251,734-line summary, 656 locally recomputable examples, explicit authored checks and source scope | [Open Playback](https://bigbirdreturns.github.io/axm-tools/playback/) |
 | [`unmanned-futures/`](unmanned-futures/) | UFI-specific ground-robotics learning lab: three pathways, causal fault diagnosis, editable stopping rules, portable learner evidence and educator preparation | [Open the Ground Robotics Lab](https://bigbirdreturns.github.io/axm-tools/unmanned-futures/) |
 | [`schism/v2/`](schism/v2/) | Executable continuity test: source correction, origin closure, independent Python continuation, same-contract JavaScript return, Linux/Windows receipts and complete source | [Run SCHISM: the exit test](https://bigbirdreturns.github.io/axm-tools/schism/v2/) |
 | [`industrial-continuity/`](industrial-continuity/) | Source-bound industrial planning, correction-induced stale decisions and reviews, actual local CSV intake, independently executable offline handoff, source and adversarial tests | [Run Industrial Continuity](https://bigbirdreturns.github.io/axm-tools/industrial-continuity/) |

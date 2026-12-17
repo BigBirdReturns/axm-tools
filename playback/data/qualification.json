@@ -1,0 +1,39 @@
+{
+  "schema": "axm.playback.public-release/1",
+  "edition": "2026-12-17",
+  "htmlSha256": "c008c463388c38e26b2ebbc233b4d2bf84fc9c0f553b1298606ae61cfb477145",
+  "embeddedDataDigest": "018ab2f0e31c378dd2eef666efa535b55ad7be9324acc8e1f44371438d4aba2f",
+  "source": {
+    "recordSet": "BPI Challenge 2019",
+    "doi": "10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+    "license": "CC BY 4.0"
+  },
+  "fullLog": {
+    "lines": 251734,
+    "events": 1595923,
+    "purchaseOrders": 76349,
+    "retainedIndependentCaseAndRunMatches": 251734
+  },
+  "embeddedReplay": {
+    "examples": 656,
+    "caseAndRunMatches": 656
+  },
+  "findings": {
+    "flaggedForReview": 3645,
+    "noAuthoredFinding": 246997,
+    "returnsOrCreditsSetAside": 1092,
+    "orderAfterVendorInvoiceDate": 3427,
+    "clearanceWithoutStandingRequiredReceipt": 147,
+    "twoWayMatchLinesExcludedFromReceiptRequirement": 1044,
+    "consignmentLinesExcludedFromReceiptRequirement": 14498,
+    "ruleCountsOverlap": true
+  },
+  "limits": [
+    "Authored checks require business interpretation.",
+    "Engine agreement is not an accuracy rate.",
+    "No amount reconciliation or allocation.",
+    "Review queues are suggested; ownership is not authenticated.",
+    "Embedded digest checks retained-data consistency, not source origin.",
+    "The public page replays selected examples; full-log totals come from retained independent full runs."
+  ]
+}

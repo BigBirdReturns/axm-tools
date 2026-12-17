@@ -1,0 +1,35 @@
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const assert = require('assert');
+const crypto = require('crypto');
+const page = path.join(__dirname, '..', 'index.html');
+const bytes = fs.readFileSync(page);
+const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+assert.strictEqual(sha(bytes), 'c008c463388c38e26b2ebbc233b4d2bf84fc9c0f553b1298606ae61cfb477145', 'Release HTML digest');
+const scripts = [...bytes.toString('utf8').matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)];
+assert.strictEqual(scripts.length, 3);
+assert.strictEqual(sha(scripts[0][2]), '31a25ea5ebf3223e5ff7e8f6467b0e9202cf41098fa381d7ea75074bb5832e31', 'Engine digest');
+const context = { module: { exports: {} }, TextEncoder };
+vm.createContext(context);
+vm.runInContext(scripts[0][2], context);
+new vm.Script(scripts[2][2]);
+const f = context.module.exports;
+const data = JSON.parse(scripts[1][2]);
+const plain = { ...data }; delete plain.sha256;
+assert.strictEqual(f.digest(plain), data.sha256, 'Embedded-data digest');
+let matches = 0;
+for (const packed of data.orders) {
+  const trace = { ...packed.trace, events: packed.trace.events.map(r => [data.names[r[0]], ...r.slice(1)]) };
+  const record = f.sourceBpi2019.buildCase(trace, data.summary.asOf);
+  const result = f.run(record);
+  assert.strictEqual(record.sha256, packed.caseSha256, trace.id + ' case');
+  assert.strictEqual(result.sha256, packed.runSha256, trace.id + ' result');
+  matches++;
+}
+assert.strictEqual(matches, 656);
+assert.strictEqual(data.summary.lines, 251734);
+assert.strictEqual(data.summary.broken, 3645);
+assert.strictEqual(data.summary.returns, 1092);
+console.log(JSON.stringify({status:'PASS', releaseSha256:sha(bytes), embeddedExamples:matches, matchingCaseAndRunDigests:matches, pageDataSha256:data.sha256}, null, 2));

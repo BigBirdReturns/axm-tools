@@ -86,6 +86,8 @@ are touching tells you how much care to take.
 
 ## 3. Map (snapshot, July 2026 — trust the tree over this list)
 
+**17 December 2026 Playback publication:** `playback/` is the reviewed, self-contained public-record replay page. Its preserved Python/JavaScript engines, standard-library embedded-example verifier, qualification scope and source attribution live in that directory. The page carries 656 examples and full-log summary totals; authored findings require business interpretation. It adds no source-system writeback, authenticated ownership or joined continuation product. No scheduled writer owns its files.
+
 **27 October 2026 retained-judgment integration:** Research Continuity 2.0.0 now leads with the Genesis origin-to-successor path. The existing frozen kernel seals complete native packets in one pass; its verifier checks actual hybrid signatures and amendment lineage before the installed domain consumer replays reasons, scope and unfinished obligations. The consumer separately handles conditions, observation freshness, role declarations, discharge/waiver/reopening, source correction and successor issuance. Original Genesis/ResearchCore owners remain unchanged. Public fixtures and fresh-process/separate-node receipts are bounded software evidence; real source truth and institutional authorization remain external.
 
 
