@@ -2,9 +2,9 @@
   "schema": "manzanita-works/working-model-public-release-receipt@3",
   "result": "PASS_PUBLIC_WORKING_MODEL_V1_1_RELEASED_NO_INSTITUTIONAL_EFFECT",
   "release": "mw-working-model-v1.1.0",
-  "recorded_at": "2026-11-27T18:31:47.702254+00:00",
-  "source_sha": "242d7b9fa1903bf735279096cab3ec0c44606971",
-  "repository_head_when_recorded": "a6bb3f341e9bc4c38cb98cde0075cfe05d4db8ba",
+  "recorded_at": "2026-12-17T23:26:52.105523+00:00",
+  "source_sha": "76e28bda159aea63937ad13ad841a2fefe499831",
+  "repository_head_when_recorded": "c32bb6433581d7b4f2264c1fb6a54a7a2209b9cb",
   "page_url": "https://bigbirdreturns.github.io/axm-tools/manzanita-working-model/",
   "root_url": "https://bigbirdreturns.github.io/axm-tools/",
   "proofs": {
@@ -23,10 +23,10 @@
     "schema": "manzanita-works/working-model-live-byte-readback@3",
     "result": "PASS_EXACT_LIVE_RELEASE_BYTES",
     "release": "mw-working-model-v1.1.0",
-    "source_sha": "242d7b9fa1903bf735279096cab3ec0c44606971",
+    "source_sha": "76e28bda159aea63937ad13ad841a2fefe499831",
     "page_url": "https://bigbirdreturns.github.io/axm-tools/manzanita-working-model/",
     "root_url": "https://bigbirdreturns.github.io/axm-tools/",
-    "observed_at": "2026-11-27T18:29:53.399449+00:00",
+    "observed_at": "2026-12-17T23:24:45.775836+00:00",
     "attempt": 1,
     "root_directory_link": true,
     "files": {
@@ -114,7 +114,7 @@
     "schema": "manzanita-works/working-model-live-browser@6",
     "result": "PASS_LIVE_WORKING_MODEL_CHROMIUM_RELEASE_CAMPAIGN",
     "release": "mw-working-model-v1.1.0",
-    "source_sha": "242d7b9fa1903bf735279096cab3ec0c44606971",
+    "source_sha": "76e28bda159aea63937ad13ad841a2fefe499831",
     "page_url": "https://bigbirdreturns.github.io/axm-tools/manzanita-working-model/",
     "scenarios": 4,
     "stages_per_scenario": 7,
@@ -142,19 +142,22 @@
     "program_external_effect": "none"
   },
   "pages_deployment": {
-    "deployed_at": "2026-11-27T18:31:41.472634+00:00",
-    "source_sha": "242d7b9fa1903bf735279096cab3ec0c44606971",
-    "run_id": "46049792254",
+    "deployed_at": "2026-12-17T23:26:48.527063+00:00",
+    "source_sha": "76e28bda159aea63937ad13ad841a2fefe499831",
+    "trigger_sha": "76e28bda159aea63937ad13ad841a2fefe499831",
+    "deployed_source_sha": "81bc4501705f7ad7d145002416d478d4d050188c",
+    "artifact_id": "17175521767",
+    "run_id": "50182616478",
     "run_attempt": "1",
     "page_url": "https://bigbirdreturns.github.io/axm-tools/",
     "axm_readiness_release": "readiness-equipment-evidence/1.0"
   },
   "workflow": {
-    "run_id": 46049792177,
+    "run_id": 50182616344,
     "run_attempt": 1,
-    "artifact_id": 15224595090,
-    "artifact_url": "https://github.com/BigBirdReturns/axm-tools/actions/runs/46049792177/artifacts/15224595090",
-    "artifact_digest": "dd443ea68c1985af3f637004fea184ab3b12eb099ae944e60dbf7b9b43f58097"
+    "artifact_id": 17176115770,
+    "artifact_url": "https://github.com/BigBirdReturns/axm-tools/actions/runs/50182616344/artifacts/17176115770",
+    "artifact_digest": "7b95b72248ad7975f85d655b51a730d8fc98fe42b69c8d21362d8c8a652cc19c"
   },
   "authority": {
     "repository_owner_publication_authority_exercised": true,
