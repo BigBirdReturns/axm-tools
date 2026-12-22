@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-21T21:12:37.958592Z",
+  "generated": "2026-12-22T19:31:17.413200Z",
   "sources": [
     {
       "source": "AUSD News",
@@ -10,8 +10,8 @@
     {
       "source": "Google News",
       "scope": "district",
-      "ok": true,
-      "kept": 1
+      "ok": false,
+      "error": "HTTP Error 429: Too Many Requests"
     },
     {
       "source": "Holly Avenue News",
@@ -23,7 +23,7 @@
       "source": "LAist Education",
       "scope": "state",
       "ok": true,
-      "kept": 1
+      "kept": 2
     },
     {
       "source": "CA Dept of Education",
@@ -35,16 +35,40 @@
       "source": "Google News",
       "scope": "state",
       "ok": true,
-      "kept": 6
+      "kept": 5
     },
     {
       "source": "AUSD board schedule",
       "scope": "district",
       "ok": true,
-      "kept": 0
+      "kept": 1
     }
   ],
   "items": [
+    {
+      "id": "d2e4fe5a979a",
+      "source": "LAist Education",
+      "title": "Every California school now restricts phones. Do the bans help students learn?",
+      "summary": "There\u2019s a national debate about the effectiveness of cellphone restrictions in K-12 schools. Research this year showed little effect of strict restrictions on achievement.",
+      "link": "https://laist.com/news/education/california-schools-restricts-cell-phones-research-harvard-yale",
+      "published": "Mon, 21 Dec 2026 23:30:00 GMT",
+      "priority": "hot",
+      "scope": "state",
+      "first_seen": "2026-12-22",
+      "bills": []
+    },
+    {
+      "id": "ausd-mtg-2027-01-12",
+      "source": "AUSD Board of Education",
+      "title": "AUSD board meeting \u2014 Tuesday, January 12 at 7:00 p.m.",
+      "summary": "Regular Board of Education meeting, Arcadia Education Center Board Room (unless the schedule notes otherwise). Agenda posts on Simbli the Friday before \u2014 worth a skim for anything parents will ask about.",
+      "link": "https://simbli.eboardsolutions.com/SB_Meetings/SB_MeetingListing.aspx?S=36030512",
+      "published": "2027-01-12",
+      "priority": "hot",
+      "scope": "district",
+      "first_seen": "2026-12-22",
+      "bills": []
+    },
     {
       "id": "78c4de04182d",
       "source": "CA Dept of Education",
