@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-22T19:31:17.413200Z",
+  "generated": "2026-12-23T19:12:54.673366Z",
   "sources": [
     {
       "source": "AUSD News",
@@ -11,7 +11,7 @@
       "source": "Google News",
       "scope": "district",
       "ok": false,
-      "error": "HTTP Error 429: Too Many Requests"
+      "error": "HTTP Error 503: Service Unavailable"
     },
     {
       "source": "Holly Avenue News",
@@ -34,8 +34,8 @@
     {
       "source": "Google News",
       "scope": "state",
-      "ok": true,
-      "kept": 5
+      "ok": false,
+      "error": "HTTP Error 503: Service Unavailable"
     },
     {
       "source": "AUSD board schedule",
