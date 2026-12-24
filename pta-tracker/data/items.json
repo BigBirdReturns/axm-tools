@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23T19:12:54.673366Z",
+  "generated": "2026-12-24T06:14:18.467951Z",
   "sources": [
     {
       "source": "AUSD News",
@@ -10,8 +10,8 @@
     {
       "source": "Google News",
       "scope": "district",
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "kept": 0
     },
     {
       "source": "Holly Avenue News",
@@ -23,19 +23,19 @@
       "source": "LAist Education",
       "scope": "state",
       "ok": true,
-      "kept": 2
+      "kept": 1
     },
     {
       "source": "CA Dept of Education",
       "scope": "state",
-      "ok": true,
-      "kept": 1
+      "ok": false,
+      "error": "HTTP Error 303: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error messag"
     },
     {
       "source": "Google News",
       "scope": "state",
-      "ok": false,
-      "error": "HTTP Error 503: Service Unavailable"
+      "ok": true,
+      "kept": 5
     },
     {
       "source": "AUSD board schedule",
