@@ -254,10 +254,17 @@ async function run(browser, name, test, options = {}) {
         narration = await page.evaluate(() => { const media = window.__acceptanceMedia[0]; return { source: media.currentSrc, currentTime: media.currentTime, readyState: media.readyState }; });
       }
       await click(page, '#walk-pause'); await contains(page, '#walk-pause', /^Play$/);
+      // Pause freezes the clock before the next animation frame paints its final width.
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
       const paused = await page.locator('#walkbar').evaluate(element => parseFloat(element.style.width));
+      const pausedAudioTime = voice ? await page.evaluate(() => window.__acceptanceMedia[0].currentTime) : null;
       await page.waitForTimeout(220);
-      assert.ok(Math.abs(await page.locator('#walkbar').evaluate(element => parseFloat(element.style.width)) - paused) < 0.001);
-      if (voice) assert.equal(await page.evaluate(() => window.__acceptanceMedia[0].paused), true);
+      const afterPause = await page.locator('#walkbar').evaluate(element => parseFloat(element.style.width));
+      assert.ok(Math.abs(afterPause - paused) < 0.001);
+      if (voice) {
+        assert.equal(await page.evaluate(() => window.__acceptanceMedia[0].paused), true);
+        assert.equal(await page.evaluate(() => window.__acceptanceMedia[0].currentTime), pausedAudioTime, 'Narration time must remain stopped while paused');
+      }
       await click(page, '#walk-pause'); await contains(page, '#walk-pause', /^Pause$/);
       await page.waitForFunction(before => parseFloat(document.querySelector('#walkbar').style.width) > before, paused);
       await click(page, '#walk-stop'); assert.equal(await page.locator('#walk').isVisible(), false);
@@ -265,7 +272,7 @@ async function run(browser, name, test, options = {}) {
       await click(page, '#go-watch'); await watchReady(page);
       assert.equal(await read(page, '#walksay'), await page.evaluate(() => AXM_SHOW.beats[0].say));
       await click(page, '#walk-stop'); await contains(page, '#order-ship_4471>summary', /All 140 cases can ship/);
-      return { narration, stopRestoredOrder4471Cases: 140, pauseResumeRestart: true };
+      return { narration, stopRestoredOrder4471Cases: 140, pauseResumeRestart: true, pauseObservation: { progressBefore: paused, progressAfter: afterPause, audioTime: pausedAudioTime, observationMilliseconds: 220 } };
     });
 
     await run(browser, 'Watch completes its real controls when browser audio is unavailable', async page => {
