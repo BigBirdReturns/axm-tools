@@ -1,0 +1,35 @@
+name: Operations workflow acceptance
+
+on:
+  push:
+    paths:
+      - 'operations/**'
+      - 'cesmii-proof/workbench/**'
+      - 'team-commons/core.js'
+      - '.github/actions/qualify-operations/**'
+      - '.github/workflows/**'
+      - '.gitattributes'
+  pull_request:
+    paths:
+      - 'operations/**'
+      - 'cesmii-proof/workbench/**'
+      - 'team-commons/core.js'
+      - '.github/actions/qualify-operations/**'
+      - '.github/workflows/**'
+      - '.gitattributes'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: operations-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: ./.github/actions/qualify-operations

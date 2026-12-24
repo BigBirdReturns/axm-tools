@@ -1,0 +1,107 @@
+{
+  "schema": "axm-operations-media/1",
+  "plant": "la-criolla",
+  "source_paths_relative_to": "operations",
+  "published_paths_relative_to": "operations/la-criolla",
+  "recorded_page_sha256": "0e8be0cf4e6c25c80d79ec335636e9931874f0bc1f2128a1fe6bb5ca54d8a665",
+  "story_sources": {
+    "app.js": {
+      "bytes": 19211,
+      "sha256": "1e317954dab760a2288bbec8df222edba5fa48eb41aa307832c0683ce4c48e1e"
+    },
+    "operation.js": {
+      "bytes": 10775,
+      "sha256": "b1841a37630157dbae20610c42ba5d04cb4b96b570a1d92928e8f108012a6962"
+    },
+    "show.js": {
+      "bytes": 7888,
+      "sha256": "2b557b063e85c0ad73b7bb4ad4edb74c5aca7590a8ab718c6c218823f62563ca"
+    },
+    "engine/core.js": {
+      "bytes": 19804,
+      "sha256": "ad356f7853e1123a0414d1b40c428004934c0defe3b69ccde77987703a5657dc"
+    },
+    "engine/commons-core.js": {
+      "bytes": 14055,
+      "sha256": "0158ea96c0c99a4f479e37573bacf26916348318e2811b75196ce390cab36cdd"
+    },
+    "plants/la-criolla/own-brand.json": {
+      "bytes": 29998,
+      "sha256": "61d6c368c01107d0abe29a6088078c3c40acb840564a17cfa9548b3212a937d0"
+    },
+    "plants/la-criolla/private-label.json": {
+      "bytes": 11186,
+      "sha256": "5dc006f9367270f0bd15031b9a821e47cbdb30f92d83ae39ddbb431bd44f5f6d"
+    },
+    "plants/la-criolla/show.json": {
+      "bytes": 2904,
+      "sha256": "d72cbffe8615d174158187905945653207e7991940ab7e1004096cea18687f0a"
+    },
+    "plants/la-criolla/show-times.json": {
+      "bytes": 4422,
+      "sha256": "f3992f8164784d59989b87bdd9a9c5a643f9e24fcab9c31df813ecbb5b317d6a"
+    }
+  },
+  "narration": {
+    "source": "plants/la-criolla/show.mp3",
+    "published": "show.mp3",
+    "bytes": 464276,
+    "sha256": "ca164c6efb5f16499390edd9e008743c012acda44150ce4bff360f30b88fe0ea",
+    "seconds": 57.964729
+  },
+  "videos": [
+    {
+      "source": "plants/la-criolla/film/la-criolla-wide.mp4",
+      "published": "la-criolla-wide.mp4",
+      "bytes": 7838674,
+      "sha256": "bd57f0d46940bc14df214c27bca85648aace27793f94653d5bac27d6c7025ef1",
+      "shape": "landscape",
+      "seconds": 61.333333,
+      "width": 1920,
+      "height": 1080,
+      "frames": 1840,
+      "fps": 30,
+      "pixel_format": "yuv420p"
+    },
+    {
+      "source": "plants/la-criolla/film/la-criolla-phone.mp4",
+      "published": "la-criolla-phone.mp4",
+      "bytes": 11333789,
+      "sha256": "db68ae2c322a2dce4a377120df4ca74d7e5c91f070f7dbf6c99cb7ee955747b3",
+      "shape": "portrait",
+      "seconds": 61.333333,
+      "width": 1080,
+      "height": 1920,
+      "frames": 1840,
+      "fps": 30,
+      "pixel_format": "yuv420p"
+    }
+  ],
+  "supporting_assets": [
+    {
+      "source": "plants/la-criolla/film/la-criolla.vtt",
+      "published": "la-criolla.vtt",
+      "bytes": 1304,
+      "sha256": "9a63266ce9d1557b4753a17e3410b2a28ed102563a3c25640d70127857b8c418"
+    },
+    {
+      "source": "plants/la-criolla/film/la-criolla.srt",
+      "published": "la-criolla.srt",
+      "bytes": 1296,
+      "sha256": "4bbdaf4a60194da59c316602619d8cfb9af35b3f36f5b981521b8c3e8e07f628"
+    },
+    {
+      "source": "plants/la-criolla/film/la-criolla-wide.jpg",
+      "published": "la-criolla-wide.jpg",
+      "bytes": 317101,
+      "sha256": "5eeb921e7ced5e1d0dcc768f304f5d73968ec53854a5a7648e57133beee50b4d"
+    },
+    {
+      "source": "plants/la-criolla/film/la-criolla-phone.jpg",
+      "published": "la-criolla-phone.jpg",
+      "bytes": 256778,
+      "sha256": "27d579b495b80a916fb3b83354048732618e1a6f24c10be1552b8499ee69090a"
+    }
+  ],
+  "update_rule": "When model or walkthrough runtime, story, or timing changes, re-record both films from that source, regenerate captions and posters, verify complete video/audio decoding and narration correspondence, and update story_sources and asset identities together. Surrounding presentation changes still require an exact fresh route build and browser acceptance."
+}

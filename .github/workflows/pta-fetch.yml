@@ -263,6 +263,9 @@ jobs:
         id: pages_source
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+      - name: Qualify the operations page before publishing the shared site
+        uses: ./.github/actions/qualify-operations
+
       - name: Upload site
         id: upload_pages
         uses: actions/upload-pages-artifact@v5.0.0

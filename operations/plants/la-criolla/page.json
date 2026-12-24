@@ -1,0 +1,83 @@
+{
+  "title": "Today's spice run",
+  "search": "A working model of one day at a spice plant: ingredient lots, batches, packing and customer orders. Change a number, such as a lot that weighs light or goes on hold, and see which orders it moves and which stand. It can play itself with a narrator or walk you through step by step, and a wiring map shows what each number reaches. Red-capped spice jars on white, in La Criolla's own red, cream and serif. Also a production plan, lot traceability and order promising demo.",
+  "from": "Drawn up for La Criolla from its public listing. Every number here is an example, not one of its records.",
+  "mark": {
+    "alt": "La Criolla",
+    "note": "A working example built by AXM. Not La Criolla's own system."
+  },
+  "fonts": [
+    "https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Young+Serif&display=swap"
+  ],
+  "fontChecks": [
+    "400 40px \"Young Serif\"",
+    "400 16px \"Poppins\"",
+    "500 16px \"Poppins\"",
+    "600 16px \"Poppins\"",
+    "700 16px \"Poppins\""
+  ],
+  "field": [
+    "#ffffff",
+    "#ffffff"
+  ],
+  "foot": [
+    "Your own lots, recipes, counts and orders would replace the examples, and your rules would replace these.",
+    "The narrator is a computer voice. Jonathan Sandhu, AXM. jvssandhu@gmail.com"
+  ],
+  "operations": [
+    "own-brand.json",
+    "private-label.json"
+  ],
+  "how": [
+    [
+      "A number",
+      "Every number carries who gave it and when. A scale or a filler can hand one over the same way a person does."
+    ],
+    [
+      "An answer",
+      "A few yes or no rules over those numbers. The rules live in the plant's own file, apart from the code."
+    ],
+    [
+      "The next line",
+      "The second tab, Harbor's private label run, was added as one data file, with no change to the code."
+    ],
+    [
+      "A saved record",
+      "Opening one works out every answer again and refuses a file where any answer does not follow. The engine that does it is the one in AXM's CESMII workbench, byte for byte."
+    ],
+    [
+      "Not here yet",
+      "No live machine or office system is connected, names are not checked against a login, and no plant has run on it. A saved file shows that it agrees with itself, not who made it."
+    ]
+  ],
+  "media": {
+    "title": "See the whole run",
+    "description": "A one-minute recording of this page working through the oregano shortage, preserving the old answers and handing over the record.",
+    "videos": [
+      {
+        "title": "Wide view",
+        "file": "film/la-criolla-wide.mp4",
+        "poster": "film/la-criolla-wide.jpg",
+        "captions": "film/la-criolla.vtt"
+      },
+      {
+        "title": "Phone view",
+        "file": "film/la-criolla-phone.mp4",
+        "poster": "film/la-criolla-phone.jpg",
+        "captions": "film/la-criolla.vtt",
+        "portrait": true
+      }
+    ],
+    "downloads": [
+      {
+        "title": "English captions (VTT)",
+        "file": "film/la-criolla.vtt"
+      },
+      {
+        "title": "English subtitles (SRT)",
+        "file": "film/la-criolla.srt"
+      }
+    ]
+  }
+}

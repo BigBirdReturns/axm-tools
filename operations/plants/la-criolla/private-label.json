@@ -1,0 +1,57 @@
+{
+  "schema": "axm-operation/1",
+  "id": "private-label",
+  "title": "Private label",
+  "question": "Can Harbor's order ship?",
+  "evidence_class": "synthetic",
+  "facts": [
+    {"id": "bulk", "label": "Harbor's rub, in bulk", "owner": "Receiving", "observed_at": "06:35", "says": "Lot {lot}, {received} lb, owned by {belongs}", "note": "The customer sends its own finished blend. It can only go into the customer's own jars.", "values": {"lot": "HF-88", "belongs": "Harbor Foods", "received": 800, "sampled": 2, "status": "released"}, "fields": [{"id": "lot", "label": "Lot"}, {"id": "belongs", "label": "Belongs to"}, {"id": "received", "label": "Pounds received", "number": true}, {"id": "sampled", "label": "Pounds pulled for samples", "number": true}, {"id": "status", "label": "Quality status", "choices": [["released", "Released"], ["hold", "On hold"], [null, "Result not back"]]}]},
+    {"id": "po", "label": "Purchase order 7712", "owner": "Sales", "observed_at": "06:30", "says": "{customer}, {cases} cases", "note": "Twelve 8 oz jars to a case, 6 lb. Harbor accepts a short order down to an agreed percent.", "values": {"customer": "Harbor Foods", "cases": 130, "lb_case": 6, "least_pct": 95}, "fields": [{"id": "cases", "label": "Cases ordered", "number": true}, {"id": "least_pct", "label": "Smallest percent accepted", "number": true}]},
+    {"id": "label", "label": "Label", "owner": "Quality", "observed_at": "07:05", "says": "Version {on_roll} on the roll, version {approved} approved", "values": {"on_roll": "C", "approved": "C"}, "fields": [{"id": "on_roll", "label": "Version on the roll"}, {"id": "approved", "label": "Version Harbor approved"}]},
+    {"id": "line", "label": "Line 2 allergen swab", "owner": "Quality", "observed_at": "07:15", "says": "After a sesame blend", "values": {"swab": "passed"}, "fields": [{"id": "swab", "label": "Swab", "choices": [["passed", "Passed"], ["failed", "Failed"], [null, "Not swabbed yet"]]}]},
+    {"id": "jars8", "label": "8 oz jars and lids", "owner": "Warehouse", "observed_at": "06:45", "says": "{count} on hand", "values": {"count": 1680, "per_case": 12}, "fields": [{"id": "count", "label": "Jars on hand", "number": true}]}
+  ],
+  "decisions": [
+    {"id": "use_bulk", "title": "Harbor's material", "uses": ["bulk", "po"], "amount": "size", "gates": ["theirs", "bulk_ok"], "text": {"full": "{amount} lb, enough for the order", "part": "{amount} of {target} lb", "stop": "Do not use", "unknown": "Cannot say yet"}, "sound": ["bulk_adds_up"], "rules": [
+       {"id": "theirs", "label": "The lot belongs to this customer", "op": "eq", "left": {"source": "bulk", "field": "belongs"}, "right": {"source": "po", "field": "customer"}, "says": "Lot {bulk.lot} belongs to {bulk.belongs}", "because": {"no": "lot {bulk.lot} belongs to {bulk.belongs}, not {po.customer}", "unknown": "nobody has said who owns lot {bulk.lot}"}},
+       {"id": "bulk_ok", "label": "The lot is released", "op": "eq", "left": {"source": "bulk", "field": "status"}, "right": "released", "says": "Lot {bulk.lot} is released", "because": {"no": "lot {bulk.lot} is on hold", "unknown": "the lab result on lot {bulk.lot} is not back"}},
+       {"id": "bulk_adds_up", "label": "Their weights agree with each other", "op": "gte", "left": {"source": "bulk", "field": "received"}, "right": {"source": "bulk", "field": "sampled"}, "says": "{left} lb received, {right} lb pulled for samples", "because": {"no": "lot {bulk.lot} shows {right} lb pulled from only {left} lb received", "unknown": "lot {bulk.lot} has not been weighed"}},
+       {"id": "size", "label": "The lot covers the order", "op": "gte", "left": {"op": "min", "args": [{"op": "multiply", "args": [{"source": "po", "field": "cases"}, {"source": "po", "field": "lb_case"}]}, {"op": "subtract", "args": [{"source": "bulk", "field": "received"}, {"source": "bulk", "field": "sampled"}]}]}, "right": {"op": "multiply", "args": [{"source": "po", "field": "cases"}, {"source": "po", "field": "lb_case"}]}, "says": "{left} lb can go in, and the order needs {right} lb", "because": {"no": "lot {bulk.lot} holds {left} lb of the {right} lb the order needs", "unknown": "lot {bulk.lot} has not been weighed"}}
+     ]},
+    {"id": "pack", "title": "Packing on line 2", "uses": ["po", "label", "line", "jars8"], "takes": [{"as": "rub", "label": "Harbor's material", "from": "use_bulk"}], "amount": "size", "gates": ["right_label", "clean"], "whole": true, "text": {"full": "{amount} cases can be packed, as ordered", "part": "{amount} of {target} cases can be packed", "none": "Nothing to pack", "stop": "Do not run the line", "unknown": "Cannot say yet"}, "rules": [
+       {"id": "right_label", "label": "The approved label is on the roll", "op": "eq", "left": {"source": "label", "field": "on_roll"}, "right": {"source": "label", "field": "approved"}, "says": "Label {label.on_roll} is on the roll and {label.approved} is approved", "because": {"no": "label {label.on_roll} is on the roll and Harbor approved {label.approved}", "unknown": "the label version is not known"}},
+       {"id": "clean", "label": "The line passed its allergen swab", "op": "eq", "left": {"source": "line", "field": "swab"}, "right": "passed", "says": "Line 2 passed its swab after sesame", "because": {"no": "line 2 failed its swab after sesame", "unknown": "line 2 has not been swabbed since sesame"}},
+       {"id": "rub_covers", "label": "The material covers the order", "op": "gte", "left": {"op": "divide", "args": [{"source": "rub", "field": "amount"}, {"source": "po", "field": "lb_case"}]}, "right": {"source": "po", "field": "cases"}, "says": "Harbor's material fills {left} cases", "via": "use_bulk"},
+       {"id": "jars_cover", "label": "Jars cover the order", "op": "gte", "left": {"op": "divide", "args": [{"source": "jars8", "field": "count"}, {"source": "jars8", "field": "per_case"}]}, "right": {"source": "po", "field": "cases"}, "says": "The 8 oz jars on hand fill {left} cases", "because": {"no": "there are only enough 8 oz jars for {left} cases", "unknown": "the 8 oz jars have not been counted"}},
+       {"id": "size", "label": "Packing covers the order", "op": "gte", "left": {"op": "min", "args": [{"source": "po", "field": "cases"}, {"op": "divide", "args": [{"source": "rub", "field": "amount"}, {"source": "po", "field": "lb_case"}]}, {"op": "divide", "args": [{"source": "jars8", "field": "count"}, {"source": "jars8", "field": "per_case"}]}]}, "right": {"source": "po", "field": "cases"}, "says": "{left} of the {right} cases ordered can be packed"}
+     ]},
+    {"id": "ship_7712", "title": "Order 7712", "uses": ["po"], "takes": [{"as": "packed", "label": "Cases that can be packed", "from": "pack"}], "amount": "fill", "whole": true, "brief": "{amount} of {po.cases} cases is under the {po.least_pct}% Harbor accepts", "text": {"full": "{amount} of {po.cases} cases can ship, enough for Harbor", "part": "{amount} of {po.cases} cases, too few for Harbor", "none": "Nothing can ship, {po.cases} short", "unknown": "Cannot say yet"}, "rules": [
+       {"id": "fill", "label": "Packed cases meet the smallest share accepted", "op": "gte", "left": {"source": "packed", "field": "amount"}, "right": {"op": "divide", "args": [{"op": "multiply", "args": [{"source": "po", "field": "cases"}, {"source": "po", "field": "least_pct"}]}, 100]}, "says": "{packed.amount} of {po.cases} cases can be packed, and Harbor accepts {po.least_pct}% of the order", "via": ["pack"], "because": {"no": "only {packed.amount} cases can be packed", "unknown": "the size of the order is not known"}}
+     ]},
+    {"id": "give_back", "title": "Material to return", "uses": ["bulk", "po"], "takes": [{"as": "packed", "label": "Cases that can be packed", "from": "pack"}], "amount": "left", "text": {"full": "{amount} lb will be left to return to {bulk.belongs}", "part": "Nothing will be left to return", "none": "Nothing will be left to return", "unknown": "Cannot say yet", "stop": "Hold it until the line has run"}, "gates": ["ran"], "sound": ["bulk_adds_up"], "rules": [
+       {"id": "ran", "label": "The line has something to pack", "op": "gt", "left": {"source": "packed", "field": "amount"}, "right": 0, "says": "{packed.amount} cases can come off the line", "via": ["pack"], "because": {"no": "nothing is being packed", "unknown": "nobody can say yet how much will be packed"}},
+       {"id": "bulk_adds_up", "label": "Their weights agree with each other", "op": "gte", "left": {"source": "bulk", "field": "received"}, "right": {"source": "bulk", "field": "sampled"}, "says": "{left} lb received, {right} lb pulled for samples", "because": {"no": "lot {bulk.lot} shows {right} lb pulled from only {left} lb received", "unknown": "lot {bulk.lot} has not been weighed"}},
+       {"id": "left", "label": "Material is left after packing", "op": "gt", "left": {"op": "subtract", "args": [{"op": "subtract", "args": [{"source": "bulk", "field": "received"}, {"source": "bulk", "field": "sampled"}]}, {"op": "multiply", "args": [{"source": "packed", "field": "amount"}, {"source": "po", "field": "lb_case"}]}]}, "right": 0, "says": "{packed.amount} cases use up all but {left} lb", "because": {"no": "packing uses all of it", "unknown": "the order does not say how much goes in a case"}}
+     ]}
+  ],
+  "view": {
+    "answer": {"full": "Yes, Harbor's order can ship.", "part": "Not yet.", "none": "No, nothing ships.", "unknown": "Cannot say yet.", "moved": "Not settled."},
+    "full_note": "{ship_7712.amount} of {ship_7712.ctx.po.cases} cases can go out. {give_back.text}.",
+    "per_jar": 10,
+    "jar_note": "Each small jar is 10 cases. An empty jar is not covered.",
+    "colors": {"bulk": "#7a3420"},
+    "products": [
+      {"name": "Harbor's rub", "sub": "8 oz jars, their label", "batch": "use_bulk", "pack": "pack", "layers": [["bulk", 1]], "orders": [["ship_7712", "po"]]}
+    ],
+    "also": [["give_back", "To return"]],
+    "groups": [["Customer material", ["bulk"]], ["Worked out", ["use_bulk", "pack", "give_back"]], ["Order", ["po"]], ["Counted or checked", ["label", "line", "jars8"]]],
+    "changes": [
+      {"label": "Harbor approves label D", "fact": "label", "when": {"on_roll": "C", "approved": "C"}, "set": {"approved": "D"}, "who": "Harbor Foods", "note": "New allergen wording. C is withdrawn."},
+      {"label": "Load the D labels", "fact": "label", "when": {"on_roll": "C", "approved": "D"}, "set": {"on_roll": "D"}, "who": "Line 2", "note": "Roll changed and checked."},
+      {"label": "Their lot weighs 90 lb light", "fact": "bulk", "when": {"received": 800}, "set": {"received": 710}, "who": "Receiving", "note": "Reweighed on the floor scale."},
+      {"label": "Harbor accepts 90% this once", "fact": "po", "when": {"least_pct": 95}, "set": {"least_pct": 90}, "who": "Harbor Foods", "note": "Agreed by email for this order only."},
+      {"label": "Harbor cuts the order to 110", "fact": "po", "when": {"cases": 130}, "set": {"cases": 110}, "who": "Sales", "note": "Revised purchase order."},
+      {"label": "Line 2 has not been swabbed", "fact": "line", "when": {"swab": "passed"}, "set": {"swab": null}, "who": "Quality", "note": "The swab on file was from line 1."}
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<meta name="claude:search" content="{{search}}">
+<meta name="viewport" content="width=device-width,initial-scale=1"><!--HEAD-->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--FONTS-->
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="top band"><div class="in">
+<p class="from">{{from}}</p><!--MARK-->
+<div class="tabs" id="tabs"></div>
+<div class="ways" id="ways"></div>
+<div class="left"><div class="ask"><h1 id="q">{{question}}</h1><p class="say" id="say" aria-live="polite">Working it out.</p><p class="more" id="more"></p></div>
+<div class="try"><h2>Something changed? Try one.</h2><div class="chips" id="chips"></div><div class="lastly" id="lastly"></div></div></div>
+<div><div class="goods" id="goods"></div><p class="key" id="key" style="margin-top:16px"></p></div>
+</div></header>
+<main>
+<section class="band"><div class="in"><h2>What the answer rests on</h2><p class="lead">Open any line to see its basis. Change a number and nothing downstream moves until you work it through.</p><div class="rests" id="rests"></div></div></section>
+<section class="after band"><div class="in">
+<div><h2>What changed, and what it moved</h2><ul class="log" id="log"></ul></div>
+<div><h2>Hand it to the next person</h2><p class="lead">The numbers, who gave them, every answer and the ones it replaced travel in one file.</p><div class="note" id="note"></div><div class="acts"><button class="solid" id="copy">Copy the note</button><button class="line" id="save">Save the record</button><button class="line" id="pick">Open a record</button><button class="line" id="recheck">Recheck every answer</button><button class="line" id="alter">Alter one and recheck</button></div><input class="file" type="file" id="file" accept="application/json,.json" aria-label="Open a saved record" tabindex="-1"><p class="told" id="told" aria-live="polite"></p></div>
+</div></section>
+<!--MEDIA-->
+<section class="wired band" id="how"><div class="in"><h2>How it is wired</h2><p class="lead">For whoever would connect this to a real plant. Press a number to see how far it reaches.</p><div class="wiring"><div><div class="map" id="map"></div><p class="mapsay" id="mapsay" aria-live="polite"></p></div><dl>{{how}}</dl></div></div></section>
+</main>
+<footer class="foot band"><div class="in">{{foot}}</div></footer>
+<div class="bar" id="bar" role="status" hidden><div class="in"><p id="barsay"></p><button id="work">Work it through</button></div></div>
+<div id="rings" aria-hidden="true"></div>
+<div class="walk" id="walk" role="region" aria-label="Walk through" hidden><i id="walkbar"></i><div class="in"><p><span id="walksay"></span> <b id="walkask"></b></p><div class="walkacts" id="walkacts"></div></div></div>
+<!--SCRIPTS-->
+</body>
+</html>

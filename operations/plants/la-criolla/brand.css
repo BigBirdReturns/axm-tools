@@ -1,0 +1,55 @@
+/* La Criolla's own look, read from lacriolla.com on 23 December 2026: its red, cream and yellow as its stylesheet states them,
+   Young Serif headings, Poppins text, 5px corners, white pages, a red bar on top and red-capped glass jars.
+   Colour still means an ingredient lot. Status is said in words and black. */
+:root,:root[data-theme=dark]{color-scheme:light;
+ --red:oklch(0.5463845356 0.2240242063 28.9821208853);--red-hover:oklch(0.628 0.224 28.9821208853);
+ --cream:oklch(0.9668162534 0.0363961681 86.1734776106);--yellow:oklch(0.8769204131 0.1795772965 93.1299442451);
+ --ink:#000000;--paper:#ffffff;--text:#000000;--soft:#5f5f5f;--line:#00000026;--well:var(--cream);--btn:var(--red);--btnt:#ffffff;
+ --head:"Young Serif",Georgia,"Times New Roman",serif;--headw:400;--body:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline-color:#000}
+
+/* The red bar and the mark */
+.top{background:#fff;color:#000;padding-block:0 clamp(26px,3vw,44px)}
+.from{max-width:none;font-size:14px;font-weight:600;color:#fff;background:var(--red);padding:9px 0;box-shadow:0 0 0 100vmax var(--red);clip-path:inset(0 -100vmax)}
+.mark{display:flex;align-items:center;gap:14px}
+.mark img{display:block;height:clamp(56px,6vw,74px);width:auto}
+.mark span{font-size:13px;line-height:1.35;color:var(--soft);border-left:1.5px solid var(--line);padding-left:14px;max-width:24ch}
+@media (max-width:979px){.mark{order:0}}
+@media (min-width:980px){.top .mark{grid-column:1;grid-row:2}.top .ways{grid-column:2;grid-row:2;align-self:center}.top .tabs{grid-column:1/-1;grid-row:3}.top .left,.top .in>div:last-child{grid-row:4}}
+
+/* Headings are a regular-weight serif, wider than the condensed face they replace */
+h2{font-size:clamp(24px,3vw,32px);line-height:1.14}
+.ask h1{font-size:clamp(34px,4.6vw,54px);line-height:1.08}
+.say{font-size:clamp(22px,2.6vw,30px);line-height:1.2;margin-top:14px;padding:8px 14px;border-radius:5px;background:var(--cream)}
+.try h2{font-size:19px}.good h2{font-size:25px}.good h2 small{font-size:14px}
+.rests h3{font-size:19px}.map h3{font-size:17px}.wired dt{font-size:19px;line-height:1.2}
+
+/* Buttons: red for the one thing to press, black outline for the rest */
+.tabs button{border-width:1.5px;border-radius:5px;font-weight:500}
+.ways button{background:var(--red);border-radius:5px;font-weight:500}
+.ways #go-try{background:#fff;color:#000;border:1.5px solid #000}
+.chips button,.back{border-width:1.5px;border-radius:5px}
+@media(hover:hover){.ways button:not(#go-try):hover{background:var(--red-hover)}.chips button:not(:disabled):hover,.back:hover{background:var(--red);border-color:var(--red);color:#fff}}
+.solid,.line,input,select,.note{border-radius:5px}.solid,.line{font-weight:500}
+.line,.note,.map button{border-color:#000}
+.map button[aria-pressed=true]{background:#000;color:#fff}
+.tag{background:#000;color:#fff}
+
+/* Red-capped jars */
+.big{background:#fff;border-radius:10px 10px 14px 14px}
+.big::before{background:var(--red);height:17px;top:-21px;border-radius:5px 5px 2px 2px}
+.jar::before{background:var(--red)}
+
+/* Bands */
+.bar{background:#000}
+.bar button{background:var(--red);color:#fff;border-radius:5px;font-weight:600}
+.after{background:var(--cream)}
+.foot{background:var(--red);color:#fff}
+.foot a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.map .hit{border-color:var(--red)}.map path.on{stroke:var(--red)}
+
+/* The walk */
+#rings i{border-color:var(--red)}
+.walk{border-top-color:var(--red)}
+.walk b{background:var(--yellow);color:#000}
+#walkbar{background:var(--red)}

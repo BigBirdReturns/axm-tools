@@ -373,6 +373,9 @@ jobs:
           path: ${{ runner.temp }}/cantos-compat-manifest.json
           if-no-files-found: error
           retention-days: 30
+      - name: Qualify the operations page before publishing the shared site
+        uses: ./.github/actions/qualify-operations
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

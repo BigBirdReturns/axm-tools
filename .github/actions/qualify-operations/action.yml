@@ -1,0 +1,45 @@
+name: Qualify Operations publication
+description: Recompute both modeled lines, reproduce published bytes, decode retained media, and exercise the real browser workflow.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v7.0.0
+      with:
+        python-version: '3.12'
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Install isolated browser and media acceptance tools
+      shell: bash
+      run: |
+        set -euo pipefail
+        npm install --prefix "$RUNNER_TEMP/operations-browser-tooling" --no-save --no-audit --no-fund playwright@1.65.0
+        "$RUNNER_TEMP/operations-browser-tooling/node_modules/.bin/playwright" install --with-deps chromium
+        if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes ffmpeg
+        fi
+
+    - name: Recompute modeled operations and verify the exact publication
+      shell: bash
+      run: python operations/check-release.py --out "$RUNNER_TEMP/operations-acceptance"
+
+    - name: Exercise both published lines, saved records, narration, walkthrough and films
+      shell: bash
+      env:
+        PLAYWRIGHT: ${{ runner.temp }}/operations-browser-tooling/node_modules/playwright
+      run: node operations/browser-test.cjs operations/la-criolla/index.html --out "$RUNNER_TEMP/operations-acceptance/browser" --require-media
+
+    - name: Retain Operations acceptance evidence
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: operations-acceptance-${{ github.job }}-${{ github.run_id }}-${{ github.run_attempt }}
+        path: |
+          ${{ runner.temp }}/operations-acceptance/*.json
+          ${{ runner.temp }}/operations-acceptance/*.log
+          ${{ runner.temp }}/operations-acceptance/browser
+        if-no-files-found: warn
+        retention-days: 30

@@ -1,0 +1,28 @@
+{
+  "schema": "axm-operation-show/1",
+  "operation": "own-brand",
+  "voice": {"seeds": [41, 42, 43], "restAfterBeat": 0.55, "restAfterChapter": 0.9, "leadIn": 0.7, "tailOut": 3.2, "targetWpm": 158, "unit": "sentence", "restInBeat": 0.32, "pitch": 183},
+  "close": "Jonathan Sandhu, AXM. jvssandhu@gmail.com",
+  "beats": [
+    {"id": "b01", "say": "One day at a spice plant. Two blends, four orders, and all four can ship.",
+     "ring": [["blends", ".good>.big", "if seen"], ["orders", ".order>summary", "if seen"], ["all", "#say"]]},
+    {"id": "b02", "say": "Then the oregano comes in 22 pounds light.", "spoken": "Then the oregano comes in twenty-two pounds light.",
+     "ring": [["oregano", "#try-0"]], "press": ["light", "#try-0"], "ask": "Press it."},
+    {"id": "b03", "say": "Five answers rest on that number, and it marks every one. The other four stand.", "rest": 0.9,
+     "ring": [["Five", "#barsay"], ["marks", ".good.unsettled", "if seen"], ["other", ".good:not(.unsettled)", "if seen"]]},
+    {"id": "b04", "say": "Work it through.",
+     "ring": [["Work", "#work"]], "press": ["through", "#work"], "ask": "Press the button."},
+    {"id": "b05", "say": "One order comes up short. Order 4480 gets 51 of its 70 cases. The other three still ship.", "spoken": "One order comes up short. Order forty-four eighty gets fifty-one of its seventy cases. The other three still ship.", "rest": 1.2,
+     "ring": [["One", "#say"], ["4480", "#order-ship_4480>summary"], ["other", ".order:not(#order-ship_4480)>summary", "if seen"]]},
+    {"id": "b06", "say": "Open it and it says why. The oregano covers 513 pounds of a 600 pound batch, and the grocery order goes first.", "spoken": "Open it and it says why. The oregano covers five hundred and thirteen pounds of a six hundred pound batch, and the grocery order goes first.",
+     "ring": [["Open", "#order-ship_4480>summary"], ["oregano", "#order-ship_4480 .because"], ["grocery", "#order-ship_4480 .checks"]], "press": ["it", "#s-order-ship_4480"], "ask": "Open it."},
+    {"id": "b07", "say": "The answer it replaced is still there, with the time.",
+     "ring": [["answer", "#order-ship_4480 .replaced"]]},
+    {"id": "b08", "say": "The next shift gets one file. It says who gave each number, what changed, and what that moved.", "rest": 1.1,
+     "ring": [["file", "#note"]]},
+    {"id": "b09", "say": "Opening it works every answer out again. Slip in a different answer and it won't open.", "spoken": "Opening it works every answer out again. Slip in a different answer, and it won't open.",
+     "ring": [["Opening", "#recheck"], ["Slip", "#alter"], ["won't", "#told"]], "press": ["different", "#alter"], "ask": "Press Alter one and recheck."},
+    {"id": "b10", "say": "These numbers are examples. Put in yours.", "rest": 1.2,
+     "ring": [["These", ".from"], ["Put", "#chips"]], "ask": "Open any line further down and type your own."}
+  ]
+}
