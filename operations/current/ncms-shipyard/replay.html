@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>East Yard · Dock release replay</title>
+<style>
+:root {
+  --accent: #215277;
+  --accent-ink: #ffffff;
+  --accent-text: var(--accent);
+  --lid: #6699cc;
+  --ink: var(--accent);
+  --text: #141617;
+  --bg: #f2f3f5;
+  --line: color-mix(in srgb, var(--ink) 14%, white);
+  --well: color-mix(in srgb, var(--bg) 55%, white);
+  --soft: color-mix(in srgb, var(--ink) 76%, #8e9fb8);
+  --head: "Inter", Arial, sans-serif;
+  --headw: 700;
+  --body: var(--head);
+}
+
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 var(--body)}
+main{max-width:1100px;margin:3vw auto;background:white;padding:2vw}
+h1{font:var(--headw) 26px var(--head);color:var(--accent);margin:0 0 10px}
+section{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left}
+caption{text-align:left;color:var(--accent);font-weight:bold;padding:0 0 12px}
+th,td{padding:7px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent);color:var(--accent-ink);line-height:1.25}
+td:nth-child(2){width:27%}td:last-child{width:26%}
+td:not(:nth-child(2),:last-child){font-weight:bold;color:var(--ink);font-size:17px}
+tr:nth-child(even){background:var(--well)}
+@media(max-width:940px){
+ main{padding:14px}table,caption,tbody,tr{display:block}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+ td,td:nth-child(2),td:last-child{display:grid;grid-template-columns:38% 1fr;gap:10px;width:auto;padding:8px}
+ td::before{content:attr(data-label);font:bold 14px/1.4 var(--body)}
+ tbody tr td:first-child{background:var(--accent);color:white;align-items:center}
+}
+</style>
+<main><h1>East Yard · Dock release replay</h1>
+<section><table><caption>The records are made up. The columns are ours. Days from the start. Gaps count days from actual release. Release has no score.</caption>
+<thead><tr><th scope="col">Day</th><th scope="col">What becomes known</th><th scope="col">In use</th><th scope="col">Reworked</th><th scope="col">Actual release</th><th scope="col">In use gap</th><th scope="col">Reworked gap</th><th scope="col">Late or missing inputs</th></tr></thead>
+<tbody><tr><td data-label="Day">1</td><td data-label="What becomes known">E-101 pump kit count · 3. E-101 pump kit count · 4. E-102 panel crew has 4 h/day.</td><td data-label="In use">5</td><td data-label="Reworked">6</td><td data-label="Actual release">7</td><td data-label="In use gap">2</td><td data-label="Reworked gap">1</td><td data-label="Late or missing inputs">Day 1 E-101 pump inspection is late. Day 1 E-101 pump crew update is missing.</td></tr>
+<tr><td data-label="Day">2</td><td data-label="What becomes known">E-101 pump inspection · Fail.</td><td data-label="In use">6</td><td data-label="Reworked">7</td><td data-label="Actual release">7</td><td data-label="In use gap">1</td><td data-label="Reworked gap">0</td><td data-label="Late or missing inputs">Day 1 E-101 pump inspection arrives. Day 1 E-101 pump crew update is missing.</td></tr>
+<tr><td data-label="Day">6</td><td data-label="What becomes known">E-102 panel closes.</td><td data-label="In use">7</td><td data-label="Reworked">7</td><td data-label="Actual release">7</td><td data-label="In use gap">0</td><td data-label="Reworked gap">0</td><td data-label="Late or missing inputs">Day 1 E-101 pump crew update is missing.</td></tr>
+<tr><td data-label="Day">7 · Release</td><td data-label="What becomes known">E-101 pump closes. The dock clears.</td><td data-label="In use">7</td><td data-label="Reworked">7</td><td data-label="Actual release">7</td><td data-label="In use gap">—</td><td data-label="Reworked gap">—</td><td data-label="Late or missing inputs">Day 1 E-101 pump crew update is missing.</td></tr></tbody></table></section>
+<p>In use · East Yard planning desk · made-up daily release estimates.</p>
+<p>Each cutoff starts with the opening plan. A missing update leaves the last value in place.
+Closeout and release mark what happens. They do not change the estimate.</p></main></html>

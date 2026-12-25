@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173a32">
+  <title>Purchasing review | AXM Operations</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="purchase-flow.js" defer></script>
+  <script src="real-orders.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">AXM</span><span>Operations</span></a>
+    <span class="section-name">Purchasing review</span>
+    <div class="tools">
+      <span id="saved-count" class="quiet">0 reviews saved</span>
+      <button id="import-button" type="button">Import reviews</button>
+      <button id="export-button" type="button">Export reviews</button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Recorded purchasing history · BPI Challenge 2019</p>
+        <h1 id="page-title">Work through the exceptions.</h1>
+        <p class="lede">Inspect the order, follow its recorded events and save your review.</p>
+      </div>
+      <p class="asof" id="as-of">Loading the source records…</p>
+    </section>
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+    <section class="metrics" aria-label="Source inventory">
+      <div><strong id="metric-lines">…</strong><span>order lines searchable</span></div>
+      <div><strong id="metric-events">…</strong><span>recorded events</span></div>
+      <div class="amber"><strong id="metric-flags">…</strong><span>lines with sequence flags</span></div>
+      <div><strong id="metric-reviewed">0</strong><span>your saved reviews</span></div>
+    </section>
+    <div class="workspace">
+      <aside class="queue card" aria-labelledby="queue-title">
+        <h2 id="queue-title">Review queue</h2>
+        <form id="search-form" class="search" role="search">
+          <label for="order-search">Find any purchase order or item</label>
+          <div class="search-line"><input id="order-search" type="search" inputmode="search" autocomplete="off" placeholder="e.g. 4507001688 or 4507001688_00020"><button type="submit">Find</button></div>
+        </form>
+        <div id="search-results" class="search-results" hidden></div>
+        <div class="filters">
+          <label>Show<select id="queue-scope"><option value="flags">Sequence flags</option><option value="stuck">Open for over 90 days</option><option value="unjudged">Returns and credits</option><option value="saved">My saved reviews</option><option value="all">All queued lines</option></select></label>
+          <label>Review status<select id="review-filter"><option value="all">All</option><option value="new">Not reviewed</option><option value="follow-up">Follow up</option><option value="needs-context">Needs context</option><option value="expected">Expected sequence</option><option value="resolved">Resolved in record</option></select></label>
+          <label class="rule-filter">Sequence flag<select id="rule-filter"><option value="">All sequence flags</option></select></label>
+        </div>
+        <p id="queue-count" class="quiet count" aria-live="polite">Loading queue…</p>
+        <ul id="queue-list" class="queue-list" aria-label="Order lines"></ul>
+        <div class="pager"><button id="page-previous" type="button" disabled>Previous</button><span id="page-number" class="quiet"></span><button id="page-next" type="button" disabled>Next</button></div>
+      </aside>
+      <article id="order-panel" class="order card" aria-labelledby="order-title" aria-busy="true">
+        <div id="order-empty" class="empty"><h2>Opening the first flagged order…</h2><p>Choose a line in the queue or search the full source by order number.</p></div>
+        <div id="order-content" hidden>
+          <div class="order-heading"><div><p class="eyebrow">Purchase order / item</p><h2 id="order-title"></h2></div><a id="order-link" href="#" class="text-link">Link to this order</a></div>
+          <dl id="order-facts" class="facts"></dl>
+          <div id="standing" class="standing"></div>
+          <div id="findings" class="findings"></div>
+          <section class="review" aria-labelledby="review-title">
+            <div class="review-heading"><h3 id="review-title">Your review</h3><span id="review-state" class="quiet">Not reviewed</span></div>
+            <form id="review-form">
+              <div class="review-fields">
+                <label>Decision<select id="review-decision" required><option value="">Choose a decision</option><option value="follow-up">Follow up</option><option value="needs-context">Needs context</option><option value="expected">Expected sequence</option><option value="resolved">Resolved in record</option></select></label>
+                <label>Reviewer <span class="optional">(optional)</span><input id="reviewer" maxlength="120" autocomplete="name" placeholder="Name or initials"></label>
+              </div>
+              <label>Reason and next action<textarea id="review-note" rows="3" maxlength="12000" required placeholder="What does the evidence show? What needs to happen next?"></textarea></label>
+              <div class="review-actions"><button id="save-review" type="submit" class="primary">Save review</button><button id="export-order" type="button">Export this order</button><span id="save-message" role="status" aria-live="polite"></span></div>
+              <p class="storage-note">Reviews stay in this browser. Export them to keep a copy or move your work to another device.</p>
+            </form>
+          </section>
+          <section class="history" aria-labelledby="history-title">
+            <div class="history-heading"><h3 id="history-title">Recorded events</h3><span id="event-count" class="quiet"></span></div>
+            <p class="quiet timeline-help">Dates are UTC. Select an event to see the recorded state at that point.</p>
+            <div id="event-state" class="event-state" aria-live="polite"></div>
+            <ol id="event-list" class="events"></ol>
+          </section>
+          <details class="record-details"><summary>Source and review details</summary><div id="record-details"></div></details>
+        </div>
+      </article>
+    </div>
+    <footer>
+      <p>Source: Boudewijn van Dongen, <a href="https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1">BPI Challenge 2019</a>, 4TU.Centre for Research Data, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Real purchasing records from a paint and coatings manufacturer; names were anonymized and values scaled by the publisher. AXM groups the records, replays their event sequence and adds this review workspace.</p>
+      <p>Flags identify recorded sequences to examine. “Open” and “over 90 days” describe the dataset at its final recorded date.</p>
+    </footer>
+  </main>
+</body>
+</html>
