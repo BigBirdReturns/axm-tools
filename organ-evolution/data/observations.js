@@ -1,6 +1,6 @@
 window.AXM_ORGAN_OBSERVATIONS = {
   "format": "axm-organ-observations/1",
-  "generatedAt": "2026-12-24T19:35:17.447658Z",
+  "generatedAt": "2026-12-25T19:22:28.649087Z",
   "organs": [
     {
       "findings": [
@@ -10,7 +10,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/153"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #153 has remained open for 153 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #153 has remained open for 154 days."
         },
         {
           "code": "stale_draft_pr",
@@ -18,7 +18,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/158"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #158 has remained open for 152 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #158 has remained open for 153 days."
         },
         {
           "code": "stale_draft_pr",
@@ -26,7 +26,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/169"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #169 has remained open for 150 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #169 has remained open for 151 days."
         },
         {
           "code": "stale_draft_pr",
@@ -34,7 +34,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/175"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #175 has remained open for 150 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #175 has remained open for 151 days."
         },
         {
           "code": "stale_draft_pr",
@@ -42,7 +42,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/177"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #177 has remained open for 150 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #177 has remained open for 151 days."
         },
         {
           "code": "stale_draft_pr",
@@ -50,7 +50,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/181"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #181 has remained open for 150 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #181 has remained open for 151 days."
         },
         {
           "code": "stale_draft_pr",
@@ -58,7 +58,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/182"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #182 has remained open for 149 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #182 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -66,7 +66,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/184"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #184 has remained open for 149 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #184 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -74,7 +74,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/187"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #187 has remained open for 149 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #187 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -82,7 +82,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/249"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #249 has remained open for 141 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #249 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -90,7 +90,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/250"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #250 has remained open for 141 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #250 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -98,7 +98,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/251"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #251 has remained open for 141 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #251 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -106,7 +106,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/252"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #252 has remained open for 141 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #252 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -114,7 +114,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/253"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #253 has remained open for 141 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #253 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -122,7 +122,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/254"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #254 has remained open for 141 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #254 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -130,7 +130,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/255"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #255 has remained open for 141 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #255 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -138,7 +138,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/256"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #256 has remained open for 141 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #256 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -146,7 +146,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/257"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #257 has remained open for 140 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #257 has remained open for 141 days."
         },
         {
           "code": "stale_draft_pr",
@@ -154,7 +154,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/258"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #258 has remained open for 140 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #258 has remained open for 141 days."
         },
         {
           "code": "stale_draft_pr",
@@ -162,7 +162,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/260"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #260 has remained open for 140 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #260 has remained open for 141 days."
         },
         {
           "code": "stale_draft_pr",
@@ -170,7 +170,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/264"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #264 has remained open for 140 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #264 has remained open for 141 days."
         },
         {
           "code": "stale_draft_pr",
@@ -178,7 +178,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/265"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #265 has remained open for 140 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #265 has remained open for 141 days."
         },
         {
           "code": "stale_draft_pr",
@@ -186,7 +186,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/270"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #270 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #270 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -194,7 +194,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/273"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #273 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #273 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -202,7 +202,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/275"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #275 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #275 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -210,7 +210,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/278"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #278 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #278 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -218,7 +218,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/279"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #279 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #279 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -226,7 +226,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/280"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #280 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #280 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -234,7 +234,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/282"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #282 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #282 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -242,7 +242,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/284"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #284 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #284 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -250,7 +250,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/288"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #288 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #288 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -258,7 +258,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/294"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #294 has remained open for 139 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #294 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -266,7 +266,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/298"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #298 has remained open for 138 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #298 has remained open for 139 days."
         },
         {
           "code": "stale_draft_pr",
@@ -274,7 +274,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/303"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #303 has remained open for 101 days."
+          "summary": "BigBirdReturns/axm-arc draft PR #303 has remained open for 102 days."
         },
         {
           "code": "stale_draft_pr",
@@ -282,63 +282,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-arc/pull/304"
           ],
-          "summary": "BigBirdReturns/axm-arc draft PR #304 has remained open for 101 days."
-        },
-        {
-          "code": "workflow_required_stale",
-          "severity": "attention",
-          "sourceRefs": [
-            "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769269"
-          ],
-          "summary": "BigBirdReturns/axm-arc: latest permanent gate receipt for Arc product parity is 100 days old."
-        },
-        {
-          "code": "workflow_required_stale",
-          "severity": "attention",
-          "sourceRefs": [
-            "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769185"
-          ],
-          "summary": "BigBirdReturns/axm-arc: latest permanent gate receipt for Import and canonicalization hardening is 100 days old."
-        },
-        {
-          "code": "workflow_required_stale",
-          "severity": "attention",
-          "sourceRefs": [
-            "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769176"
-          ],
-          "summary": "BigBirdReturns/axm-arc: latest permanent gate receipt for test is 100 days old."
-        },
-        {
-          "code": "workflow_required_stale",
-          "severity": "attention",
-          "sourceRefs": [
-            "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769274"
-          ],
-          "summary": "BigBirdReturns/axm-arc: latest release gate receipt for Arc supply-chain evidence is 100 days old."
-        },
-        {
-          "code": "workflow_required_stale",
-          "severity": "attention",
-          "sourceRefs": [
-            "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769395"
-          ],
-          "summary": "BigBirdReturns/axm-arc: latest release gate receipt for Creator recovery kit is 100 days old."
-        },
-        {
-          "code": "workflow_required_stale",
-          "severity": "attention",
-          "sourceRefs": [
-            "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769262"
-          ],
-          "summary": "BigBirdReturns/axm-arc: latest release gate receipt for Gate 7A clean-room cartridge is 100 days old."
-        },
-        {
-          "code": "workflow_advisory_stale",
-          "severity": "context",
-          "sourceRefs": [
-            "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769155"
-          ],
-          "summary": "BigBirdReturns/axm-arc: latest publication job receipt for deploy is 100 days old."
+          "summary": "BigBirdReturns/axm-arc draft PR #304 has remained open for 102 days."
         },
         {
           "code": "workflow_historical_not_green",
@@ -369,7 +313,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/153"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #153 has remained open for 153 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #153 has remained open for 154 days."
             },
             {
               "code": "stale_draft_pr",
@@ -377,7 +321,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/158"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #158 has remained open for 152 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #158 has remained open for 153 days."
             },
             {
               "code": "stale_draft_pr",
@@ -385,7 +329,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/169"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #169 has remained open for 150 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #169 has remained open for 151 days."
             },
             {
               "code": "stale_draft_pr",
@@ -393,7 +337,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/175"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #175 has remained open for 150 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #175 has remained open for 151 days."
             },
             {
               "code": "stale_draft_pr",
@@ -401,7 +345,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/177"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #177 has remained open for 150 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #177 has remained open for 151 days."
             },
             {
               "code": "stale_draft_pr",
@@ -409,7 +353,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/181"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #181 has remained open for 150 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #181 has remained open for 151 days."
             },
             {
               "code": "stale_draft_pr",
@@ -417,7 +361,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/182"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #182 has remained open for 149 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #182 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -425,7 +369,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/184"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #184 has remained open for 149 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #184 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -433,7 +377,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/187"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #187 has remained open for 149 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #187 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -441,7 +385,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/249"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #249 has remained open for 141 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #249 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -449,7 +393,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/250"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #250 has remained open for 141 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #250 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -457,7 +401,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/251"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #251 has remained open for 141 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #251 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -465,7 +409,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/252"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #252 has remained open for 141 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #252 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -473,7 +417,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/253"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #253 has remained open for 141 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #253 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -481,7 +425,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/254"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #254 has remained open for 141 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #254 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -489,7 +433,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/255"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #255 has remained open for 141 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #255 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -497,7 +441,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/256"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #256 has remained open for 141 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #256 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -505,7 +449,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/257"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #257 has remained open for 140 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #257 has remained open for 141 days."
             },
             {
               "code": "stale_draft_pr",
@@ -513,7 +457,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/258"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #258 has remained open for 140 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #258 has remained open for 141 days."
             },
             {
               "code": "stale_draft_pr",
@@ -521,7 +465,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/260"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #260 has remained open for 140 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #260 has remained open for 141 days."
             },
             {
               "code": "stale_draft_pr",
@@ -529,7 +473,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/264"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #264 has remained open for 140 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #264 has remained open for 141 days."
             },
             {
               "code": "stale_draft_pr",
@@ -537,7 +481,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/265"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #265 has remained open for 140 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #265 has remained open for 141 days."
             },
             {
               "code": "stale_draft_pr",
@@ -545,7 +489,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/270"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #270 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #270 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -553,7 +497,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/273"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #273 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #273 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -561,7 +505,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/275"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #275 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #275 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -569,7 +513,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/278"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #278 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #278 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -577,7 +521,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/279"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #279 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #279 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -585,7 +529,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/280"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #280 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #280 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -593,7 +537,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/282"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #282 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #282 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -601,7 +545,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/284"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #284 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #284 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -609,7 +553,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/288"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #288 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #288 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -617,7 +561,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/294"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #294 has remained open for 139 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #294 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -625,7 +569,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/298"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #298 has remained open for 138 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #298 has remained open for 139 days."
             },
             {
               "code": "stale_draft_pr",
@@ -633,7 +577,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/303"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #303 has remained open for 101 days."
+              "summary": "BigBirdReturns/axm-arc draft PR #303 has remained open for 102 days."
             },
             {
               "code": "stale_draft_pr",
@@ -641,63 +585,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-arc/pull/304"
               ],
-              "summary": "BigBirdReturns/axm-arc draft PR #304 has remained open for 101 days."
-            },
-            {
-              "code": "workflow_required_stale",
-              "severity": "attention",
-              "sourceRefs": [
-                "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769269"
-              ],
-              "summary": "BigBirdReturns/axm-arc: latest permanent gate receipt for Arc product parity is 100 days old."
-            },
-            {
-              "code": "workflow_required_stale",
-              "severity": "attention",
-              "sourceRefs": [
-                "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769185"
-              ],
-              "summary": "BigBirdReturns/axm-arc: latest permanent gate receipt for Import and canonicalization hardening is 100 days old."
-            },
-            {
-              "code": "workflow_required_stale",
-              "severity": "attention",
-              "sourceRefs": [
-                "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769176"
-              ],
-              "summary": "BigBirdReturns/axm-arc: latest permanent gate receipt for test is 100 days old."
-            },
-            {
-              "code": "workflow_required_stale",
-              "severity": "attention",
-              "sourceRefs": [
-                "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769274"
-              ],
-              "summary": "BigBirdReturns/axm-arc: latest release gate receipt for Arc supply-chain evidence is 100 days old."
-            },
-            {
-              "code": "workflow_required_stale",
-              "severity": "attention",
-              "sourceRefs": [
-                "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769395"
-              ],
-              "summary": "BigBirdReturns/axm-arc: latest release gate receipt for Creator recovery kit is 100 days old."
-            },
-            {
-              "code": "workflow_required_stale",
-              "severity": "attention",
-              "sourceRefs": [
-                "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769262"
-              ],
-              "summary": "BigBirdReturns/axm-arc: latest release gate receipt for Gate 7A clean-room cartridge is 100 days old."
-            },
-            {
-              "code": "workflow_advisory_stale",
-              "severity": "context",
-              "sourceRefs": [
-                "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769155"
-              ],
-              "summary": "BigBirdReturns/axm-arc: latest publication job receipt for deploy is 100 days old."
+              "summary": "BigBirdReturns/axm-arc draft PR #304 has remained open for 102 days."
             },
             {
               "code": "workflow_historical_not_green",
@@ -716,7 +604,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           ],
           "fork": false,
           "fullName": "BigBirdReturns/axm-arc",
-          "headAgeDays": 100,
+          "headAgeDays": 101,
           "headAt": "2026-09-14T21:25:51Z",
           "headSha": "ecf196593bdf819a405ee4fa01429a41a80d6f89",
           "latestTag": "archive/codex/gate3-lamp-district",
@@ -724,7 +612,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "observedRef": "main",
           "openPullRequests": [
             {
-              "ageDays": 153,
+              "ageDays": 154,
               "baseRef": "main",
               "createdAt": "2026-07-24T18:27:52Z",
               "draft": true,
@@ -736,7 +624,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/153"
             },
             {
-              "ageDays": 152,
+              "ageDays": 153,
               "baseRef": "main",
               "createdAt": "2026-07-25T06:33:52Z",
               "draft": true,
@@ -748,7 +636,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/158"
             },
             {
-              "ageDays": 150,
+              "ageDays": 151,
               "baseRef": "main",
               "createdAt": "2026-07-26T20:29:42Z",
               "draft": true,
@@ -760,7 +648,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/169"
             },
             {
-              "ageDays": 150,
+              "ageDays": 151,
               "baseRef": "main",
               "createdAt": "2026-07-27T05:13:23Z",
               "draft": true,
@@ -772,7 +660,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/175"
             },
             {
-              "ageDays": 150,
+              "ageDays": 151,
               "baseRef": "main",
               "createdAt": "2026-07-27T15:58:32Z",
               "draft": true,
@@ -784,7 +672,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/177"
             },
             {
-              "ageDays": 150,
+              "ageDays": 151,
               "baseRef": "main",
               "createdAt": "2026-07-27T18:05:16Z",
               "draft": true,
@@ -796,7 +684,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/181"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "integration/continuous-authority-estate-v1",
               "createdAt": "2026-07-27T21:45:47Z",
               "draft": true,
@@ -808,7 +696,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/182"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "integration/continuous-authority-estate-v1",
               "createdAt": "2026-07-28T00:11:32Z",
               "draft": true,
@@ -820,7 +708,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/184"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "feature/authored-experience-contract-v1",
               "createdAt": "2026-07-28T02:46:43Z",
               "draft": true,
@@ -832,7 +720,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/187"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "feature/asoiaf-reviewed-answer-packet-v1",
               "createdAt": "2026-08-05T04:45:02Z",
               "draft": true,
@@ -844,7 +732,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/249"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "feature/asoiaf-answer-work-order-v1",
               "createdAt": "2026-08-05T05:11:19Z",
               "draft": true,
@@ -856,7 +744,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/250"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "feature/asoiaf-answer-work-lease-v1",
               "createdAt": "2026-08-05T05:34:14Z",
               "draft": true,
@@ -868,7 +756,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/251"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "feature/asoiaf-answer-desk-estate-v1",
               "createdAt": "2026-08-05T07:48:08Z",
               "draft": true,
@@ -880,7 +768,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/252"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "feature/asoiaf-answer-desk-worker-v1",
               "createdAt": "2026-08-05T08:10:01Z",
               "draft": true,
@@ -892,7 +780,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/253"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "feature/asoiaf-answer-desk-exchange-v1",
               "createdAt": "2026-08-05T09:08:34Z",
               "draft": true,
@@ -904,7 +792,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/254"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "feature/asoiaf-answer-desk-exchange-v1",
               "createdAt": "2026-08-05T09:22:58Z",
               "draft": true,
@@ -916,7 +804,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/255"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "feature/asoiaf-answer-desk-transport-v1",
               "createdAt": "2026-08-05T16:24:07Z",
               "draft": true,
@@ -928,7 +816,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/256"
             },
             {
-              "ageDays": 140,
+              "ageDays": 141,
               "baseRef": "feature/asoiaf-answer-desk-transport-operations-v1",
               "createdAt": "2026-08-05T20:22:47Z",
               "draft": true,
@@ -940,7 +828,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/257"
             },
             {
-              "ageDays": 140,
+              "ageDays": 141,
               "baseRef": "integration/asoiaf-answer-desk-supervised-transport-v1",
               "createdAt": "2026-08-05T20:29:51Z",
               "draft": true,
@@ -952,7 +840,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/258"
             },
             {
-              "ageDays": 140,
+              "ageDays": 141,
               "baseRef": "feature/asoiaf-answer-desk-transport-operations-v1",
               "createdAt": "2026-08-05T22:50:01Z",
               "draft": true,
@@ -964,7 +852,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/260"
             },
             {
-              "ageDays": 140,
+              "ageDays": 141,
               "baseRef": "feature/asoiaf-answer-desk-transport-enrollment-v1",
               "createdAt": "2026-08-06T14:16:04Z",
               "draft": true,
@@ -976,7 +864,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/264"
             },
             {
-              "ageDays": 140,
+              "ageDays": 141,
               "baseRef": "feature/asoiaf-answer-credential-deployment-v1",
               "createdAt": "2026-08-06T15:39:57Z",
               "draft": true,
@@ -988,7 +876,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/265"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "feature/asoiaf-answer-credential-broker-v1",
               "createdAt": "2026-08-06T20:28:08Z",
               "draft": true,
@@ -1000,7 +888,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/270"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "feature/asoiaf-answer-desk-supervised-delivery-v1",
               "createdAt": "2026-08-06T23:28:21Z",
               "draft": true,
@@ -1012,7 +900,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/273"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "integration/asoiaf-answer-desk-enrollment-supervised-delivery-v1",
               "createdAt": "2026-08-06T23:56:08Z",
               "draft": true,
@@ -1024,7 +912,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/275"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "feature/asoiaf-answer-credential-deployment-integrated-v1",
               "createdAt": "2026-08-07T01:40:51Z",
               "draft": true,
@@ -1036,7 +924,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/278"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "feature/asoiaf-answer-credential-broker-integrated-v1",
               "createdAt": "2026-08-07T01:52:09Z",
               "draft": true,
@@ -1048,7 +936,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/279"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "feature/asoiaf-answer-credential-provider-host-v1",
               "createdAt": "2026-08-07T02:21:29Z",
               "draft": true,
@@ -1060,7 +948,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/280"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "feature/asoiaf-answer-credential-broker-service-v1",
               "createdAt": "2026-08-07T05:30:44Z",
               "draft": true,
@@ -1072,7 +960,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/282"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "feature/asoiaf-answer-credential-provider-host-integrated-v1",
               "createdAt": "2026-08-07T05:59:18Z",
               "draft": true,
@@ -1084,7 +972,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/284"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "feature/asoiaf-answer-actor-runtime-v1",
               "createdAt": "2026-08-07T17:13:07Z",
               "draft": true,
@@ -1096,7 +984,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/288"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "feature/asoiaf-answer-actor-adapter-host-v1",
               "createdAt": "2026-08-07T18:51:41Z",
               "draft": true,
@@ -1108,7 +996,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/294"
             },
             {
-              "ageDays": 138,
+              "ageDays": 139,
               "baseRef": "feature/asoiaf-answer-actor-capability-broker-v1",
               "createdAt": "2026-08-07T21:31:35Z",
               "draft": true,
@@ -1120,7 +1008,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/298"
             },
             {
-              "ageDays": 101,
+              "ageDays": 102,
               "baseRef": "main",
               "createdAt": "2026-09-13T23:41:37Z",
               "draft": true,
@@ -1132,7 +1020,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-arc/pull/303"
             },
             {
-              "ageDays": 101,
+              "ageDays": 102,
               "baseRef": "main",
               "createdAt": "2026-09-13T23:41:38Z",
               "draft": true,
@@ -1327,7 +1215,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "The file declares itself a one-shot publication workflow that removes its temporary carriers; its historical failure is not a current Arc gate.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-09-14T21:25:54Z",
+              "updatedAt": "2026-12-25T09:53:10Z",
               "url": "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898768019"
             },
             {
@@ -1343,7 +1231,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "The current static Arc product must remain reproducible and internally coherent.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-09-14T21:27:27Z",
+              "updatedAt": "2026-12-25T09:53:52Z",
               "url": "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769269"
             },
             {
@@ -1359,7 +1247,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "Current release products require exact supply-chain evidence.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-09-14T21:27:08Z",
+              "updatedAt": "2026-12-25T09:53:45Z",
               "url": "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769274"
             },
             {
@@ -1407,7 +1295,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "Creator recovery and reconstructability are current release obligations.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-09-14T21:27:57Z",
+              "updatedAt": "2026-12-25T09:54:02Z",
               "url": "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769395"
             },
             {
@@ -1423,7 +1311,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "Clean-room cartridge acceptance is a current release boundary.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-09-14T21:27:37Z",
+              "updatedAt": "2026-12-25T09:53:55Z",
               "url": "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769262"
             },
             {
@@ -1439,7 +1327,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "Bounded import and canonicalization are current engine law.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-09-14T21:27:35Z",
+              "updatedAt": "2026-12-25T09:53:54Z",
               "url": "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769185"
             },
             {
@@ -1455,7 +1343,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "Publication is visible but does not substitute for engine and custody gates.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-09-14T21:27:36Z",
+              "updatedAt": "2026-12-25T09:53:54Z",
               "url": "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769155"
             },
             {
@@ -1471,7 +1359,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "The ordinary Arc suite is the baseline source gate.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-09-14T21:27:20Z",
+              "updatedAt": "2026-12-25T09:53:49Z",
               "url": "https://github.com/BigBirdReturns/axm-arc/actions/runs/34898769176"
             }
           ]
@@ -1534,7 +1422,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-core/pull/28"
           ],
-          "summary": "BigBirdReturns/axm-core draft PR #28 has remained open for 148 days."
+          "summary": "BigBirdReturns/axm-core draft PR #28 has remained open for 149 days."
         }
       ],
       "localObservations": [],
@@ -1551,12 +1439,12 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-core/pull/28"
               ],
-              "summary": "BigBirdReturns/axm-core draft PR #28 has remained open for 148 days."
+              "summary": "BigBirdReturns/axm-core draft PR #28 has remained open for 149 days."
             }
           ],
           "fork": false,
           "fullName": "BigBirdReturns/axm-core",
-          "headAgeDays": 24,
+          "headAgeDays": 25,
           "headAt": "2026-11-30T17:43:21Z",
           "headSha": "afd06388ec104f574bece636ed935075852cbf3d",
           "latestTag": "v1.0.0",
@@ -1564,7 +1452,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "observedRef": "main",
           "openPullRequests": [
             {
-              "ageDays": 148,
+              "ageDays": 149,
               "baseRef": "main",
               "createdAt": "2026-07-29T01:50:37Z",
               "draft": true,
@@ -1759,7 +1647,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-embodied/pull/15"
           ],
-          "summary": "BigBirdReturns/axm-embodied draft PR #15 has remained open for 150 days."
+          "summary": "BigBirdReturns/axm-embodied draft PR #15 has remained open for 151 days."
         },
         {
           "code": "stale_draft_pr",
@@ -1767,7 +1655,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-embodied/pull/20"
           ],
-          "summary": "BigBirdReturns/axm-embodied draft PR #20 has remained open for 148 days."
+          "summary": "BigBirdReturns/axm-embodied draft PR #20 has remained open for 149 days."
         },
         {
           "code": "workflow_historical_pending",
@@ -1792,7 +1680,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-embodied/pull/15"
               ],
-              "summary": "BigBirdReturns/axm-embodied draft PR #15 has remained open for 150 days."
+              "summary": "BigBirdReturns/axm-embodied draft PR #15 has remained open for 151 days."
             },
             {
               "code": "stale_draft_pr",
@@ -1800,7 +1688,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-embodied/pull/20"
               ],
-              "summary": "BigBirdReturns/axm-embodied draft PR #20 has remained open for 148 days."
+              "summary": "BigBirdReturns/axm-embodied draft PR #20 has remained open for 149 days."
             },
             {
               "code": "workflow_historical_pending",
@@ -1813,7 +1701,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           ],
           "fork": false,
           "fullName": "BigBirdReturns/axm-embodied",
-          "headAgeDays": 140,
+          "headAgeDays": 141,
           "headAt": "2026-08-05T20:39:52Z",
           "headSha": "813abf55a85a0e2bdac9618e5be20769e84de722",
           "latestTag": "v1.4.0",
@@ -1821,7 +1709,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "observedRef": "main",
           "openPullRequests": [
             {
-              "ageDays": 150,
+              "ageDays": 151,
               "baseRef": "main",
               "createdAt": "2026-07-27T05:02:28Z",
               "draft": true,
@@ -1833,7 +1721,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-embodied/pull/15"
             },
             {
-              "ageDays": 148,
+              "ageDays": 149,
               "baseRef": "main",
               "createdAt": "2026-07-29T04:55:38Z",
               "draft": true,
@@ -1989,7 +1877,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-genesis/pull/39"
           ],
-          "summary": "BigBirdReturns/axm-genesis draft PR #39 has remained open for 126 days."
+          "summary": "BigBirdReturns/axm-genesis draft PR #39 has remained open for 127 days."
         }
       ],
       "localObservations": [],
@@ -2006,12 +1894,12 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-genesis/pull/39"
               ],
-              "summary": "BigBirdReturns/axm-genesis draft PR #39 has remained open for 126 days."
+              "summary": "BigBirdReturns/axm-genesis draft PR #39 has remained open for 127 days."
             }
           ],
           "fork": false,
           "fullName": "BigBirdReturns/axm-genesis",
-          "headAgeDays": 110,
+          "headAgeDays": 111,
           "headAt": "2026-09-05T15:36:45Z",
           "headSha": "5fcd472d6119afc0e9bb80ffc91f9ccc8adde705",
           "latestTag": "v1.2.0",
@@ -2019,7 +1907,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "observedRef": "main",
           "openPullRequests": [
             {
-              "ageDays": 171,
+              "ageDays": 172,
               "baseRef": "main",
               "createdAt": "2026-07-06T18:02:00Z",
               "draft": false,
@@ -2031,7 +1919,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-genesis/pull/23"
             },
             {
-              "ageDays": 170,
+              "ageDays": 171,
               "baseRef": "main",
               "createdAt": "2026-07-07T18:18:21Z",
               "draft": false,
@@ -2043,7 +1931,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-genesis/pull/26"
             },
             {
-              "ageDays": 126,
+              "ageDays": 127,
               "baseRef": "main",
               "createdAt": "2026-08-19T21:40:57Z",
               "draft": true,
@@ -2223,7 +2111,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-hinge/pull/6"
           ],
-          "summary": "BigBirdReturns/axm-hinge draft PR #6 has remained open for 148 days."
+          "summary": "BigBirdReturns/axm-hinge draft PR #6 has remained open for 149 days."
         }
       ],
       "localObservations": [],
@@ -2240,12 +2128,12 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-hinge/pull/6"
               ],
-              "summary": "BigBirdReturns/axm-hinge draft PR #6 has remained open for 148 days."
+              "summary": "BigBirdReturns/axm-hinge draft PR #6 has remained open for 149 days."
             }
           ],
           "fork": false,
           "fullName": "BigBirdReturns/axm-hinge",
-          "headAgeDays": 154,
+          "headAgeDays": 155,
           "headAt": "2026-07-23T06:20:52Z",
           "headSha": "9c36ae56750712059ac2ec1af7589de5c7d62d4c",
           "latestTag": "archive/agent/hinge-impact-layer",
@@ -2253,7 +2141,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "observedRef": "main",
           "openPullRequests": [
             {
-              "ageDays": 148,
+              "ageDays": 149,
               "baseRef": "main",
               "createdAt": "2026-07-29T04:54:31Z",
               "draft": true,
@@ -2349,7 +2237,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/103"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #103 has remained open for 162 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #103 has remained open for 163 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2357,7 +2245,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/121"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #121 has remained open for 156 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #121 has remained open for 157 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2365,7 +2253,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/122"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #122 has remained open for 156 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #122 has remained open for 157 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2373,7 +2261,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/123"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #123 has remained open for 156 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #123 has remained open for 157 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2381,7 +2269,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/136"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #136 has remained open for 149 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #136 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2389,7 +2277,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/137"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #137 has remained open for 149 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #137 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2397,7 +2285,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/139"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #139 has remained open for 149 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #139 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2405,7 +2293,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/142"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #142 has remained open for 149 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #142 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2413,7 +2301,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/147"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #147 has remained open for 148 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #147 has remained open for 149 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2421,7 +2309,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/154"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #154 has remained open for 141 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #154 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2429,7 +2317,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/155"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #155 has remained open for 141 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #155 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2437,7 +2325,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/156"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #156 has remained open for 140 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #156 has remained open for 141 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2445,7 +2333,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/157"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #157 has remained open for 140 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #157 has remained open for 141 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2453,7 +2341,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/159"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #159 has remained open for 139 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #159 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2461,7 +2349,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/162"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #162 has remained open for 135 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #162 has remained open for 136 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2469,7 +2357,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/170"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #170 has remained open for 113 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #170 has remained open for 114 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2477,7 +2365,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/171"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #171 has remained open for 113 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #171 has remained open for 114 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2485,7 +2373,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/181"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #181 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #181 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2493,7 +2381,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/183"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #183 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #183 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2501,7 +2389,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/185"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #185 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #185 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2509,7 +2397,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/186"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #186 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #186 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2517,7 +2405,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/187"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #187 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #187 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2533,7 +2421,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/68"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #68 has remained open for 166 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #68 has remained open for 167 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2541,7 +2429,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/69"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #69 has remained open for 166 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #69 has remained open for 167 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2549,7 +2437,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/72"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #72 has remained open for 165 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #72 has remained open for 166 days."
         },
         {
           "code": "stale_draft_pr",
@@ -2557,7 +2445,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/89"
           ],
-          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #89 has remained open for 164 days."
+          "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #89 has remained open for 165 days."
         }
       ],
       "localObservations": [
@@ -2591,7 +2479,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/103"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #103 has remained open for 162 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #103 has remained open for 163 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2599,7 +2487,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/121"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #121 has remained open for 156 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #121 has remained open for 157 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2607,7 +2495,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/122"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #122 has remained open for 156 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #122 has remained open for 157 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2615,7 +2503,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/123"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #123 has remained open for 156 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #123 has remained open for 157 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2623,7 +2511,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/136"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #136 has remained open for 149 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #136 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2631,7 +2519,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/137"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #137 has remained open for 149 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #137 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2639,7 +2527,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/139"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #139 has remained open for 149 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #139 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2647,7 +2535,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/142"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #142 has remained open for 149 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #142 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2655,7 +2543,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/147"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #147 has remained open for 148 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #147 has remained open for 149 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2663,7 +2551,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/154"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #154 has remained open for 141 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #154 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2671,7 +2559,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/155"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #155 has remained open for 141 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #155 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2679,7 +2567,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/156"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #156 has remained open for 140 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #156 has remained open for 141 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2687,7 +2575,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/157"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #157 has remained open for 140 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #157 has remained open for 141 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2695,7 +2583,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/159"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #159 has remained open for 139 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #159 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2703,7 +2591,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/162"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #162 has remained open for 135 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #162 has remained open for 136 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2711,7 +2599,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/170"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #170 has remained open for 113 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #170 has remained open for 114 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2719,7 +2607,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/171"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #171 has remained open for 113 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #171 has remained open for 114 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2727,7 +2615,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/181"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #181 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #181 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2735,7 +2623,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/183"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #183 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #183 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2743,7 +2631,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/185"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #185 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #185 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2751,7 +2639,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/186"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #186 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #186 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2759,7 +2647,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/187"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #187 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #187 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2775,7 +2663,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/68"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #68 has remained open for 166 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #68 has remained open for 167 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2783,7 +2671,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/69"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #69 has remained open for 166 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #69 has remained open for 167 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2791,7 +2679,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/72"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #72 has remained open for 165 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #72 has remained open for 166 days."
             },
             {
               "code": "stale_draft_pr",
@@ -2799,12 +2687,12 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/89"
               ],
-              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #89 has remained open for 164 days."
+              "summary": "BigBirdReturns/tier-bench:supplier_foundry draft PR #89 has remained open for 165 days."
             }
           ],
           "fork": false,
           "fullName": "BigBirdReturns/tier-bench",
-          "headAgeDays": 113,
+          "headAgeDays": 114,
           "headAt": "2026-09-02T02:33:00Z",
           "headSha": "f6137258ce3f0462ccbf09c6adee01454332f7ec",
           "latestTag": "v0.1.0",
@@ -2812,7 +2700,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "observedRef": "main",
           "openPullRequests": [
             {
-              "ageDays": 166,
+              "ageDays": 167,
               "baseRef": "main",
               "createdAt": "2026-07-11T01:31:31Z",
               "draft": true,
@@ -2824,7 +2712,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/68"
             },
             {
-              "ageDays": 166,
+              "ageDays": 167,
               "baseRef": "main",
               "createdAt": "2026-07-11T01:43:37Z",
               "draft": true,
@@ -2836,7 +2724,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/69"
             },
             {
-              "ageDays": 165,
+              "ageDays": 166,
               "baseRef": "main",
               "createdAt": "2026-07-12T08:53:32Z",
               "draft": true,
@@ -2848,7 +2736,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/72"
             },
             {
-              "ageDays": 164,
+              "ageDays": 165,
               "baseRef": "main",
               "createdAt": "2026-07-13T19:03:09Z",
               "draft": true,
@@ -2860,7 +2748,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/89"
             },
             {
-              "ageDays": 162,
+              "ageDays": 163,
               "baseRef": "main",
               "createdAt": "2026-07-14T20:54:09Z",
               "draft": true,
@@ -2872,7 +2760,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/103"
             },
             {
-              "ageDays": 156,
+              "ageDays": 157,
               "baseRef": "agent/monster-wrangler-desk",
               "createdAt": "2026-07-21T01:19:36Z",
               "draft": true,
@@ -2884,7 +2772,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/121"
             },
             {
-              "ageDays": 156,
+              "ageDays": 157,
               "baseRef": "codex/chair-inbox-v1",
               "createdAt": "2026-07-21T01:46:38Z",
               "draft": true,
@@ -2896,7 +2784,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/122"
             },
             {
-              "ageDays": 156,
+              "ageDays": 157,
               "baseRef": "agent/chair-inbox-v1-repair-001",
               "createdAt": "2026-07-21T03:21:03Z",
               "draft": true,
@@ -2908,7 +2796,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/123"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "main",
               "createdAt": "2026-07-27T20:30:42Z",
               "draft": true,
@@ -2920,7 +2808,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/136"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "main",
               "createdAt": "2026-07-27T22:39:31Z",
               "draft": true,
@@ -2932,7 +2820,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/137"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "main",
               "createdAt": "2026-07-28T00:01:05Z",
               "draft": true,
@@ -2944,7 +2832,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/139"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "agent/conditional-memory-lab-v1",
               "createdAt": "2026-07-28T17:51:00Z",
               "draft": true,
@@ -2968,7 +2856,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/143"
             },
             {
-              "ageDays": 148,
+              "ageDays": 149,
               "baseRef": "agent/task-computer-v1",
               "createdAt": "2026-07-29T02:26:07Z",
               "draft": true,
@@ -2980,7 +2868,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/147"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "main",
               "createdAt": "2026-08-05T07:50:31Z",
               "draft": true,
@@ -2992,7 +2880,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/154"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "agent/menace-edge-qualification-v1",
               "createdAt": "2026-08-05T09:32:27Z",
               "draft": true,
@@ -3004,7 +2892,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/155"
             },
             {
-              "ageDays": 140,
+              "ageDays": 141,
               "baseRef": "feature/community-home-lab-anchor-crate-v0.2.0",
               "createdAt": "2026-08-06T03:37:54Z",
               "draft": true,
@@ -3016,7 +2904,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/156"
             },
             {
-              "ageDays": 140,
+              "ageDays": 141,
               "baseRef": "feature/halo3-cell-zero-v0.1.0",
               "createdAt": "2026-08-06T04:04:30Z",
               "draft": true,
@@ -3028,7 +2916,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/157"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "main",
               "createdAt": "2026-08-07T18:41:09Z",
               "draft": true,
@@ -3040,7 +2928,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/159"
             },
             {
-              "ageDays": 135,
+              "ageDays": 136,
               "baseRef": "main",
               "createdAt": "2026-08-11T17:27:38Z",
               "draft": true,
@@ -3052,7 +2940,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/162"
             },
             {
-              "ageDays": 118,
+              "ageDays": 119,
               "baseRef": "main",
               "createdAt": "2026-08-28T04:22:10Z",
               "draft": false,
@@ -3064,7 +2952,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/167"
             },
             {
-              "ageDays": 117,
+              "ageDays": 118,
               "baseRef": "claude/queue-estate-ladder-20260827",
               "createdAt": "2026-08-28T20:42:02Z",
               "draft": false,
@@ -3076,7 +2964,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/168"
             },
             {
-              "ageDays": 117,
+              "ageDays": 118,
               "baseRef": "claude/k3-dspark-prep-20260828",
               "createdAt": "2026-08-28T22:04:38Z",
               "draft": false,
@@ -3088,7 +2976,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/169"
             },
             {
-              "ageDays": 113,
+              "ageDays": 114,
               "baseRef": "main",
               "createdAt": "2026-09-02T03:42:27Z",
               "draft": true,
@@ -3100,7 +2988,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/170"
             },
             {
-              "ageDays": 113,
+              "ageDays": 114,
               "baseRef": "main",
               "createdAt": "2026-09-02T07:08:56Z",
               "draft": true,
@@ -3112,7 +3000,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/171"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "joint/astra-stage2-calibration-20260902",
               "createdAt": "2026-09-02T22:47:28Z",
               "draft": true,
@@ -3124,7 +3012,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/181"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "feature/community-home-lab-anchor-crate-v0.2.0",
               "createdAt": "2026-09-03T03:57:36Z",
               "draft": true,
@@ -3136,7 +3024,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/183"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "joint/astra-stage2-calibration-impl-20260902",
               "createdAt": "2026-09-03T12:35:37Z",
               "draft": true,
@@ -3148,7 +3036,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/185"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "joint/astra-stage2-calibration-impl-20260902",
               "createdAt": "2026-09-03T14:22:31Z",
               "draft": true,
@@ -3160,7 +3048,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/186"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "joint/astra-stage2-control-identities-20260903",
               "createdAt": "2026-09-03T16:50:57Z",
               "draft": true,
@@ -3315,7 +3203,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/103"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #103 has remained open for 162 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #103 has remained open for 163 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3323,7 +3211,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/121"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #121 has remained open for 156 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #121 has remained open for 157 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3331,7 +3219,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/122"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #122 has remained open for 156 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #122 has remained open for 157 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3339,7 +3227,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/123"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #123 has remained open for 156 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #123 has remained open for 157 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3347,7 +3235,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/136"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #136 has remained open for 149 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #136 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3355,7 +3243,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/137"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #137 has remained open for 149 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #137 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3363,7 +3251,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/139"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #139 has remained open for 149 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #139 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3371,7 +3259,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/142"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #142 has remained open for 149 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #142 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3379,7 +3267,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/147"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #147 has remained open for 148 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #147 has remained open for 149 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3387,7 +3275,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/154"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #154 has remained open for 141 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #154 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3395,7 +3283,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/155"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #155 has remained open for 141 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #155 has remained open for 142 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3403,7 +3291,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/156"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #156 has remained open for 140 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #156 has remained open for 141 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3411,7 +3299,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/157"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #157 has remained open for 140 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #157 has remained open for 141 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3419,7 +3307,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/159"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #159 has remained open for 139 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #159 has remained open for 140 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3427,7 +3315,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/162"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #162 has remained open for 135 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #162 has remained open for 136 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3435,7 +3323,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/170"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #170 has remained open for 113 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #170 has remained open for 114 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3443,7 +3331,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/171"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #171 has remained open for 113 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #171 has remained open for 114 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3451,7 +3339,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/181"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #181 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #181 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3459,7 +3347,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/183"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #183 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #183 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3467,7 +3355,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/185"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #185 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #185 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3475,7 +3363,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/186"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #186 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #186 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3483,7 +3371,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/187"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #187 has remained open for 112 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #187 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3499,7 +3387,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/68"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #68 has remained open for 166 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #68 has remained open for 167 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3507,7 +3395,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/69"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #69 has remained open for 166 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #69 has remained open for 167 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3515,7 +3403,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/72"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #72 has remained open for 165 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #72 has remained open for 166 days."
         },
         {
           "code": "stale_draft_pr",
@@ -3523,7 +3411,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/tier-bench/pull/89"
           ],
-          "summary": "BigBirdReturns/tier-bench draft PR #89 has remained open for 164 days."
+          "summary": "BigBirdReturns/tier-bench draft PR #89 has remained open for 165 days."
         }
       ],
       "localObservations": [],
@@ -3540,7 +3428,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/103"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #103 has remained open for 162 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #103 has remained open for 163 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3548,7 +3436,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/121"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #121 has remained open for 156 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #121 has remained open for 157 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3556,7 +3444,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/122"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #122 has remained open for 156 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #122 has remained open for 157 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3564,7 +3452,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/123"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #123 has remained open for 156 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #123 has remained open for 157 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3572,7 +3460,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/136"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #136 has remained open for 149 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #136 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3580,7 +3468,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/137"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #137 has remained open for 149 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #137 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3588,7 +3476,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/139"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #139 has remained open for 149 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #139 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3596,7 +3484,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/142"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #142 has remained open for 149 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #142 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3604,7 +3492,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/147"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #147 has remained open for 148 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #147 has remained open for 149 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3612,7 +3500,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/154"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #154 has remained open for 141 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #154 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3620,7 +3508,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/155"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #155 has remained open for 141 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #155 has remained open for 142 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3628,7 +3516,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/156"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #156 has remained open for 140 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #156 has remained open for 141 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3636,7 +3524,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/157"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #157 has remained open for 140 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #157 has remained open for 141 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3644,7 +3532,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/159"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #159 has remained open for 139 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #159 has remained open for 140 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3652,7 +3540,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/162"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #162 has remained open for 135 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #162 has remained open for 136 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3660,7 +3548,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/170"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #170 has remained open for 113 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #170 has remained open for 114 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3668,7 +3556,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/171"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #171 has remained open for 113 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #171 has remained open for 114 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3676,7 +3564,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/181"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #181 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #181 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3684,7 +3572,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/183"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #183 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #183 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3692,7 +3580,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/185"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #185 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #185 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3700,7 +3588,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/186"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #186 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #186 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3708,7 +3596,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/187"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #187 has remained open for 112 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #187 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3724,7 +3612,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/68"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #68 has remained open for 166 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #68 has remained open for 167 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3732,7 +3620,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/69"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #69 has remained open for 166 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #69 has remained open for 167 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3740,7 +3628,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/72"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #72 has remained open for 165 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #72 has remained open for 166 days."
             },
             {
               "code": "stale_draft_pr",
@@ -3748,12 +3636,12 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/tier-bench/pull/89"
               ],
-              "summary": "BigBirdReturns/tier-bench draft PR #89 has remained open for 164 days."
+              "summary": "BigBirdReturns/tier-bench draft PR #89 has remained open for 165 days."
             }
           ],
           "fork": false,
           "fullName": "BigBirdReturns/tier-bench",
-          "headAgeDays": 113,
+          "headAgeDays": 114,
           "headAt": "2026-09-02T02:33:00Z",
           "headSha": "f6137258ce3f0462ccbf09c6adee01454332f7ec",
           "latestTag": "v0.1.0",
@@ -3761,7 +3649,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "observedRef": "main",
           "openPullRequests": [
             {
-              "ageDays": 166,
+              "ageDays": 167,
               "baseRef": "main",
               "createdAt": "2026-07-11T01:31:31Z",
               "draft": true,
@@ -3773,7 +3661,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/68"
             },
             {
-              "ageDays": 166,
+              "ageDays": 167,
               "baseRef": "main",
               "createdAt": "2026-07-11T01:43:37Z",
               "draft": true,
@@ -3785,7 +3673,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/69"
             },
             {
-              "ageDays": 165,
+              "ageDays": 166,
               "baseRef": "main",
               "createdAt": "2026-07-12T08:53:32Z",
               "draft": true,
@@ -3797,7 +3685,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/72"
             },
             {
-              "ageDays": 164,
+              "ageDays": 165,
               "baseRef": "main",
               "createdAt": "2026-07-13T19:03:09Z",
               "draft": true,
@@ -3809,7 +3697,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/89"
             },
             {
-              "ageDays": 162,
+              "ageDays": 163,
               "baseRef": "main",
               "createdAt": "2026-07-14T20:54:09Z",
               "draft": true,
@@ -3821,7 +3709,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/103"
             },
             {
-              "ageDays": 156,
+              "ageDays": 157,
               "baseRef": "agent/monster-wrangler-desk",
               "createdAt": "2026-07-21T01:19:36Z",
               "draft": true,
@@ -3833,7 +3721,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/121"
             },
             {
-              "ageDays": 156,
+              "ageDays": 157,
               "baseRef": "codex/chair-inbox-v1",
               "createdAt": "2026-07-21T01:46:38Z",
               "draft": true,
@@ -3845,7 +3733,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/122"
             },
             {
-              "ageDays": 156,
+              "ageDays": 157,
               "baseRef": "agent/chair-inbox-v1-repair-001",
               "createdAt": "2026-07-21T03:21:03Z",
               "draft": true,
@@ -3857,7 +3745,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/123"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "main",
               "createdAt": "2026-07-27T20:30:42Z",
               "draft": true,
@@ -3869,7 +3757,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/136"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "main",
               "createdAt": "2026-07-27T22:39:31Z",
               "draft": true,
@@ -3881,7 +3769,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/137"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "main",
               "createdAt": "2026-07-28T00:01:05Z",
               "draft": true,
@@ -3893,7 +3781,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/139"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "agent/conditional-memory-lab-v1",
               "createdAt": "2026-07-28T17:51:00Z",
               "draft": true,
@@ -3917,7 +3805,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/143"
             },
             {
-              "ageDays": 148,
+              "ageDays": 149,
               "baseRef": "agent/task-computer-v1",
               "createdAt": "2026-07-29T02:26:07Z",
               "draft": true,
@@ -3929,7 +3817,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/147"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "main",
               "createdAt": "2026-08-05T07:50:31Z",
               "draft": true,
@@ -3941,7 +3829,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/154"
             },
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "agent/menace-edge-qualification-v1",
               "createdAt": "2026-08-05T09:32:27Z",
               "draft": true,
@@ -3953,7 +3841,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/155"
             },
             {
-              "ageDays": 140,
+              "ageDays": 141,
               "baseRef": "feature/community-home-lab-anchor-crate-v0.2.0",
               "createdAt": "2026-08-06T03:37:54Z",
               "draft": true,
@@ -3965,7 +3853,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/156"
             },
             {
-              "ageDays": 140,
+              "ageDays": 141,
               "baseRef": "feature/halo3-cell-zero-v0.1.0",
               "createdAt": "2026-08-06T04:04:30Z",
               "draft": true,
@@ -3977,7 +3865,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/157"
             },
             {
-              "ageDays": 139,
+              "ageDays": 140,
               "baseRef": "main",
               "createdAt": "2026-08-07T18:41:09Z",
               "draft": true,
@@ -3989,7 +3877,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/159"
             },
             {
-              "ageDays": 135,
+              "ageDays": 136,
               "baseRef": "main",
               "createdAt": "2026-08-11T17:27:38Z",
               "draft": true,
@@ -4001,7 +3889,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/162"
             },
             {
-              "ageDays": 118,
+              "ageDays": 119,
               "baseRef": "main",
               "createdAt": "2026-08-28T04:22:10Z",
               "draft": false,
@@ -4013,7 +3901,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/167"
             },
             {
-              "ageDays": 117,
+              "ageDays": 118,
               "baseRef": "claude/queue-estate-ladder-20260827",
               "createdAt": "2026-08-28T20:42:02Z",
               "draft": false,
@@ -4025,7 +3913,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/168"
             },
             {
-              "ageDays": 117,
+              "ageDays": 118,
               "baseRef": "claude/k3-dspark-prep-20260828",
               "createdAt": "2026-08-28T22:04:38Z",
               "draft": false,
@@ -4037,7 +3925,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/169"
             },
             {
-              "ageDays": 113,
+              "ageDays": 114,
               "baseRef": "main",
               "createdAt": "2026-09-02T03:42:27Z",
               "draft": true,
@@ -4049,7 +3937,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/170"
             },
             {
-              "ageDays": 113,
+              "ageDays": 114,
               "baseRef": "main",
               "createdAt": "2026-09-02T07:08:56Z",
               "draft": true,
@@ -4061,7 +3949,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/171"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "joint/astra-stage2-calibration-20260902",
               "createdAt": "2026-09-02T22:47:28Z",
               "draft": true,
@@ -4073,7 +3961,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/181"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "feature/community-home-lab-anchor-crate-v0.2.0",
               "createdAt": "2026-09-03T03:57:36Z",
               "draft": true,
@@ -4085,7 +3973,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/183"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "joint/astra-stage2-calibration-impl-20260902",
               "createdAt": "2026-09-03T12:35:37Z",
               "draft": true,
@@ -4097,7 +3985,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/185"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "joint/astra-stage2-calibration-impl-20260902",
               "createdAt": "2026-09-03T14:22:31Z",
               "draft": true,
@@ -4109,7 +3997,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/tier-bench/pull/186"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "joint/astra-stage2-control-identities-20260903",
               "createdAt": "2026-09-03T16:50:57Z",
               "draft": true,
@@ -4370,7 +4258,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-tools/pull/152"
           ],
-          "summary": "BigBirdReturns/axm-tools draft PR #152 has remained open for 112 days."
+          "summary": "BigBirdReturns/axm-tools draft PR #152 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -4378,7 +4266,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-tools/pull/154"
           ],
-          "summary": "BigBirdReturns/axm-tools draft PR #154 has remained open for 111 days."
+          "summary": "BigBirdReturns/axm-tools draft PR #154 has remained open for 112 days."
         },
         {
           "code": "stale_draft_pr",
@@ -4386,7 +4274,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-tools/pull/155"
           ],
-          "summary": "BigBirdReturns/axm-tools draft PR #155 has remained open for 111 days."
+          "summary": "BigBirdReturns/axm-tools draft PR #155 has remained open for 112 days."
         },
         {
           "code": "stale_draft_pr",
@@ -4394,7 +4282,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-tools/pull/176"
           ],
-          "summary": "BigBirdReturns/axm-tools draft PR #176 has remained open for 50 days."
+          "summary": "BigBirdReturns/axm-tools draft PR #176 has remained open for 51 days."
         },
         {
           "code": "stale_draft_pr",
@@ -4402,13 +4290,13 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-tools/pull/52"
           ],
-          "summary": "BigBirdReturns/axm-tools draft PR #52 has remained open for 141 days."
+          "summary": "BigBirdReturns/axm-tools draft PR #52 has remained open for 142 days."
         },
         {
           "code": "workflow_required_pending",
           "severity": "attention",
           "sourceRefs": [
-            "https://github.com/BigBirdReturns/axm-tools/actions/runs/51653850962"
+            "https://github.com/BigBirdReturns/axm-tools/actions/runs/51835774387"
           ],
           "summary": "BigBirdReturns/axm-tools: current scheduled observer Organ evolution observe + deploy is in_progress."
         },
@@ -4456,7 +4344,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
       "repositories": [
         {
           "archived": false,
-          "commitUrl": "https://github.com/BigBirdReturns/axm-tools/commit/7adbea4987ecbc325d15300943ad98cc095e0586",
+          "commitUrl": "https://github.com/BigBirdReturns/axm-tools/commit/37d2bd86a7a0bf9806133e0265cd94872565bfa0",
           "defaultBranch": "main",
           "findings": [
             {
@@ -4471,7 +4359,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-tools/pull/152"
               ],
-              "summary": "BigBirdReturns/axm-tools draft PR #152 has remained open for 112 days."
+              "summary": "BigBirdReturns/axm-tools draft PR #152 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -4479,7 +4367,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-tools/pull/154"
               ],
-              "summary": "BigBirdReturns/axm-tools draft PR #154 has remained open for 111 days."
+              "summary": "BigBirdReturns/axm-tools draft PR #154 has remained open for 112 days."
             },
             {
               "code": "stale_draft_pr",
@@ -4487,7 +4375,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-tools/pull/155"
               ],
-              "summary": "BigBirdReturns/axm-tools draft PR #155 has remained open for 111 days."
+              "summary": "BigBirdReturns/axm-tools draft PR #155 has remained open for 112 days."
             },
             {
               "code": "stale_draft_pr",
@@ -4495,7 +4383,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-tools/pull/176"
               ],
-              "summary": "BigBirdReturns/axm-tools draft PR #176 has remained open for 50 days."
+              "summary": "BigBirdReturns/axm-tools draft PR #176 has remained open for 51 days."
             },
             {
               "code": "stale_draft_pr",
@@ -4503,13 +4391,13 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-tools/pull/52"
               ],
-              "summary": "BigBirdReturns/axm-tools draft PR #52 has remained open for 141 days."
+              "summary": "BigBirdReturns/axm-tools draft PR #52 has remained open for 142 days."
             },
             {
               "code": "workflow_required_pending",
               "severity": "attention",
               "sourceRefs": [
-                "https://github.com/BigBirdReturns/axm-tools/actions/runs/51653850962"
+                "https://github.com/BigBirdReturns/axm-tools/actions/runs/51835774387"
               ],
               "summary": "BigBirdReturns/axm-tools: current scheduled observer Organ evolution observe + deploy is in_progress."
             },
@@ -4555,14 +4443,14 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "fork": false,
           "fullName": "BigBirdReturns/axm-tools",
           "headAgeDays": 0,
-          "headAt": "2026-12-24T19:05:36Z",
-          "headSha": "7adbea4987ecbc325d15300943ad98cc095e0586",
+          "headAt": "2026-12-25T18:56:39Z",
+          "headSha": "37d2bd86a7a0bf9806133e0265cd94872565bfa0",
           "latestTag": "archive/claude/session-planning-1h0xlw",
           "license": null,
           "observedRef": "main",
           "openPullRequests": [
             {
-              "ageDays": 141,
+              "ageDays": 142,
               "baseRef": "main",
               "createdAt": "2026-08-05T08:36:15Z",
               "draft": true,
@@ -4574,7 +4462,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-tools/pull/52"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "agent/home-lab-capability-gradient",
               "createdAt": "2026-09-03T19:21:55Z",
               "draft": true,
@@ -4586,7 +4474,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-tools/pull/152"
             },
             {
-              "ageDays": 111,
+              "ageDays": 112,
               "baseRef": "feature/home-lab-gradient-linux-observation-20260902",
               "createdAt": "2026-09-03T21:18:57Z",
               "draft": true,
@@ -4598,7 +4486,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-tools/pull/154"
             },
             {
-              "ageDays": 111,
+              "ageDays": 112,
               "baseRef": "feature/home-lab-gradient-linux-observation-20260902",
               "createdAt": "2026-09-04T01:06:17Z",
               "draft": true,
@@ -4610,7 +4498,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-tools/pull/155"
             },
             {
-              "ageDays": 50,
+              "ageDays": 51,
               "baseRef": "main",
               "createdAt": "2026-11-03T22:45:05Z",
               "draft": true,
@@ -4635,7 +4523,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
             "license": false,
             "readme": true,
             "scopePath": null,
-            "scopedFileCount": 1906,
+            "scopedFileCount": 1911,
             "successionFiles": [
               "AGENTS.md",
               "CLAUDE.md",
@@ -4814,10 +4702,10 @@ window.AXM_ORGAN_OBSERVATIONS = {
             },
             {
               "conclusion": "success",
-              "createdAt": "2026-12-24T06:13:52Z",
+              "createdAt": "2026-12-25T02:44:03Z",
               "event": "push",
-              "headSha": "201125a66eee9f1014286703f3597aa08b2cb4d8",
-              "id": 51524642549,
+              "headSha": "b1cc99fcc5b0ae28ba3f9538cc2bc122e861b5c1",
+              "id": 51711518022,
               "lifecycle": "current",
               "name": "Acceptance page",
               "required": true,
@@ -4825,8 +4713,8 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "The established browser acceptance surface is a current repository gate.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-12-24T06:14:31Z",
-              "url": "https://github.com/BigBirdReturns/axm-tools/actions/runs/51524642549"
+              "updatedAt": "2026-12-25T02:44:47Z",
+              "url": "https://github.com/BigBirdReturns/axm-tools/actions/runs/51711518022"
             },
             {
               "conclusion": "failure",
@@ -4926,10 +4814,10 @@ window.AXM_ORGAN_OBSERVATIONS = {
             },
             {
               "conclusion": null,
-              "createdAt": "2026-12-24T19:34:34Z",
+              "createdAt": "2026-12-25T19:22:08Z",
               "event": "schedule",
-              "headSha": "7adbea4987ecbc325d15300943ad98cc095e0586",
-              "id": 51653850962,
+              "headSha": "37d2bd86a7a0bf9806133e0265cd94872565bfa0",
+              "id": 51835774387,
               "lifecycle": "current",
               "name": "Organ evolution observe + deploy",
               "required": true,
@@ -4937,8 +4825,8 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "The live census must continue to compile, validate, and publish bounded observations.",
               "roleSource": "declared",
               "status": "in_progress",
-              "updatedAt": "2026-12-24T19:35:00Z",
-              "url": "https://github.com/BigBirdReturns/axm-tools/actions/runs/51653850962"
+              "updatedAt": "2026-12-25T19:22:16Z",
+              "url": "https://github.com/BigBirdReturns/axm-tools/actions/runs/51835774387"
             },
             {
               "conclusion": "success",
@@ -4958,10 +4846,10 @@ window.AXM_ORGAN_OBSERVATIONS = {
             },
             {
               "conclusion": "success",
-              "createdAt": "2026-12-24T19:02:22Z",
+              "createdAt": "2026-12-25T18:53:33Z",
               "event": "schedule",
-              "headSha": "de7a5423a9517371cfc1f9d07fcd73190f4d42c8",
-              "id": 51649057032,
+              "headSha": "f83707e9b29778d0f50eaa616cede8092b05dced",
+              "id": 51832310679,
               "lifecycle": "current",
               "name": "PTA tracker fetch + deploy",
               "required": false,
@@ -4969,8 +4857,8 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "roleBasis": "The PTA tool's data publication is an advisory sibling lane, not the authority for every Tools surface.",
               "roleSource": "declared",
               "status": "completed",
-              "updatedAt": "2026-12-24T19:05:42Z",
-              "url": "https://github.com/BigBirdReturns/axm-tools/actions/runs/51649057032"
+              "updatedAt": "2026-12-25T18:56:45Z",
+              "url": "https://github.com/BigBirdReturns/axm-tools/actions/runs/51832310679"
             },
             {
               "conclusion": "cancelled",
@@ -5038,7 +4926,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/136"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #136 has remained open for 153 days."
+          "summary": "BigBirdReturns/axm-world draft PR #136 has remained open for 154 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5046,7 +4934,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/146"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #146 has remained open for 152 days."
+          "summary": "BigBirdReturns/axm-world draft PR #146 has remained open for 153 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5054,7 +4942,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/203"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #203 has remained open for 150 days."
+          "summary": "BigBirdReturns/axm-world draft PR #203 has remained open for 151 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5062,7 +4950,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/205"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #205 has remained open for 150 days."
+          "summary": "BigBirdReturns/axm-world draft PR #205 has remained open for 151 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5070,7 +4958,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/206"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #206 has remained open for 150 days."
+          "summary": "BigBirdReturns/axm-world draft PR #206 has remained open for 151 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5078,7 +4966,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/208"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #208 has remained open for 149 days."
+          "summary": "BigBirdReturns/axm-world draft PR #208 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5086,7 +4974,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/212"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #212 has remained open for 149 days."
+          "summary": "BigBirdReturns/axm-world draft PR #212 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5094,7 +4982,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/217"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #217 has remained open for 149 days."
+          "summary": "BigBirdReturns/axm-world draft PR #217 has remained open for 150 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5102,7 +4990,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/226"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #226 has remained open for 148 days."
+          "summary": "BigBirdReturns/axm-world draft PR #226 has remained open for 149 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5110,7 +4998,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/234"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #234 has remained open for 148 days."
+          "summary": "BigBirdReturns/axm-world draft PR #234 has remained open for 149 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5118,7 +5006,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/257"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #257 has remained open for 147 days."
+          "summary": "BigBirdReturns/axm-world draft PR #257 has remained open for 148 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5126,7 +5014,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/272"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #272 has remained open for 144 days."
+          "summary": "BigBirdReturns/axm-world draft PR #272 has remained open for 145 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5134,7 +5022,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/284"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #284 has remained open for 143 days."
+          "summary": "BigBirdReturns/axm-world draft PR #284 has remained open for 144 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5142,7 +5030,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/292"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #292 has remained open for 133 days."
+          "summary": "BigBirdReturns/axm-world draft PR #292 has remained open for 134 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5150,7 +5038,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/300"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #300 has remained open for 112 days."
+          "summary": "BigBirdReturns/axm-world draft PR #300 has remained open for 113 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5158,7 +5046,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/304"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #304 has remained open for 101 days."
+          "summary": "BigBirdReturns/axm-world draft PR #304 has remained open for 102 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5166,7 +5054,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/305"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #305 has remained open for 101 days."
+          "summary": "BigBirdReturns/axm-world draft PR #305 has remained open for 102 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5174,7 +5062,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/306"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #306 has remained open for 101 days."
+          "summary": "BigBirdReturns/axm-world draft PR #306 has remained open for 102 days."
         },
         {
           "code": "stale_draft_pr",
@@ -5182,7 +5070,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "sourceRefs": [
             "https://github.com/BigBirdReturns/axm-world/pull/307"
           ],
-          "summary": "BigBirdReturns/axm-world draft PR #307 has remained open for 101 days."
+          "summary": "BigBirdReturns/axm-world draft PR #307 has remained open for 102 days."
         }
       ],
       "localObservations": [],
@@ -5205,7 +5093,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/136"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #136 has remained open for 153 days."
+              "summary": "BigBirdReturns/axm-world draft PR #136 has remained open for 154 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5213,7 +5101,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/146"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #146 has remained open for 152 days."
+              "summary": "BigBirdReturns/axm-world draft PR #146 has remained open for 153 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5221,7 +5109,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/203"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #203 has remained open for 150 days."
+              "summary": "BigBirdReturns/axm-world draft PR #203 has remained open for 151 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5229,7 +5117,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/205"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #205 has remained open for 150 days."
+              "summary": "BigBirdReturns/axm-world draft PR #205 has remained open for 151 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5237,7 +5125,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/206"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #206 has remained open for 150 days."
+              "summary": "BigBirdReturns/axm-world draft PR #206 has remained open for 151 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5245,7 +5133,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/208"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #208 has remained open for 149 days."
+              "summary": "BigBirdReturns/axm-world draft PR #208 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5253,7 +5141,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/212"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #212 has remained open for 149 days."
+              "summary": "BigBirdReturns/axm-world draft PR #212 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5261,7 +5149,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/217"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #217 has remained open for 149 days."
+              "summary": "BigBirdReturns/axm-world draft PR #217 has remained open for 150 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5269,7 +5157,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/226"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #226 has remained open for 148 days."
+              "summary": "BigBirdReturns/axm-world draft PR #226 has remained open for 149 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5277,7 +5165,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/234"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #234 has remained open for 148 days."
+              "summary": "BigBirdReturns/axm-world draft PR #234 has remained open for 149 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5285,7 +5173,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/257"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #257 has remained open for 147 days."
+              "summary": "BigBirdReturns/axm-world draft PR #257 has remained open for 148 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5293,7 +5181,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/272"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #272 has remained open for 144 days."
+              "summary": "BigBirdReturns/axm-world draft PR #272 has remained open for 145 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5301,7 +5189,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/284"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #284 has remained open for 143 days."
+              "summary": "BigBirdReturns/axm-world draft PR #284 has remained open for 144 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5309,7 +5197,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/292"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #292 has remained open for 133 days."
+              "summary": "BigBirdReturns/axm-world draft PR #292 has remained open for 134 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5317,7 +5205,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/300"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #300 has remained open for 112 days."
+              "summary": "BigBirdReturns/axm-world draft PR #300 has remained open for 113 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5325,7 +5213,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/304"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #304 has remained open for 101 days."
+              "summary": "BigBirdReturns/axm-world draft PR #304 has remained open for 102 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5333,7 +5221,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/305"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #305 has remained open for 101 days."
+              "summary": "BigBirdReturns/axm-world draft PR #305 has remained open for 102 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5341,7 +5229,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/306"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #306 has remained open for 101 days."
+              "summary": "BigBirdReturns/axm-world draft PR #306 has remained open for 102 days."
             },
             {
               "code": "stale_draft_pr",
@@ -5349,12 +5237,12 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "sourceRefs": [
                 "https://github.com/BigBirdReturns/axm-world/pull/307"
               ],
-              "summary": "BigBirdReturns/axm-world draft PR #307 has remained open for 101 days."
+              "summary": "BigBirdReturns/axm-world draft PR #307 has remained open for 102 days."
             }
           ],
           "fork": false,
           "fullName": "BigBirdReturns/axm-world",
-          "headAgeDays": 101,
+          "headAgeDays": 102,
           "headAt": "2026-09-14T17:43:01Z",
           "headSha": "db999a932fe467cde6c17897a8b4a1b104c0ea16",
           "latestTag": "archive/codex/world-enterprise-client",
@@ -5362,7 +5250,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
           "observedRef": "main",
           "openPullRequests": [
             {
-              "ageDays": 153,
+              "ageDays": 154,
               "baseRef": "main",
               "createdAt": "2026-07-24T18:33:05Z",
               "draft": true,
@@ -5374,7 +5262,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/136"
             },
             {
-              "ageDays": 152,
+              "ageDays": 153,
               "baseRef": "main",
               "createdAt": "2026-07-25T06:38:21Z",
               "draft": true,
@@ -5386,7 +5274,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/146"
             },
             {
-              "ageDays": 150,
+              "ageDays": 151,
               "baseRef": "main",
               "createdAt": "2026-07-27T04:32:56Z",
               "draft": true,
@@ -5398,7 +5286,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/203"
             },
             {
-              "ageDays": 150,
+              "ageDays": 151,
               "baseRef": "qualify/action-runtime-closure-v1",
               "createdAt": "2026-07-27T05:17:29Z",
               "draft": true,
@@ -5410,7 +5298,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/205"
             },
             {
-              "ageDays": 150,
+              "ageDays": 151,
               "baseRef": "qualify/action-runtime-closure-v1",
               "createdAt": "2026-07-27T17:51:48Z",
               "draft": true,
@@ -5422,7 +5310,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/206"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "integration/continuous-authority-estate-v1",
               "createdAt": "2026-07-27T23:51:57Z",
               "draft": true,
@@ -5434,7 +5322,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/208"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "qualify/action-runtime-closure-v1",
               "createdAt": "2026-07-28T03:31:33Z",
               "draft": true,
@@ -5446,7 +5334,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/212"
             },
             {
-              "ageDays": 149,
+              "ageDays": 150,
               "baseRef": "feature/action-semantic-objectives-v1",
               "createdAt": "2026-07-28T16:54:49Z",
               "draft": true,
@@ -5458,7 +5346,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/217"
             },
             {
-              "ageDays": 148,
+              "ageDays": 149,
               "baseRef": "demo/underdrain-authored-pilot-v2",
               "createdAt": "2026-07-28T21:36:02Z",
               "draft": true,
@@ -5470,7 +5358,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/226"
             },
             {
-              "ageDays": 148,
+              "ageDays": 149,
               "baseRef": "feature/underdrain-natural-player-v1",
               "createdAt": "2026-07-29T15:14:30Z",
               "draft": true,
@@ -5482,7 +5370,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/234"
             },
             {
-              "ageDays": 147,
+              "ageDays": 148,
               "baseRef": "feature/underdrain-unity6000-player-train-v1",
               "createdAt": "2026-07-30T18:08:58Z",
               "draft": true,
@@ -5494,7 +5382,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/257"
             },
             {
-              "ageDays": 147,
+              "ageDays": 148,
               "baseRef": "feature/underdrain-unity6000-player-train-v1",
               "createdAt": "2026-07-30T18:35:18Z",
               "draft": false,
@@ -5506,7 +5394,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/261"
             },
             {
-              "ageDays": 144,
+              "ageDays": 145,
               "baseRef": "main",
               "createdAt": "2026-08-02T16:39:15Z",
               "draft": true,
@@ -5518,7 +5406,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/272"
             },
             {
-              "ageDays": 143,
+              "ageDays": 144,
               "baseRef": "main",
               "createdAt": "2026-08-03T18:50:46Z",
               "draft": true,
@@ -5530,7 +5418,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/284"
             },
             {
-              "ageDays": 133,
+              "ageDays": 134,
               "baseRef": "feature/underdrain-unity6000-player-train-v1",
               "createdAt": "2026-08-13T19:01:20Z",
               "draft": true,
@@ -5542,7 +5430,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/292"
             },
             {
-              "ageDays": 112,
+              "ageDays": 113,
               "baseRef": "feature/underdrain-unity6000-player-train-v1",
               "createdAt": "2026-09-03T17:20:06Z",
               "draft": true,
@@ -5554,7 +5442,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/300"
             },
             {
-              "ageDays": 101,
+              "ageDays": 102,
               "baseRef": "main",
               "createdAt": "2026-09-13T23:41:40Z",
               "draft": true,
@@ -5566,7 +5454,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/304"
             },
             {
-              "ageDays": 101,
+              "ageDays": 102,
               "baseRef": "main",
               "createdAt": "2026-09-13T23:41:41Z",
               "draft": true,
@@ -5578,7 +5466,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/305"
             },
             {
-              "ageDays": 101,
+              "ageDays": 102,
               "baseRef": "main",
               "createdAt": "2026-09-13T23:41:43Z",
               "draft": true,
@@ -5590,7 +5478,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/306"
             },
             {
-              "ageDays": 101,
+              "ageDays": 102,
               "baseRef": "main",
               "createdAt": "2026-09-13T23:41:45Z",
               "draft": true,
@@ -5602,7 +5490,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/307"
             },
             {
-              "ageDays": 101,
+              "ageDays": 102,
               "baseRef": "main",
               "createdAt": "2026-09-14T17:47:02Z",
               "draft": false,
@@ -5614,7 +5502,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
               "url": "https://github.com/BigBirdReturns/axm-world/pull/312"
             },
             {
-              "ageDays": 101,
+              "ageDays": 102,
               "baseRef": "main",
               "createdAt": "2026-09-14T18:54:52Z",
               "draft": false,
@@ -5941,7 +5829,7 @@ window.AXM_ORGAN_OBSERVATIONS = {
     },
     "sourcesFormat": "axm-organ-sources/1"
   },
-  "sourceDigest": "organobs1_e381d992a5f7ef76bd1c92f9681efbe4d684db8afc2b5ddfa416cb514b8dea47",
+  "sourceDigest": "organobs1_f30677760c1a894b9e0dbdbfacd07e075effceb7a9d16471acb6bde0935f2786",
   "unavailable": [
     {
       "error": "GitHub HTTP 404 for /repos/BigBirdReturns/axm-bloodstream: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/repos#get-a-repository\",\"status\":\"404\"}",
