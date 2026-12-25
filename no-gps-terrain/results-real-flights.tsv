@@ -1,0 +1,28 @@
+# TengwarOSS tracker on real flights: 'Leaving the City' dataset (Schleiss et al., ECCV 2026, CC BY 4.0, (c) 2026 Fraunhofer FKIE), six 5 km stretches flown Feb and June 2022, camera straight down, 10 frames a second.
+# Map: 2021 aerial photo at 0.6 m and 30 m heights, (c) GeoBasis-DE / LVermGeoRP, dl-de/by-2-0. ground = bare earth (DGM1), surface = treetops and roofs (DOM1). Start point given 75 m off; no GPS, height, heading or inertial data. Metres against the aircraft's INS.
+# Every run is listed. Errors count every pose after the first fix. Made by src/ltc_fly.sh, scored by src/cam_score.py.
+place	season	matcher	heights	first_fix_s	poses	frames	median	p95	max	sideways_median	sideways_p95	height_median	on_map_pct	longest_without_map_s
+town	feb	loftr	ground	0.0	1400	1400	4.4	11.2	18.5	3.7	10.4	-2.0	100.0	0.0
+town	feb	lightglue	ground	0.0	1400	1400	5.4	14.3	23.2	4.8	13.4	-2.0	99.9	0.1
+town	feb	roma	ground	0.0	1400	1400	5.3	16.5	24.2	4.7	15.8	-1.9	100.0	0.0
+town	feb	loftr	surface	0.0	1400	1400	3.0	7.5	12.1	2.9	7.5	0.4	100.0	0.0
+town	jun	loftr	ground	0.0	1200	1200	4.8	12.6	23.3	3.9	11.7	-2.5	100.0	0.0
+town	jun	lightglue	ground	0.0	1200	1200	7.2	17.3	34.0	6.5	16.0	-2.9	100.0	0.0
+town	jun	roma	ground	0.0	1200	1200	5.2	15.4	21.5	4.5	14.6	-2.4	99.8	0.1
+town	jun	loftr	surface	0.0	1200	1200	3.4	7.7	11.3	3.3	7.6	0.4	100.0	0.0
+farm	feb	loftr	ground	0.0	1360	1360	5.6	14.0	58.7	4.5	13.5	-1.1	64.3	14.1
+farm	feb	lightglue	ground	0.0	1360	1360	29.8	343.4	392.8	27.6	334.9	4.9	18.5	66.7
+farm	feb	roma	ground	0.0	1360	1360	5.4	20.9	28.0	4.8	18.9	-1.0	55.4	11.3
+farm	feb	loftr	surface	0.0	1360	1360	5.9	14.9	54.1	5.5	13.1	-0.1	67.1	14.2
+farm	jun	loftr	ground	3.0	1170	1200	6.9	25.3	52.4	6.0	21.4	-1.8	77.9	6.8
+farm	jun	lightglue	ground	never	0	1200	-	-	-	-	-	-	-	-
+farm	jun	roma	ground	3.0	1170	1200	6.4	37.0	68.8	5.7	32.3	-0.3	43.1	9.0
+farm	jun	loftr	surface	3.0	1170	1200	6.1	19.7	45.1	5.8	19.7	-0.7	81.2	6.5
+forest	feb	loftr	ground	0.0	1240	1240	16.3	22.4	25.9	6.0	16.4	-13.6	98.5	0.9
+forest	feb	lightglue	ground	0.0	1240	1240	16.8	49.7	78.7	5.9	48.8	-13.6	77.4	8.7
+forest	feb	roma	ground	3.0	1210	1240	15.3	22.1	28.7	5.5	13.4	-14.3	74.7	6.4
+forest	feb	loftr	surface	0.0	1240	1240	4.1	15.5	46.4	3.9	14.8	-0.6	99.7	0.1
+forest	jun	loftr	ground	0.0	1200	1200	16.0	20.9	27.6	5.3	12.6	-14.8	100.0	0.0
+forest	jun	lightglue	ground	0.0	1200	1200	16.6	21.7	58.7	5.2	15.3	-14.6	98.3	1.4
+forest	jun	roma	ground	2.0	1180	1200	16.3	22.5	45.3	4.6	16.1	-14.7	90.6	3.7
+forest	jun	loftr	surface	0.0	1200	1200	3.7	12.8	21.9	3.4	12.5	-0.3	100.0	0.0

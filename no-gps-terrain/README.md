@@ -4,7 +4,9 @@ One static page reporting the position error of TengwarOSS's camera-only
 navigation over three kinds of ground: a town (Hays, Kansas), a mountain
 pass (Independence Pass, Colorado) and a forest (Great Smoky Mountains,
 Tennessee). Simulated flights over real public aerial photographs, scored
-against truth. Measured and published on 14 December 2026.
+against truth. Measured and published on 14 December 2026. Six real flights
+(town, forest and farmland in Germany, February and June 2022) were added on
+24 December 2026 from the public "Leaving the City" dataset (CC BY 4.0).
 
 Live: https://bigbirdreturns.github.io/axm-tools/no-gps-terrain/
 
@@ -19,7 +21,14 @@ Live: https://bigbirdreturns.github.io/axm-tools/no-gps-terrain/
 - `season-*.jpg` — one forest spot in three public photographs.
 - `camera-frames.jpg` — six frames from the simulated camera.
 - `preview.jpg` — the picture a link preview shows (1200 x 630).
-- `results.tsv` — every scored run, including control runs the page does
+- `real-tracks-*.jpg` — the real flights over the 2021 map, February above
+  June, coloured by error.
+- `real-views.jpg` — three real frames beside the map drawn from where the
+  tracker put the camera.
+- `results-real-flights.tsv` — every real run, the failed one included. Its
+  header lines carry the data credits; `heights` is `ground` (bare earth) or
+  `surface` (treetops and roofs).
+- `results.tsv` — every scored simulated run, including control runs the page does
   not show.
 
 Every file is steward-owned. Nothing here is machine-owned and no workflow
