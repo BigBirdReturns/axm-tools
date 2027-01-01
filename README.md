@@ -14,6 +14,7 @@ Old HTML addresses under the seven migrated directories redirect to the matching
 
 | Tool | What it does | Interface |
 |------|--------------|-----------|
+| [`workload-meter/`](workload-meter/) | Run a workload locally and reconcile accepted results with an invoice or a rate estimate. | [Open the workload meter](https://bigbirdreturns.github.io/axm-tools/workload-meter/) |
 | [`operations/`](operations/) | Plant-specific lots, batches, packing and orders on the inherited CESMII engine: two example lines, retained corrections, portable records, wide and phone films, and publication-gated browser acceptance | [Run Today's spice run](https://bigbirdreturns.github.io/axm-tools/operations/la-criolla/) |
 | [`playback/`](playback/) | Retained purchase-order replay from the public BPI 2019 log: 251,734-line summary, 656 locally recomputable examples, explicit authored checks and source scope | [Open Playback](https://bigbirdreturns.github.io/axm-tools/playback/) |
 | [`unmanned-futures/`](unmanned-futures/) | UFI-specific ground-robotics learning lab: three pathways, causal fault diagnosis, editable stopping rules, portable learner evidence and educator preparation | [Open the Ground Robotics Lab](https://bigbirdreturns.github.io/axm-tools/unmanned-futures/) |

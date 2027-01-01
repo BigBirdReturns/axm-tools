@@ -1,0 +1,174 @@
+{
+  "schema": "cantos.workload-meter/1",
+  "version": "1.0",
+  "recorded_at": "2027-01-01T07:51:58.673561+00:00",
+  "label": "CPU-test-synthetic-prices",
+  "result": {
+    "mode": "command",
+    "started_at": "2027-01-01T07:51:58.306967+00:00",
+    "finished_at": "2027-01-01T07:51:58.382359+00:00",
+    "elapsed_s": 0.07537119998596609,
+    "workload_identity": "declared",
+    "workload_sha256": "a5bc84229c03eeb51d87b905714ad06337c914bede520cd722d50f384b1cc070",
+    "command_sha256": "b0ff1f36c54a8a1b5f124d3d81748be706b42a2d5bd6ee7c652a5ebaf75b2e01",
+    "protocol_sha256": "375ef40ae26190684ee4d42cf283772605d71edc167a9a15f6b621379f4ac480",
+    "acceptance_id": "224b940b22358aeea341d1d0b998000e225910440b5c50ef0b30e4506faceb71",
+    "offered": 3,
+    "completed": 3,
+    "accepted": 3,
+    "graded": 3,
+    "correct": null,
+    "ungraded": 0,
+    "failed": 0,
+    "retries": 0,
+    "input_tokens": null,
+    "output_tokens": null,
+    "p50_s": null,
+    "p95_s": null,
+    "exit_code": 0,
+    "error": null,
+    "counts_error": null,
+    "counts_source": "command_report",
+    "environment": {
+      "scope": "runner host",
+      "os": "Windows",
+      "arch": "AMD64",
+      "python": "3.13.15",
+      "logical_cpus": 20,
+      "power_scope": "Board snapshots only. No energy or whole-system attribution.",
+      "before": [
+        {
+          "gpu": "NVIDIA GeForce RTX 4060",
+          "board_w": null
+        },
+        {
+          "gpu": "NVIDIA GeForce RTX 5080",
+          "board_w": 20.37
+        }
+      ],
+      "after": [
+        {
+          "gpu": "NVIDIA GeForce RTX 4060",
+          "board_w": null
+        },
+        {
+          "gpu": "NVIDIA GeForce RTX 5080",
+          "board_w": 19.9
+        }
+      ]
+    },
+    "items": [
+      {
+        "index": 1,
+        "scope": "command",
+        "elapsed_s": 0.07537119998596609,
+        "exit_code": 0,
+        "error": null
+      }
+    ],
+    "demonstration": true
+  },
+  "observation_sha256": "3192fab2aba403a248e75b8e462dcc5de850c5b9435b14fa4992b0bb8f0623d7",
+  "pricing": {
+    "fee_usd": "1.20",
+    "labor_min": "6",
+    "labor_hour": "40",
+    "other_usd": "0",
+    "included": "hardware,energy",
+    "rental_usd": 5.98,
+    "source": "Rental CSV | 2 of 3 rows | USD 5.98 | SHA-256 40b0af52509ce0432eb8d7eafe56fdad135d6b9e0b352f8db019011b207ac309"
+  },
+  "parent_sha256": "546021daf561fca3dccfd69ac17768760537cd7c08c31f571a1752867f136f1c",
+  "cost": {
+    "total_usd": 11.18,
+    "known_usd": 11.18,
+    "per_accepted_usd": 3.7266666666666666,
+    "per_completed_usd": 3.7266666666666666,
+    "per_offered_usd": 3.7266666666666666,
+    "known_per_accepted_usd": 3.7266666666666666,
+    "rental_usd": 5.98,
+    "software_usd": 1.2,
+    "basis": "Mixed",
+    "scope": "measured window",
+    "complete": true,
+    "source": "Rental CSV | 2 of 3 rows | USD 5.98 | SHA-256 40b0af52509ce0432eb8d7eafe56fdad135d6b9e0b352f8db019011b207ac309",
+    "lines": [
+      {
+        "key": "rental",
+        "label": "GPU rental",
+        "usd": 5.98,
+        "basis": "Reported reservation charge for all GPUs",
+        "kind": "reported"
+      },
+      {
+        "key": "software",
+        "label": "Recipe fee",
+        "usd": 1.2,
+        "basis": "Reported recipe charge",
+        "kind": "reported"
+      },
+      {
+        "key": "labor",
+        "label": "Operator time",
+        "usd": 4.0,
+        "basis": "Operator hours \u00d7 hourly cost",
+        "kind": "rate"
+      },
+      {
+        "key": "energy",
+        "label": "Electricity",
+        "usd": 0.0,
+        "basis": "Included elsewhere or no separate charge",
+        "kind": "included"
+      },
+      {
+        "key": "hardware",
+        "label": "Hardware allocation",
+        "usd": 0.0,
+        "basis": "Included elsewhere or no separate charge",
+        "kind": "included"
+      },
+      {
+        "key": "other",
+        "label": "Other charges",
+        "usd": 0.0,
+        "basis": "External verification, API, retries and other extras",
+        "kind": "reported"
+      }
+    ],
+    "unknowns": [],
+    "warnings": [
+      "Time covers the run and supplied extra phases only. Enter the full reservation duration to price every billed minute."
+    ],
+    "seat_seconds": 0.07537119998596609,
+    "billed_seconds": 1.0,
+    "extra_seconds": 0.0,
+    "rounding_seconds": 0.9246288000140339,
+    "pricing": {
+      "fee_usd": 1.2,
+      "gpus": 1.0,
+      "labor_hour": 40.0,
+      "labor_min": 6.0,
+      "other_usd": 0.0,
+      "quantum_s": 1.0,
+      "rental_usd": 5.98,
+      "included": [
+        "energy",
+        "hardware"
+      ],
+      "source": "Rental CSV | 2 of 3 rows | USD 5.98 | SHA-256 40b0af52509ce0432eb8d7eafe56fdad135d6b9e0b352f8db019011b207ac309"
+    },
+    "population": {
+      "elapsed_s": 0.07537119998596609,
+      "offered": 3,
+      "completed": 3,
+      "accepted": 3,
+      "graded": 3,
+      "failed": 0,
+      "retries": 0,
+      "input_tokens": null,
+      "output_tokens": null
+    }
+  },
+  "sha256": "79559e1526bfd124e2ee66175213f8c4abedd0adc270f70abee2800dd6710065"
+}

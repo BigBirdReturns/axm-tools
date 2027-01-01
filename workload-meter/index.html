@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Workload cost meter · Cantos | AXM Tools</title><style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,-apple-system,sans-serif;color:#142b3a;background:#f1f5f6}header{background:#112d3e;color:white;padding:28px 0 40px}main,.wrap{max-width:1080px;margin:auto;padding:0 24px}nav,.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}nav{margin-bottom:36px;font-size:.9rem;color:#c5e2e2}nav b{display:flex;align-items:center;letter-spacing:.18em;font-weight:750;color:white}svg{margin-right:12px}h1{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;letter-spacing:-.045em;margin:0 0 16px}header p{font-size:1.12rem;color:#d5e8ec;max-width:700px;margin:0}h2{font-size:1.35rem;letter-spacing:-.025em;line-height:1.2;margin:0 0 12px}p{margin:6px 0 15px}a{color:#036c65;text-decoration-thickness:1px;text-underline-offset:3px}main{padding-top:24px;padding-bottom:36px}section,details{padding:24px 26px;border:1px solid #d7e1e6;border-radius:14px;background:white;margin-bottom:18px}.grid{display:grid;grid-template-columns:1.18fr 1fr;gap:20px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}input,select,textarea{font:inherit;background:#fbfcfd;border:1px solid #a9bac2;padding:10px 11px;border-radius:7px;width:100%;min-width:0;color:#142b3a}label{display:block;font-weight:600;font-size:.91rem;min-width:0}label input,label select{margin-top:4px;font-size:1rem;font-weight:400}input:focus,select:focus,button:focus-visible,summary:focus-visible,textarea:focus{outline:3px solid #00a79d;outline-offset:3px}.eyebrow{font-size:.8rem;text-transform:uppercase;font-weight:750;color:#156963;letter-spacing:.09em;margin-bottom:10px}button,.button{display:inline-block;border:0;border-radius:7px;padding:10px 16px;background:#086b65;color:white;font:600 .96rem system-ui;cursor:pointer;text-decoration:none}button:hover,.button:hover{background:#075450}.panel{background:#132f40;color:white;align-self:start;border-color:#132f40}.panel p{color:#d8e6ea}.panel button{background:#94efe0;color:#16303d}.panel .eyebrow{color:#91e3d2}pre,code{font: .9rem/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;white-space:pre-wrap}pre{background:#edf3f5;padding:12px;border-radius:8px;user-select:all}.panel pre{background:#0a202e;color:#fff;padding:16px;min-height:90px}.note{color:#435e6c;font-size:.94rem}summary{font-weight:680;cursor:pointer}details[open] summary{margin-bottom:16px}select{margin-bottom:14px}input[type=checkbox]{width:auto;accent-color:#0a6f64}hr{border:0;border-top:1px solid #3e5867;margin:22px 0}[hidden]{display:none!important}.line{margin:14px 0 7px}.error{color:#a63724}#log{font-weight:600;overflow-wrap:anywhere}.grid>*{min-width:0}#entry p{margin-top:14px}.stats{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.stats div{background:#edf4f5;padding:16px;flex:1;min-width:145px;border-radius:7px}.stats b{display:block;font-size:1.32rem}footer{color:#4a6470;font-size:.9rem}#paste{max-width:100%}#receipt{margin-top:10px}#open{margin-bottom:18px}@media(max-width:790px){.grid{display:block}.wrap,main{padding-left:15px;padding-right:15px}section,details{padding:20px 17px}nav{margin-bottom:24px}}@media(max-width:440px){.fields{grid-template-columns:1fr}}
+
+header{background:#0f2c3e;padding:24px 0 38px}header a,.panel a{color:#a6f0e1}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:5%}.hero h1{max-width:17ch;font-weight:735;font-size:clamp(2.25rem,4.2vw,3.85rem)}
+.hero p{font-size:1.065rem;line-height:1.5}.hero .button{color:#092c37;background:#96efdb;padding:13px 19px}.hero .button:hover,.panel button:hover{background:#bcfff4}.actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:23px 0 10px}.hero small{font-size:.88rem;color:#bdd3df}
+.bill{background:#193c50;border:1px solid #416273;padding:21px 24px;border-radius:16px;font-variant-numeric:tabular-nums}.bill .eyebrow{color:#a4efe0;margin-bottom:12px}.bill .spread{margin:6px 0;color:#e1f0f4;font-size:.95rem}.bill .amount{font-size:1.68rem;font-weight:680;color:white;border-top:1px solid #547280;margin:13px 0 0;padding-top:10px;letter-spacing:-.02em}.bill .per{margin:0 0 15px;color:#aff3e5}.bill a{font-size:.93rem}
+#setup{margin:15px 0 0;border:0;border-top:1px solid #dce6eb;border-radius:0;padding:16px 0 0}
+#setup summary{color:#07665d}.guide{display:flex;flex-wrap:wrap;gap:8px 20px}.guide a{font-size:.92rem}.steps{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}.steps h2{font-size:1.06rem;margin-bottom:6px}.steps p{margin:0}.steps b{color:#08746a;margin-right:6px}
+#entry{scroll-margin-top:1rem}#entry>.eyebrow{margin-bottom:18px}.panel{position:sticky;top:12px}.panel button:disabled{cursor:default}.panel p{font-size:.96rem}.line,.fields{margin-top:14px}.fields label{line-height:1.35}details small{overflow-wrap:anywhere}.panel a:focus-visible,header a:focus-visible{outline:3px solid #9cefe1;outline-offset:4px}
+@media(max-width:790px){.hero,.steps{grid-template-columns:1fr;gap:18px}.hero h1{max-width:20ch}.panel{position:static}.bill{padding:17px 18px}.steps{gap:14px}.hero .actions{gap:15px}.bill .amount{font-size:1.4rem}header{padding-bottom:22px}nav{font-size:.8rem}nav b{letter-spacing:.13em}nav svg{width:26px;margin-right:8px}.hero small{font-size:.84rem}.hero .button{padding:12px}.actions a{font-size:.93rem}}@media(max-height:790px){.panel{position:static}}
+</style></head><body>
+<header><div class="wrap"><nav><b><svg width="34" height="26" viewBox="0 0 34 26" fill="none" aria-hidden="true"><path d="M32 3H12L3 13l9 10h20M29 9H15l-4 4 4 4h14" stroke="#91e3d2" stroke-width="3" stroke-linejoin="round"/></svg>CANTOS</b><a href="../">AXM Tools &nbsp; / &nbsp; Workload meter</a></nav>
+<div class="hero"><div><h1>What does your workload cost?</h1><p>Run your job on your machine. Count the results that pass your checks, then apply your bill to see the cost per accepted result.</p>
+<div class="actions"><a id="download" class="button" href="Cantos-Workload-Meter-1.0.zip" download>Download meter ↓</a><a href="#entry">Build a command</a></div>
+<small>ZIP · 68 KiB · Python 3.10+ · No sign-in or extra packages</small></div>
+<aside class="bill" aria-label="Example with synthetic prices"><div class="eyebrow">Example &nbsp; / &nbsp; Synthetic bill</div>
+<div class="spread"><span>Rental after credit</span><b>$5.98</b></div><div class="spread"><span>Software</span><b>$1.20</b></div><div class="spread"><span>Operator · 6 min at $40/h</span><b>$4.00</b></div>
+<div class="spread amount"><span>Total</span><span>$11.18</span></div><div class="spread per"><span>3 of 3 accepted</span><b>$3.73 each</b></div>
+<div class="spread"><a href="data/report.html">View sample report</a><a href="data/receipt.json" download>Receipt JSON ↓</a></div></aside></div></div></header>
+<main><section><div class="steps">
+<div><h2><b>01</b> Extract the ZIP</h2><p class="note">Open a terminal in the extracted folder on the machine that runs your job. On Windows, use <code>py -3</code> for <code>python3</code>.</p></div>
+<div><h2><b>02</b> Run your workload</h2><p class="note">Choose a command, a model endpoint or the Hot Aisle demo below. Save the output folder before releasing the VM.</p></div>
+<div><h2><b>03</b> Apply your invoice</h2><p class="note">Select <a id="switch" href="#entry">Reconcile a saved run</a>. Replace the rental estimate with the final charge or the matching rows from your bill.</p></div></div>
+<details id="setup"><summary>Try the full example on Linux without a GPU</summary>
+<p>Paste this into a terminal with Python 3.10+, curl and sha256sum. It creates a new folder, checks the download and runs three CPU tasks. It applies two lines from the sample bill, including a $0.22 credit, and skips the other reservation. No VM or API calls are needed.</p>
+<pre id="install">mkdir cantos-meter &amp;&amp; cd cantos-meter &amp;&amp;
+curl -fL 'https://bigbirdreturns.github.io/axm-tools/workload-meter/Cantos-Workload-Meter-1.0.zip' -o meter.zip &amp;&amp;
+printf '%s  %s\n' '43de8ba23faf3d6d4b0288b95023ee492f11df41dee302e965e1f9dacc56dcd1' meter.zip | sha256sum -c - &amp;&amp;
+python3 -m zipfile -e meter.zip . &amp;&amp;
+python3 cantos.pyz demo --out cpu-check --label CPU-test-synthetic-prices &amp;&amp;
+python3 cantos.pyz settle cpu-check/receipt.json --bill charges.csv --filter-column reservation --filter-value example-01 --fee-usd 1.20 --included hardware,energy --labor-min 6 --labor-hour 40 --other-usd 0 --out settled &amp;&amp;
+python3 cantos.pyz verify settled/receipt.json</pre><button type="button" id="copyinstall">Copy example</button> <span id="copiedinstall" role="status"></span>
+<p>Open <code>settled/report.html</code> in the new folder. If you extracted the ZIP manually, run just the three commands below from that folder.</p>
+<pre>python3 cantos.pyz demo --out cpu-check --label CPU-test-synthetic-prices
+python3 cantos.pyz settle cpu-check/receipt.json --bill charges.csv --filter-column reservation --filter-value example-01 --fee-usd 1.20 --included hardware,energy --labor-min 6 --labor-hour 40 --other-usd 0 --out settled
+python3 cantos.pyz verify settled/receipt.json</pre><small>SHA-256 &nbsp; <code>43de8ba23faf3d6d4b0288b95023ee492f11df41dee302e965e1f9dacc56dcd1</code></small></details>
+</section>
+<div class="grid"><section id="entry"><div class="eyebrow">Local setup</div><div class="guide" style="margin-bottom:16px"><a href="workload.csv" download>Workload CSV ↓</a><a href="charges.csv" download>Sample bill ↓</a><a href="https://github.com/BigBirdReturns/axm-tools/blob/main/workload-meter/README.md">Runner guide</a></div>
+<label for="kind">What are you running?</label><select id="kind">
+<option value="exec">My own command or test suite</option><option value="run">My own model endpoint</option><option value="ha">Hot Aisle private Qwen demo</option><option value="demo">Check the meter on this CPU</option><option value="settle">Reconcile a saved run</option><option value="compare">Compare two receipts</option></select>
+<div id="exec"><label>Foreground command<input id="job" placeholder="python3 my_job.py" autocomplete="off"></label><p class="note">Run one foreground process. Put pipelines and redirects in a script. Keep credentials out of this form. To get cost per accepted task, use a grader that writes fresh counts. See the instructions below.</p><label>Fresh counts file, if your job writes one<input id="counts" placeholder="counts.json"></label><label class="line">Workload ID for matched comparisons<input id="wid" placeholder="batch-v1"></label></div>
+<div id="batch"><label>CSV or JSONL path on the runner<input id="file" value="workload.csv"></label><p class="note">Use <code>prompt</code> and optional <code>expected</code>. An empty answer key leaves that row ungraded.</p>
+<div id="standard"><label>OpenAI-compatible base URL<input id="url" value="http://127.0.0.1:8000/v1"></label><label class="line">Served model name<input id="model" placeholder="Model ID from /v1/models"></label></div>
+<div id="hot"><p>Use an existing VM running the Hot Aisle private Qwen demo. The included Linux script joins the model’s network namespace using <code>sudo nsenter</code>. It opens no external port.</p></div>
+<div class="fields"><label>Concurrent requests<input type="number" min="1" id="workers" value="1"></label><label>Deadline in seconds<input id="limit" type="number" min="0" placeholder="Optional"></label></div></div>
+<div id="demo"><p>Check three invoice calculations against known totals. This local CPU test exercises the full reporting path without contacting a model.</p></div>
+<div id="settle"><label>Original receipt<input id="old" value="run-a/receipt.json"></label><p class="note">Confirm the receipt path. Use a final amount or rental line items for this run only. Exclude totals. Enter the whole lease duration for a per-minute fee.</p><label>Rental CSV path<input id="bill" placeholder="charges.csv"></label><label class="line">USD amount column<input id="column" value="amount_usd"></label><div class="fields"><label>Filter column<input id="filtercol" placeholder="reservation"></label><label>Exact value<input id="filterval" placeholder="example-01"></label></div>
+<p class="note">Use both filters for a shared invoice. Without a filter, every row counts, including credits. Remove subtotals and any unrelated items. For the sample bill use <code>reservation</code> and <code>example-01</code>.</p><label class="line"><input id="wholebill" type="checkbox"> All lines in this CSV belong to this run</label><label>Or final rental charge in USD<input type="number" min="0" step="any" id="rental" placeholder="From the bill"></label><label class="line">Final software charge in USD<input type="number" min="0" step="any" id="swbill" placeholder="Overrides the per-minute estimate"></label></div>
+<div id="compare"><div class="fields"><label>Baseline receipt<input id="left" value="run-a/receipt.json"></label><label>Candidate receipt<input id="right" value="run-b/receipt.json"></label></div><p class="note">Use identical input, grading and request controls. For commands, declare the same workload ID for the same work.</p></div>
+<div id="prices"><h2 style="margin-top:24px">Price the run</h2><p class="note">Use your own rate. Leave unknown charges blank. An unpriced item keeps the total open.</p>
+<div class="fields"><label>USD per GPU-hour<input type="number" step="any" min="0" id="rate" placeholder="Rental rate"></label><label>GPU count<input type="number" step="1" min="1" id="gpus" placeholder="1"></label><label>Billing step in seconds<input type="number" min="0" id="quantum" placeholder="1"></label><label>Software USD per minute<input type="number" min="0" step="any" id="fee" placeholder="If applicable"></label><label>Whole lease in seconds<input type="number" min="0" step="any" id="seat" placeholder="If known"></label><label>Other charges in USD<input id="other" type="number" min="0" step="any" placeholder="If applicable"></label></div>
+<div class="fields"><label>Operator minutes<input type="number" min="0" step="any" id="mins"></label><label>Operator USD per hour<input type="number" min="0" step="any" id="wage"></label><label>Energy used in kWh<input type="number" min="0" step="any" id="kwh"></label><label>USD per kWh<input type="number" min="0" step="any" id="tariff"></label><label>Hardware cost in USD<input type="number" min="0" step="any" id="hardware"></label><label>Minimum billed seconds<input type="number" min="0" step="any" id="minimum"></label></div>
+<p class="note">Mark only items already covered or carrying no separate charge.</p>
+<div class="fields" id="included"><label><input type="checkbox" value="hardware"> Hardware</label><label><input type="checkbox" value="energy"> Energy</label><label><input type="checkbox" value="labor"> Operator time</label><label><input type="checkbox" value="other"> Other charges</label><label><input type="checkbox" value="software"> Software</label></div>
+<label class="line">Or complete all-in cost in USD<input id="total" type="number" min="0" step="any" placeholder="Overrides every cost line"></label>
+<label class="line">Rate or invoice reference<input id="source" placeholder="Non-sensitive reference"></label></div>
+<label class="line">New output folder<input id="out" value="run-a"></label></section>
+<section class="panel"><div class="eyebrow">Terminal</div><h2>Your command</h2><p>Copy this command to the machine running the workload. This page never starts a rental.</p>
+<pre id="command" aria-live="polite"></pre><div class="spread"><button id="copy" type="button">Copy command</button><span id="copied" aria-live="polite"></span></div>
+<hr><h2>Keep both files</h2><p><b>report.html</b> shows timings, accepted work and the full cost breakdown. Open it in a browser, even offline.</p><p><b>receipt.json</b> preserves measurements for comparison or repricing. Copy it off the VM before release.</p><p>Stop the rental in your provider console. Billing can continue after the workload finishes.</p>
+<hr><p id="scope">The form and receipt reader work in your browser. Your inputs stay on this device. Check your command, endpoint and provider logging policies before using sensitive data.</p></section></div>
+<section><h2>Inspect a local receipt</h2><p class="note">Choose the JSON file from a completed run. This view reads it in your browser. Use the verify command to check the file and recalculate charges.</p>
+<input id="receipt" type="file" accept=".json" aria-label="Open receipt file"><p id="log" role="status"></p><div class="stats" id="stats" hidden></div></section>
+<details><summary>How to count accepted work</summary><p>Use a CSV header of <code>prompt,expected</code> or one JSON object per line.</p><pre>{"prompt":"Return only the integer. What is 7 times 8?","expected":"56"}
+{"messages":[{"role":"user","content":"Return JSON with count equal to 4."}],"expected":{"count":4},"match":"json"}</pre>
+<p>Exact text matches ignore surrounding whitespace. A row may request <code>contains</code> or <code>json</code>. If you set a deadline, only correct answers delivered in time count. Use your own test suite for code execution.</p>
+<p>A command can write a new JSON file at the path in <code>CANTOS_COUNTS_FILE</code>. Include every attempt in cost and count each original task once.</p>
+<pre>{"offered":100,"completed":99,"accepted":94,"retries":3}</pre>
+<p>Without these counts a successful command measures process completion only. Read <a href="https://github.com/BigBirdReturns/axm-tools/blob/main/workload-meter/README.md">the full instructions</a> for additional inputs and examples.</p></details>
+<details><summary>How to reconcile the reservation</summary><p>Choose “Reconcile a saved run” after releasing the VM. The final rental amount replaces the rate estimate. Add software, operator time, energy, hardware and external charges only when they cost extra. An all-in amount replaces every individual charge.</p><p>For a shared VM, use the amount attributed to this job. The runner cannot determine how unrelated workloads share a bill. Unknown inputs remain unpriced.</p><p>To rerun only the accounting, use a new output folder. Review <code>python3 cantos.pyz settle --help</code> for additional cost options.</p></details>
+<footer>Cantos · Local workload meter &nbsp; / &nbsp; 1.0 &nbsp; / &nbsp; USD<br>Form entries and receipt files stay local. The Python runner uses the model endpoint you select. Your own command may use external resources.</footer></main>
+<script>
+const $=id=>document.getElementById(id),v=id=>$(id).value.trim(),q=s=>/^[a-zA-Z0-9._/:,@+-]+$/.test(s)?s:"'"+s.replaceAll("'","'\\''")+"'";
+function update(){
+ const k=v('kind'),batch=['ha','run'].includes(k);
+ for(const id of ['demo','settle','compare','exec'])$(id).hidden=k!==id;
+ $('batch').hidden=!batch;$('standard').hidden=k!=='run';$('hot').hidden=k!=='ha';$('prices').hidden=k==='compare';
+ $('workers').disabled=k==='ha';$('copied').textContent='';
+ let a=['python3','cantos.pyz',k],bad='';
+ const add=(key,id)=>{if(v(id))a.push('--'+key,q(v(id)))};
+ if(batch){
+  if(!v('file'))bad='Enter the path to your workload.';
+  if(k==='ha')a=['sh','hotaisle.sh',q(v('file'))];else{
+   a.push(q(v('file')));add('base-url','url');add('model','model');add('concurrency','workers');
+   if(!v('model')||!v('url'))bad='Enter the base URL and the served model name.';
+   if(!/^http[s]?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:[0-9]+)?\//i.test(v('url')))bad='Use a loopback URL here. The CLI requires explicit consent for remote HTTPS.';
+  }
+  add('deadline-s','limit');
+ }
+ if(k==='exec'){if(/[\n\r]/.test(v('job')))bad='Use one command. Put multiple commands in a script.';add('counts-file','counts');add('workload-id','wid');if(!v('job'))bad='Enter the command you normally run first.'}
+ if(k==='settle'){a.push(q(v('old')));if(!v('old'))bad='Choose a saved receipt.';
+ if(!v('total')){
+ if(v('bill')&&v('rental'))bad='Choose one rental source.';
+ if(!!v('filtercol')!==!!v('filterval'))bad='Supply both the filter column and its exact value.';
+ if(!v('bill')&&(v('filtercol')||v('filterval')))bad='Enter a rental CSV for this filter.';
+ if(v('bill')&&!v('filtercol')&&!$('wholebill').checked)bad='Select one reservation or confirm that all rows belong to this run.';
+ }
+ if(!v('total')){add('fee-usd','swbill');if(v('bill')){add('bill','bill');add('amount-column','column');add('filter-column','filtercol');add('filter-value','filterval')}else add('rental-usd','rental')}}
+ if(k==='compare'){a.push(q(v('left')),q(v('right')));if(!v('left')||!v('right'))bad='Choose both receipts.'}
+ else{
+  if(v('total'))add('all-in-usd','total');
+  else{
+   for(const [key,id] of [['gpu-hour','rate'],['gpus','gpus'],['fee-min','fee'],['seat-seconds','seat'],['quantum-s','quantum'],['other-usd','other'],['labor-min','mins'],['labor-hour','wage'],['energy-kwh','kwh'],['kwh-price','tariff'],['hardware-usd','hardware'],['minimum-s','minimum']])add(key,id);
+   const inc=[...document.querySelectorAll('#included input:checked')].map(e=>e.value);
+   for(const [key,ids] of [['labor',['mins','wage']],['hardware',['hardware']],['energy',['kwh','tariff']]])if(inc.includes(key)&&ids.some(id=>Number(v(id))>0))bad='Remove the duplicate charge for '+key+'.';
+   if(inc.length)a.push('--included',inc.join(','));
+   if((inc.includes('software')&&Number(k==='settle'&&v('swbill')?v('swbill'):v('fee')))||(inc.includes('other')&&Number(v('other'))))bad='An included item also has a separate charge.';
+  }
+  add('source','source');
+ }
+ if([...document.querySelectorAll('#entry input[type=number]')].some(e=>e.offsetWidth&&!e.checkValidity()))bad='Check the numeric inputs.';
+ add('out','out');if(k==='exec')a.push('--',v('job'));
+ $('command').textContent=bad||a.join(' ');$('copy').disabled=!!bad;$('copy').style.opacity=bad?.5:1
+}
+$('entry').addEventListener('input',e=>{
+ if(['bill','filtercol','filterval'].includes(e.target.id))$('wholebill').checked=false;
+ $('wholebill').disabled=!!(v('filtercol')||v('filterval'));
+ update()
+});
+let lastKind='exec',lastRun='run-a';
+$('kind').onchange=()=>{
+if(['exec','run','ha','demo'].includes(lastKind)&&v('out'))lastRun=v('out');
+lastKind=v('kind');
+if(lastKind==='settle')$('old').value=lastRun.replace(/\/$/,'')+'/receipt.json';
+$('out').value=({demo:'cpu-check',settle:'settled',compare:'comparison'})[v('kind')]||'run-a';update()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('command').textContent);$('copied').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('command'));getSelection().removeAllRanges();getSelection().addRange(r);$('copied').textContent='Press Ctrl+C or ⌘C'}};
+$('receipt').onchange=async()=>{
+ const file=$('receipt').files[0];if(!file)return;const box=$('stats');box.replaceChildren();box.hidden=true;
+ try{const d=JSON.parse(await file.text());if(d.schema!=='cantos.workload-meter/1')throw Error();const c=d.cost,r=d.result;
+ const money=x=>x==null?'Unknown':'$'+Number(x).toLocaleString('en-US',{maximumFractionDigits:9,minimumFractionDigits:2});
+ for(const [name,value] of [['Completed',r.completed+' / '+r.offered],['Accepted',r.accepted??'Ungraded'],[c.complete?'Total':'Known subtotal',c.lines.some(l=>l.usd!=null)?money(c.known_usd):'Unknown'],['Per accepted task',r.accepted?money(c.per_accepted_usd):'Undefined']]){const el=document.createElement('div'),b=document.createElement('b');el.textContent=name;b.textContent=value;el.append(b);box.append(el)}
+ $('log').textContent=d.label+' · '+c.basis+' · '+c.scope+(c.unknowns.length?' · Unpriced: '+c.unknowns.join(', '):'');box.hidden=false
+ }catch{$('log').textContent='Choose a Cantos receipt.json file.'}
+};
+$('switch').onclick=()=>{$('kind').value='settle';$('kind').onchange();$('kind').focus()};
+$('copyinstall').onclick=async()=>{try{await navigator.clipboard.writeText($('install').textContent);$('copiedinstall').textContent='Copied'}catch{const r=document.createRange();r.selectNodeContents($('install'));getSelection().removeAllRanges();getSelection().addRange(r);$('copiedinstall').textContent='Use your copy shortcut'}};
+update();
+</script></body></html>

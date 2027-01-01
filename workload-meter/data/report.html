@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>CPU-test-synthetic-prices | Cantos cost report</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142838;font:16px/1.5 system-ui,sans-serif;background:#f2f5f7;overflow-wrap:anywhere}main{max-width:1020px;margin:auto;padding:34px 20px}header,section{padding:clamp(18px,4vw,38px);border:1px solid #d6dee3;border-radius:15px;background:white;margin-bottom:18px}header{background:#112d3e;color:white;border:0}header small{color:#89e4d9}small,th{letter-spacing:.07em;font-size:.82rem;text-transform:uppercase;color:#226a69;font-weight:700}h1,h2,p{margin:8px 0 16px}h1{font-size:clamp(26px,5vw,44px);letter-spacing:-.035em;line-height:1.1}h2{font-size:1.48rem}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:17px;margin-top:28px;border-top:1px solid #608393;padding-top:20px}strong{font-size:clamp(19px,2.6vw,27px);display:block;font-variant-numeric:tabular-nums}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:335px}th,td{padding:11px 6px;border-bottom:1px solid #dee5e8;text-align:left;font-variant-numeric:tabular-nums}th:last-child,td:last-child{text-align:right;font-weight:650}ul{padding-left:20px}li{margin:8px 0}summary{font-weight:650;cursor:pointer}details{margin-top:16px}pre,code{font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{background:#eff4f6;padding:15px}footer{color:#47606e}@media print{body,header{background:white;color:black}header small{color:#226a69}main{padding:0}section,header{padding:15px}tr{break-inside:avoid}}
+</style></head><body><main><header><small>Cantos &nbsp; / &nbsp; Workload receipt</small><h1>CPU-test-synthetic-prices</h1>
+Mixed · measured window · 2027-01-01T07:51:58.306967+00:00
+<div class="stats"><div><small>Total cost</small><strong>$11.18</strong></div><div><small>Per accepted task</small><strong>$3.726666667</strong></div><div><small>Accepted</small><strong>3 / 3</strong></div><div><small>Runtime</small><strong>0.0753712 s</strong></div></div></header>
+<section><small>Cost breakdown</small><h2>Mixed</h2><div class="scroll"><table><thead><tr><th>Item</th><th>Basis</th><th>USD</th></tr></thead><tbody><tr><td>GPU rental</td><td>Reported reservation charge for all GPUs</td><td>$5.98</td></tr><tr><td>Recipe fee</td><td>Reported recipe charge</td><td>$1.20</td></tr><tr><td>Operator time</td><td>Operator hours × hourly cost</td><td>$4.00</td></tr><tr><td>Electricity</td><td>Included elsewhere or no separate charge</td><td>$0.00</td></tr><tr><td>Hardware allocation</td><td>Included elsewhere or no separate charge</td><td>$0.00</td></tr><tr><td>Other charges</td><td>External verification, API, retries and other extras</td><td>$0.00</td></tr></tbody></table></div>
+<p>Source: Rental CSV | 2 of 3 rows | USD 5.98 | SHA-256 40b0af52509ce0432eb8d7eafe56fdad135d6b9e0b352f8db019011b207ac309</p><ul><li>CPU example with synthetic line totals. The timing is local to this run.</li><li>Time covers the run and supplied extra phases only. Enter the full reservation duration to price every billed minute.</li><li>The command supplied its own task counts.</li></ul>
+<details><summary>Price inputs and billing rules</summary><pre>{
+  &quot;fee_usd&quot;: 1.2,
+  &quot;gpus&quot;: 1.0,
+  &quot;labor_hour&quot;: 40.0,
+  &quot;labor_min&quot;: 6.0,
+  &quot;other_usd&quot;: 0.0,
+  &quot;quantum_s&quot;: 1.0,
+  &quot;rental_usd&quot;: 5.98,
+  &quot;included&quot;: [
+    &quot;energy&quot;,
+    &quot;hardware&quot;
+  ],
+  &quot;source&quot;: &quot;Rental CSV | 2 of 3 rows | USD 5.98 | SHA-256 40b0af52509ce0432eb8d7eafe56fdad135d6b9e0b352f8db019011b207ac309&quot;
+}</pre></details></section>
+<section><small>Measured work</small><h2>CPU example</h2>
+<div class="scroll"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody><tr><td>Offered</td><td>3</td></tr><tr><td>Completed</td><td>3</td></tr><tr><td>Failed</td><td>0</td></tr><tr><td>Retries</td><td>0</td></tr><tr><td>Graded</td><td>3</td></tr><tr><td>Accepted</td><td>3</td></tr><tr><td>Rental alone per accepted task</td><td>$1.993333333</td></tr><tr><td>Cost per completion</td><td>$3.726666667</td></tr><tr><td>Runtime</td><td>0.0753712 s</td></tr><tr><td>Accounted time</td><td>0.0753712 s</td></tr><tr><td>Rounded billing window</td><td>1 s</td></tr></tbody></table></div>
+<details><summary>Measurement and acceptance settings</summary><pre>{
+  &quot;mode&quot;: &quot;command&quot;,
+  &quot;started_at&quot;: &quot;2027-01-01T07:51:58.306967+00:00&quot;,
+  &quot;finished_at&quot;: &quot;2027-01-01T07:51:58.382359+00:00&quot;,
+  &quot;elapsed_s&quot;: 0.07537119998596609,
+  &quot;workload_identity&quot;: &quot;declared&quot;,
+  &quot;workload_sha256&quot;: &quot;a5bc84229c03eeb51d87b905714ad06337c914bede520cd722d50f384b1cc070&quot;,
+  &quot;command_sha256&quot;: &quot;b0ff1f36c54a8a1b5f124d3d81748be706b42a2d5bd6ee7c652a5ebaf75b2e01&quot;,
+  &quot;protocol_sha256&quot;: &quot;375ef40ae26190684ee4d42cf283772605d71edc167a9a15f6b621379f4ac480&quot;,
+  &quot;acceptance_id&quot;: &quot;224b940b22358aeea341d1d0b998000e225910440b5c50ef0b30e4506faceb71&quot;,
+  &quot;offered&quot;: 3,
+  &quot;completed&quot;: 3,
+  &quot;accepted&quot;: 3,
+  &quot;graded&quot;: 3,
+  &quot;correct&quot;: null,
+  &quot;ungraded&quot;: 0,
+  &quot;failed&quot;: 0,
+  &quot;retries&quot;: 0,
+  &quot;input_tokens&quot;: null,
+  &quot;output_tokens&quot;: null,
+  &quot;p50_s&quot;: null,
+  &quot;p95_s&quot;: null,
+  &quot;exit_code&quot;: 0,
+  &quot;error&quot;: null,
+  &quot;counts_error&quot;: null,
+  &quot;counts_source&quot;: &quot;command_report&quot;,
+  &quot;demonstration&quot;: true
+}</pre></details>
+<details><summary>Runner environment</summary><pre>{
+  &quot;scope&quot;: &quot;runner host&quot;,
+  &quot;os&quot;: &quot;Windows&quot;,
+  &quot;arch&quot;: &quot;AMD64&quot;,
+  &quot;python&quot;: &quot;3.13.15&quot;,
+  &quot;logical_cpus&quot;: 20,
+  &quot;power_scope&quot;: &quot;Board snapshots only. No energy or whole-system attribution.&quot;,
+  &quot;before&quot;: [
+    {
+      &quot;gpu&quot;: &quot;NVIDIA GeForce RTX 4060&quot;,
+      &quot;board_w&quot;: null
+    },
+    {
+      &quot;gpu&quot;: &quot;NVIDIA GeForce RTX 5080&quot;,
+      &quot;board_w&quot;: 20.37
+    }
+  ],
+  &quot;after&quot;: [
+    {
+      &quot;gpu&quot;: &quot;NVIDIA GeForce RTX 4060&quot;,
+      &quot;board_w&quot;: null
+    },
+    {
+      &quot;gpu&quot;: &quot;NVIDIA GeForce RTX 5080&quot;,
+      &quot;board_w&quot;: 19.9
+    }
+  ]
+}</pre></details></section>
+<footer>Observation SHA-256<br><code>3192fab2aba403a248e75b8e462dcc5de850c5b9435b14fa4992b0bb8f0623d7</code><p>Keep receipt.json for verification, comparison and repricing. Checksums detect changes to the file. They do not authenticate a bill.</p></footer></main></body></html>
